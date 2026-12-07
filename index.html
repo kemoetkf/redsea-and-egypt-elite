@@ -3,1011 +3,1518 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Red Sea VIP Transfer | Hurghada, Safaga & Soma Bay Airport Transfers</title>
+  <title>Red Sea &amp; Egypt Elite | Luxor, Cairo, Sea, Safari, Diving &amp; Transfers</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Cairo for Arabic -->
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
           colors: {
             navy: {
-              950: '#060c18',
-              900: '#0a1324',
-              800: '#111e36',
-              700: '#1a2c4e',
+              950: '#040812',
+              900: '#091022',
+              850: '#0e1833',
+              800: '#152245',
             },
-            gold: {
-              400: '#f5cb5c',
-              500: '#eab308',
-              600: '#ca8a04',
-            },
-            redsea: {
-              400: '#38bdf8',
-              500: '#0ea5e9',
+            champagne: {
+              300: '#fde68a',
+              400: '#f59e0b',
+              500: '#d4af37',
+              600: '#b3891c',
             }
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
-            arabic: ['"Cairo"', '"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
       }
     };
   </script>
   <style>
-    body {
-      background-color: #060c18;
-      color: #f8fafc;
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #040812; }
+    ::-webkit-scrollbar-thumb { background: #1c2c57; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+    .spa-page {
+      display: none;
+      animation: pageReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    [dir="rtl"] body {
-      font-family: 'Cairo', sans-serif;
+    .spa-page.active {
+      display: block;
     }
-    .glass-card {
-      background: rgba(17, 30, 54, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .hero-bg {
-      background-image: linear-gradient(to bottom, rgba(6, 12, 24, 0.72), rgba(6, 12, 24, 0.96)),
-        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1920&q=80');
-      background-size: cover;
-      background-position: center;
+    .glass-panel {
+      background: rgba(9, 16, 34, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
+    .photo-bg {
+      position: relative;
+      overflow: hidden;
     }
-    ::-webkit-scrollbar-track {
-      background: #060c18;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1a2c4e;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #eab308;
+    .photo-bg > img.bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-champagne-500 selection:text-navy-950 pb-20 lg:pb-0">
 
-  <!-- Toast Notification (Replaces alert) -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
-    <div class="bg-navy-800 border border-gold-500/50 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
-      <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
-      <span id="toast-msg" class="text-sm font-semibold">Booking details copied!</span>
-    </div>
-  </div>
-
-  <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 glass-card border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-18 py-3">
-        <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition">
-            <i class="fa-solid fa-crown text-xl"></i>
-          </div>
-          <div>
-            <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
-              RED SEA <span class="text-gold-400">VIP</span>
-            </span>
-            <span class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold" data-i18n="brandSub">
-              Private Airport Transfers
-            </span>
-          </div>
-        </a>
-
-        <!-- Desktop Nav Links -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
-          <a href="#booking" class="hover:text-gold-400 transition" data-i18n="navBook">Book Transfer</a>
-          <a href="#routes" class="hover:text-gold-400 transition" data-i18n="navRoutes">Fixed Rates</a>
-          <a href="#fleet" class="hover:text-gold-400 transition" data-i18n="navFleet">Our Fleet</a>
-          <a href="#why-us" class="hover:text-gold-400 transition" data-i18n="navWhy">Why Us</a>
-        </nav>
-
-        <!-- Actions: Language Toggle & Quick WhatsApp -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button
-            id="langToggle"
-            onclick="toggleLanguage()"
-            class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-white/10 text-xs sm:text-sm font-bold text-gold-400 transition flex items-center gap-1.5 cursor-pointer"
-            aria-label="Switch Language"
-          >
-            <i class="fa-solid fa-globe"></i>
-            <span id="langLabel">العربية</span>
-          </button>
-
-          <a
-            href="https://wa.me/201013968383?text=Hello%20Red%20Sea%20VIP%20Transfer%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20transfer."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/20 transition flex items-center gap-2"
-          >
-            <i class="fa-brands fa-whatsapp text-base"></i>
-            <span class="hidden sm:inline" data-i18n="navWhatsapp">24/7 WhatsApp</span>
-          </a>
+  <!-- ======================================================================= -->
+  <!-- TOP LUXURY NAVIGATION BAR                                               -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-champagne-300 via-champagne-500 to-champagne-600 text-navy-950 flex items-center justify-center shadow-lg shadow-champagne-500/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-crown text-base"></i>
+        </span>
+        <div>
+          <span class="font-serif font-bold text-base sm:text-xl tracking-wide text-white block leading-none">
+            Red Sea &amp; Egypt <span class="text-champagne-500">Elite</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 hidden sm:block mt-1">
+            Any Hotel or Airport in Egypt • Custom &amp; Distance Rates
+          </span>
         </div>
+      </a>
+
+      <!-- Desktop Multi-Page Navigation -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-navy-900/90 p-1.5 rounded-2xl border border-white/10">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+          Home
+        </button>
+        <button type="button" data-nav="luxor-cairo" onclick="navigateTo('luxor-cairo')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+          Luxor &amp; Cairo
+        </button>
+        <button type="button" data-nav="adventures" onclick="navigateTo('adventures')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+          Sea, Safari &amp; Diving
+        </button>
+        <button type="button" data-nav="transfers" onclick="navigateTo('transfers')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+          Transfers &amp; Distance
+        </button>
+        <button type="button" data-nav="directory" onclick="navigateTo('directory')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+          Hotels &amp; Airports
+        </button>
+      </nav>
+
+      <!-- WhatsApp Contact & Owner Badge (No Email Anywhere) -->
+      <div class="flex items-center gap-2">
+        <span id="ownerActiveBadge" onclick="openOwnerDashboard()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold cursor-pointer">
+          <i class="fa-solid fa-unlock-keyhole"></i>
+          <span class="hidden sm:inline">Owner Mode</span>
+        </span>
+        <a href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+          <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+          <span>+20 101 396 8383</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section & Instant Booking Engine -->
-  <section id="booking" class="hero-bg relative pt-10 pb-16 sm:pt-14 sm:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        
-        <!-- Left Copy -->
-        <div class="lg:col-span-5 text-center lg:text-start space-y-5">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span data-i18n="heroBadge">Official Red Sea VIP Chauffeur Service</span>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-navy-950/95 backdrop-blur-xl border-t border-white/15 px-1 py-1.5 grid grid-cols-5 gap-1">
+    <button type="button" data-nav="home" onclick="navigateTo('home')" class="mobile-nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <i class="fa-solid fa-house text-sm mb-0.5"></i>
+      <span>Home</span>
+    </button>
+    <button type="button" data-nav="luxor-cairo" onclick="navigateTo('luxor-cairo')" class="mobile-nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <i class="fa-solid fa-monument text-sm mb-0.5"></i>
+      <span>Luxor/Cairo</span>
+    </button>
+    <button type="button" data-nav="adventures" onclick="navigateTo('adventures')" class="mobile-nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <i class="fa-solid fa-water text-sm mb-0.5"></i>
+      <span>Sea/Safari</span>
+    </button>
+    <button type="button" data-nav="transfers" onclick="navigateTo('transfers')" class="mobile-nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <i class="fa-solid fa-route text-sm mb-0.5"></i>
+      <span>Transfers</span>
+    </button>
+    <button type="button" data-nav="directory" onclick="navigateTo('directory')" class="mobile-nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <i class="fa-solid fa-hotel text-sm mb-0.5"></i>
+      <span>Hotels</span>
+    </button>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- PAGE 1: HOME — FULL FREEDOM BOOKING & PHOTOGRAPHIC SHOWCASE            -->
+  <!-- ======================================================================= -->
+  <main id="page-home" class="spa-page active">
+    <section class="photo-bg min-h-[86vh] flex items-center py-12 sm:py-16 px-4 sm:px-6 border-b border-white/10">
+      <img
+        src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/040812/d4af37?text=Red+Sea+%26+Egypt+Elite';"
+        alt="Egypt Pyramids and Golden Horizon"
+        class="bg-photo opacity-40 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/70"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/50"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Hero & Sub-Page Gateway -->
+        <div class="lg:col-span-7 space-y-6 pt-1">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagne-500/15 border border-champagne-500/35 text-champagne-300 text-xs font-bold tracking-wide">
+            <i class="fa-solid fa-earth-africa text-champagne-400"></i>
+            <span>CHOOSE ANY HOTEL, AIRPORT, OR PLACE IN EGYPT • DISTANCE-BASED FARES</span>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight" data-i18n="heroTitle">
-            Luxury Private Transfers Across the <span class="text-gold-400">Red Sea</span>
+          <h1 class="font-serif text-3xl sm:text-5xl xl:text-6xl font-extrabold leading-[1.13] text-white">
+            Your Journey Across <span class="text-champagne-500">Egypt &amp; The Red Sea</span>, Built Your Way
           </h1>
 
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed" data-i18n="heroDesc">
-            Stress-free airport pickups from Hurghada (HRG) to Safaga, Soma Bay, Makadi, El Gouna & Luxor. Fixed rates, modern A/C vehicles, and 24/7 English-speaking drivers.
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Type or select <strong>any</strong> hotel, resort, airport, or custom spot anywhere in Egypt. Fares adapt automatically by road distance and pickup location for Luxor, Cairo, Sea Trips, Desert Safari, Scuba Diving, and Private Transfers.
           </p>
 
-          <!-- Trust Pills -->
-          <div class="grid grid-cols-2 gap-3 pt-2 text-start">
-            <div class="flex items-center gap-2.5 bg-navy-900/80 border border-white/10 p-3 rounded-2xl">
-              <i class="fa-solid fa-plane-arrival text-gold-400 text-lg"></i>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="pillFlight">Free Flight Tracking</span>
-            </div>
-            <div class="flex items-center gap-2.5 bg-navy-900/80 border border-white/10 p-3 rounded-2xl">
-              <i class="fa-solid fa-id-card text-gold-400 text-lg"></i>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="pillMeet">Airport Name Sign</span>
-            </div>
-            <div class="flex items-center gap-2.5 bg-navy-900/80 border border-white/10 p-3 rounded-2xl">
-              <i class="fa-solid fa-hand-holding-dollar text-gold-400 text-lg"></i>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="pillPay">Pay Cash on Arrival</span>
-            </div>
-            <div class="flex items-center gap-2.5 bg-navy-900/80 border border-white/10 p-3 rounded-2xl">
-              <i class="fa-solid fa-clock text-gold-400 text-lg"></i>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="pillSupport">Instant Confirmation</span>
-            </div>
+          <!-- Sub-Page Navigation Cards -->
+          <div class="grid sm:grid-cols-2 gap-3.5 pt-1">
+            <button type="button" onclick="navigateTo('luxor-cairo')" class="text-left group glass-panel border border-white/15 hover:border-champagne-500/60 rounded-2xl p-4 transition flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-champagne-400">Sub-Page • Luxor &amp; Cairo</span>
+                <div class="font-bold text-white text-base mt-0.5">Luxor &amp; Cairo Trips</div>
+                <div class="text-xs text-slate-300 mt-0.5">Bus • HiAce • Private Car</div>
+              </div>
+              <span class="w-9 h-9 rounded-xl bg-champagne-500/20 text-champagne-400 group-hover:bg-champagne-500 group-hover:text-navy-950 flex items-center justify-center transition">
+                <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </button>
+
+            <button type="button" onclick="navigateTo('adventures')" class="text-left group glass-panel border border-white/15 hover:border-sky-400/60 rounded-2xl p-4 transition flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Sub-Page • Red Sea &amp; Desert</span>
+                <div class="font-bold text-white text-base mt-0.5">Sea, Safari &amp; Diving</div>
+                <div class="text-xs text-slate-300 mt-0.5">Islands • 4x4 Desert • Reef Dives</div>
+              </div>
+              <span class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 group-hover:bg-sky-400 group-hover:text-navy-950 flex items-center justify-center transition">
+                <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </button>
+
+            <button type="button" onclick="navigateTo('transfers')" class="text-left group glass-panel border border-white/15 hover:border-emerald-400/60 rounded-2xl p-4 transition flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Sub-Page • KM Distance Rates</span>
+                <div class="font-bold text-white text-base mt-0.5">Transfers &amp; Distance</div>
+                <div class="text-xs text-slate-300 mt-0.5">Custom Pickups &amp; All Airports</div>
+              </div>
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-400 group-hover:text-navy-950 flex items-center justify-center transition">
+                <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </button>
+
+            <button type="button" onclick="navigateTo('directory')" class="text-left group glass-panel border border-white/15 hover:border-amber-400/60 rounded-2xl p-4 transition flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Sub-Page • Full Egypt Guide</span>
+                <div class="font-bold text-white text-base mt-0.5">Hotels &amp; Airports</div>
+                <div class="text-xs text-slate-300 mt-0.5">Search, Pin on Map &amp; Select</div>
+              </div>
+              <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 group-hover:bg-amber-400 group-hover:text-navy-950 flex items-center justify-center transition">
+                <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </button>
           </div>
         </div>
 
-        <!-- Right Interactive Booking Widget -->
-        <div class="lg:col-span-7">
-          <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-2xl border border-gold-500/20">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-white/10">
+        <!-- Right Open-Freedom Booking Card -->
+        <div class="lg:col-span-5 glass-panel border border-champagne-500/35 rounded-3xl p-6 sm:p-7 shadow-2xl">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="font-serif text-xl font-bold text-white">Open Custom Booking</h2>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Any Place in Egypt</span>
+          </div>
+          <p class="text-xs text-slate-300 mb-4">Type any hotel, airport, or custom spot freely—or pick from suggestions—and book via WhatsApp.</p>
+
+          <form id="homeBookingForm" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="formTitle">Book Your Private Ride</h2>
-                <p class="text-xs text-slate-400 mt-0.5" data-i18n="formSubtitle">Instant confirmation via WhatsApp or Email • No prepayment required</p>
+                <label for="homeServiceType" class="block text-xs font-semibold text-slate-200 mb-1">Service Type</label>
+                <select id="homeServiceType" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-champagne-500">
+                  <option value="transfer">Private Transfer (By Distance)</option>
+                  <option value="luxor_bus">Luxor Trip — Bus</option>
+                  <option value="luxor_hiace">Luxor Trip — HiAce</option>
+                  <option value="luxor_private">Luxor Trip — Private</option>
+                  <option value="cairo_bus">Cairo Trip — Bus</option>
+                  <option value="cairo_hiace">Cairo Trip — HiAce</option>
+                  <option value="cairo_private">Cairo Trip — Private</option>
+                  <option value="sea">Sea Trip &amp; Island</option>
+                  <option value="safari">Desert Safari</option>
+                  <option value="diving">Scuba Diving</option>
+                </select>
               </div>
-              <!-- Estimated Price Badge -->
-              <div class="bg-navy-950/90 border border-gold-500/40 px-4 py-2 rounded-2xl text-end">
-                <span class="block text-[11px] text-slate-400 uppercase font-semibold" data-i18n="estPriceLabel">Estimated Fare</span>
-                <span id="estimatedPrice" class="text-xl sm:text-2xl font-extrabold text-gold-400">€25</span>
+
+              <div id="homeVehicleWrapper">
+                <label for="homeVehicleClass" class="block text-xs font-semibold text-slate-200 mb-1">Vehicle Option</label>
+                <select id="homeVehicleClass" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-champagne-500">
+                  <option value="sedan">Private Sedan (1–3 Pax)</option>
+                  <option value="hiace">HiAce Van (4–10 Pax)</option>
+                  <option value="bus">Tourist Bus (11–35 Pax)</option>
+                </select>
               </div>
             </div>
 
-            <form id="transferForm" class="space-y-4" onsubmit="event.preventDefault();">
-              <!-- Transfer Type Toggle -->
-              <div class="grid grid-cols-2 gap-2 p-1.5 bg-navy-950 rounded-2xl border border-white/10">
-                <button
-                  type="button"
-                  id="btnOneWay"
-                  onclick="setTripType('One-Way')"
-                  class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gold-500 text-navy-950 shadow"
-                  data-i18n="oneWay"
-                >
-                  One-Way Transfer
-                </button>
-                <button
-                  type="button"
-                  id="btnRoundTrip"
-                  onclick="setTripType('Round-Trip')"
-                  class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white"
-                  data-i18n="roundTrip"
-                >
-                  Round-Trip (Save 10%)
-                </button>
+            <!-- Free-Text + Datalist + Distance Region for Pickup -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="homePickupFree" class="text-xs font-semibold text-slate-200">Pickup Hotel / Airport / Place</label>
+                <span class="text-[10px] text-champagne-300 font-semibold">Type freely or choose</span>
               </div>
+              <input id="homePickupFree" list="allEgyptPlacesList" type="text" required placeholder="Type any hotel, airport, or address in Egypt..." class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-champagne-500" />
+            </div>
 
-              <!-- Pickup & Dropoff -->
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelPickup">Pickup Location *</label>
-                  <div class="relative">
-                    <i class="fa-solid fa-location-dot absolute top-3.5 start-3.5 text-gold-400"></i>
-                    <select id="pickupLocation" onchange="updateEstimate()" class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-3 ps-10 pe-4 text-sm text-white outline-none transition">
-                      <option value="Hurghada Airport (HRG)">Hurghada Airport (HRG)</option>
-                      <option value="Safaga Hotels / Port">Safaga Hotels / Port</option>
-                      <option value="Soma Bay Resorts">Soma Bay Resorts</option>
-                      <option value="Makadi Bay Resorts">Makadi Bay Resorts</option>
-                      <option value="Sahl Hasheesh">Sahl Hasheesh</option>
-                      <option value="Hurghada City Hotels">Hurghada City Hotels</option>
-                      <option value="El Gouna">El Gouna</option>
-                      <option value="Marsa Alam">Marsa Alam</option>
-                      <option value="Luxor">Luxor</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelDropoff">Drop-off Location *</label>
-                  <div class="relative">
-                    <i class="fa-solid fa-flag-checkered absolute top-3.5 start-3.5 text-redsea-400"></i>
-                    <select id="dropoffLocation" onchange="updateEstimate()" class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-3 ps-10 pe-4 text-sm text-white outline-none transition">
-                      <option value="Safaga Hotels / Port" selected>Safaga Hotels / Port</option>
-                      <option value="Hurghada Airport (HRG)">Hurghada Airport (HRG)</option>
-                      <option value="Soma Bay Resorts">Soma Bay Resorts</option>
-                      <option value="Makadi Bay Resorts">Makadi Bay Resorts</option>
-                      <option value="Sahl Hasheesh">Sahl Hasheesh</option>
-                      <option value="Hurghada City Hotels">Hurghada City Hotels</option>
-                      <option value="El Gouna">El Gouna</option>
-                      <option value="Marsa Alam">Marsa Alam</option>
-                      <option value="Luxor">Luxor</option>
-                    </select>
-                  </div>
-                </div>
+            <!-- Free-Text + Datalist for Drop-off / Destination -->
+            <div id="homeDropoffFreeWrapper">
+              <div class="flex items-center justify-between mb-1">
+                <label for="homeDropoffFree" class="text-xs font-semibold text-slate-200">Drop-off / Destination</label>
+                <span class="text-[10px] text-champagne-300 font-semibold">Any city, airport, or hotel</span>
               </div>
+              <input id="homeDropoffFree" list="allEgyptPlacesList" type="text" required placeholder="Type destination hotel, airport, or city..." class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-champagne-500" />
+            </div>
 
-              <!-- Date, Time & Vehicle -->
-              <div class="grid sm:grid-cols-3 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelDate">Pickup Date *</label>
-                  <input type="date" id="pickupDate" required class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-2.5 px-3.5 text-sm text-white outline-none transition" />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelTime">Pickup Time *</label>
-                  <input type="time" id="pickupTime" value="14:00" required class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-2.5 px-3.5 text-sm text-white outline-none transition" />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelVehicle">Vehicle Class *</label>
-                  <select id="vehicleType" onchange="updateEstimate()" class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-2.5 px-3.5 text-sm text-white outline-none transition">
-                    <option value="Comfort Sedan (1-3 Pax)">Comfort Sedan (1-3 Pax)</option>
-                    <option value="VIP Minivan H1 (4-7 Pax)">VIP Minivan H1 (4-7 Pax)</option>
-                    <option value="Family Minibus HiAce (8-13 Pax)">Minibus HiAce (8-13 Pax)</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Passenger Name, Passengers Count & Flight Number -->
-              <div class="grid sm:grid-cols-3 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelName">Full Name *</label>
-                  <input type="text" id="passengerName" placeholder="e.g. John Smith" class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-2.5 px-3.5 text-sm text-white placeholder-slate-500 outline-none transition" />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelPax">Passengers *</label>
-                  <input type="number" id="passengerCount" min="1" max="15" value="2" class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-2.5 px-3.5 text-sm text-white outline-none transition" />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelFlight">Flight / Hotel Room</label>
-                  <input type="text" id="flightNumber" placeholder="e.g. DE 1420 / Room 304" class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-2.5 px-3.5 text-sm text-white placeholder-slate-500 outline-none transition" />
-                </div>
-              </div>
-
-              <!-- Special Notes -->
+            <!-- Distance Zone Selector for Accurate KM Rate -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="labelNotes">Hotel Name / Special Requests (Child Seat, Extra Luggage)</label>
-                <input type="text" id="specialNotes" placeholder="Hotel name in Safaga / Soma Bay or child seat request..." class="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-2xl py-2.5 px-3.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+                <label for="homePickupZone" class="block text-[11px] font-semibold text-slate-300 mb-1">Pickup Distance Zone</label>
+                <select id="homePickupZone" class="zone-select w-full rounded-xl bg-navy-950 border border-white/15 px-2.5 py-2 text-xs text-white focus:outline-none focus:border-champagne-500"></select>
               </div>
-
-              <!-- Dual Direct Booking Action Buttons -->
-              <div class="pt-2 grid sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onclick="submitViaWhatsApp()"
-                  class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/30 transition flex items-center justify-center gap-2.5 cursor-pointer"
-                >
-                  <i class="fa-brands fa-whatsapp text-xl"></i>
-                  <span data-i18n="btnBookWhatsapp">Book via WhatsApp</span>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="submitViaEmail()"
-                  class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg shadow-gold-500/25 transition flex items-center justify-center gap-2.5 cursor-pointer"
-                >
-                  <i class="fa-solid fa-envelope text-lg"></i>
-                  <span data-i18n="btnBookEmail">Book via Email</span>
-                </button>
+              <div id="homeDropoffZoneWrapper">
+                <label for="homeDropoffZone" class="block text-[11px] font-semibold text-slate-300 mb-1">Destination Distance Zone</label>
+                <select id="homeDropoffZone" class="zone-select w-full rounded-xl bg-navy-950 border border-white/15 px-2.5 py-2 text-xs text-white focus:outline-none focus:border-champagne-500"></select>
               </div>
+            </div>
 
-              <!-- Direct WhatsApp Fallback Link (Shown if popup is blocked) -->
-              <div id="whatsappFallbackBox" class="hidden mt-3 p-3.5 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="text-emerald-200 font-semibold" data-i18n="popupBlockedMsg">
-                  Popup blocked? Tap to open WhatsApp directly:
-                </span>
-                <a
-                  id="whatsappFallbackLink"
-                  href="https://wa.me/201013968383"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold inline-flex items-center gap-1.5 transition"
-                >
-                  <i class="fa-brands fa-whatsapp"></i>
-                  <span data-i18n="openWhatsappDirect">Open WhatsApp</span>
-                </a>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="homeDate" class="block text-xs font-semibold text-slate-200 mb-1">Date</label>
+                <input id="homeDate" type="date" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-500" />
               </div>
+              <div>
+                <label for="homeGuests" class="block text-xs font-semibold text-slate-200 mb-1">Guests</label>
+                <input id="homeGuests" type="number" min="1" max="60" value="2" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-500" />
+              </div>
+            </div>
 
-              <!-- Copy Details Helper -->
-              <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
-                <span data-i18n="noPrepayNote"><i class="fa-solid fa-lock text-gold-400 me-1"></i> Pay driver in EUR, USD, GBP or EGP</span>
-                <button type="button" onclick="copyBookingDetails()" class="text-gold-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer">
-                  <i class="fa-regular fa-copy"></i>
-                  <span data-i18n="btnCopy">Copy Booking Summary</span>
-                </button>
+            <!-- Live Distance & Fare Box -->
+            <div class="rounded-2xl bg-navy-950 border border-champagne-500/40 p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-xs font-bold text-champagne-400">
+                  <i class="fa-solid fa-road"></i>
+                  <span id="homeDistanceLabel">Distance: ~60 km (~55 min)</span>
+                </div>
+                <div id="homeFormulaLabel" class="text-[11px] text-slate-400 mt-1">Distance-calculated fare</div>
               </div>
-            </form>
+              <div class="text-right shrink-0">
+                <div id="homeTotalPrice" class="text-2xl font-extrabold text-champagne-400">$25</div>
+                <div class="text-[10px] text-emerald-400 font-bold">Instant Quote</div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-champagne-500/20">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Book via WhatsApp (+20 101 396 8383)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Photographic Cards for Every Category -->
+    <section class="py-16 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-champagne-400 text-xs font-extrabold uppercase tracking-[0.2em]">Dedicated Pages</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1">Explore Every Experience</h2>
           </div>
+          <p class="text-xs sm:text-sm text-slate-400">Tap any card to open its dedicated sub-page with full photos &amp; distance options.</p>
         </div>
 
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div onclick="navigateTo('luxor-cairo')" class="photo-bg cursor-pointer group rounded-3xl h-72 border border-white/15 hover:border-champagne-500/60 transition shadow-xl flex flex-col justify-end p-5">
+            <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/091022/d4af37?text=Luxor+%26+Cairo';" alt="Luxor and Cairo" class="bg-photo opacity-55 group-hover:scale-105 group-hover:opacity-70 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="px-2.5 py-0.5 rounded-full bg-champagne-500 text-navy-950 text-[10px] font-extrabold uppercase">Bus • HiAce • Private</span>
+              <h3 class="font-serif text-xl font-bold text-white mt-2">Luxor &amp; Cairo</h3>
+              <p class="text-xs text-slate-300 mt-1">Ancient temples, pyramids &amp; flexible group or private vehicles.</p>
+            </div>
+          </div>
+
+          <div onclick="navigateTo('adventures')" class="photo-bg cursor-pointer group rounded-3xl h-72 border border-white/15 hover:border-sky-400/60 transition shadow-xl flex flex-col justify-end p-5">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/091022/38bdf8?text=Sea+%26+Diving';" alt="Red Sea Boat & Diving" class="bg-photo opacity-55 group-hover:scale-105 group-hover:opacity-70 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-400 text-navy-950 text-[10px] font-extrabold uppercase">Sea &amp; Diving</span>
+              <h3 class="font-serif text-xl font-bold text-white mt-2">Sea Trips &amp; Diving</h3>
+              <p class="text-xs text-slate-300 mt-1">Red Sea islands, coral reef snorkeling &amp; guided scuba dives.</p>
+            </div>
+          </div>
+
+          <div onclick="navigateTo('adventures')" class="photo-bg cursor-pointer group rounded-3xl h-72 border border-white/15 hover:border-amber-400/60 transition shadow-xl flex flex-col justify-end p-5">
+            <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/091022/f59e0b?text=Desert+Safari';" alt="Desert Safari" class="bg-photo opacity-55 group-hover:scale-105 group-hover:opacity-70 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-navy-950 text-[10px] font-extrabold uppercase">4x4 &amp; Quad</span>
+              <h3 class="font-serif text-xl font-bold text-white mt-2">Desert Safari</h3>
+              <p class="text-xs text-slate-300 mt-1">Dunes, quad bikes, sunset canyons &amp; Bedouin evenings.</p>
+            </div>
+          </div>
+
+          <div onclick="navigateTo('transfers')" class="photo-bg cursor-pointer group rounded-3xl h-72 border border-white/15 hover:border-emerald-400/60 transition shadow-xl flex flex-col justify-end p-5">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/091022/34d399?text=Transfers';" alt="Private Transfers" class="bg-photo opacity-55 group-hover:scale-105 group-hover:opacity-70 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-navy-950 text-[10px] font-extrabold uppercase">By Distance</span>
+              <h3 class="font-serif text-xl font-bold text-white mt-2">Transfers &amp; Airports</h3>
+              <p class="text-xs text-slate-300 mt-1">Distance-priced rides from any hotel to any airport or city.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- PAGE 2: LUXOR & CAIRO SUB-PAGE (BUS, HIACE, PRIVATE + CUSTOM PICKUP)   -->
+  <!-- ======================================================================= -->
+  <section id="page-luxor-cairo" class="spa-page">
+    <div class="photo-bg py-16 sm:py-20 px-4 sm:px-6 border-b border-white/10">
+      <img
+        src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x700/040812/d4af37?text=Luxor+%26+Cairo';"
+        alt="Luxor Columns Background"
+        class="bg-photo opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/75"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+          <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400">Home</button>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-champagne-400 font-bold">Luxor &amp; Cairo Sub-Page</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-7">
+            <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-white">Luxor &amp; Cairo Excursions</h1>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Available by <strong>Bus</strong>, <strong>HiAce</strong>, or <strong>Private</strong> vehicle from any hotel or airport. Prices adjust automatically by your pickup distance zone.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 glass-panel border border-champagne-500/35 rounded-2xl p-4 space-y-2.5">
+            <div>
+              <label for="lcCustomHotelInput" class="block text-[11px] font-bold text-slate-200 mb-1">Your Pickup Hotel / Place (Optional)</label>
+              <input id="lcCustomHotelInput" list="allEgyptPlacesList" type="text" placeholder="Type any hotel or airport..." class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-champagne-500" />
+            </div>
+            <div>
+              <label for="lcPickupZoneSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-champagne-400 mb-1">Pickup Distance Zone</label>
+              <select id="lcPickupZoneSelect" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-champagne-500">
+                <option value="hurghada">Hurghada / Safaga (Base Distance)</option>
+                <option value="makadi_gouna">Makadi / Sahl Hasheesh / El Gouna (+$5)</option>
+                <option value="soma_bay">Soma Bay (+$5)</option>
+                <option value="marsa_alam">Marsa Alam (+$25 Distance Diff)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Luxor Card -->
+        <article class="photo-bg rounded-3xl bg-navy-900 border border-white/15 shadow-2xl flex flex-col justify-between">
+          <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/091022/d4af37?text=Luxor';" alt="Luxor" class="bg-photo opacity-20" />
+          <div class="relative z-10 p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-champagne-500 text-navy-950 text-xs font-extrabold">LUXOR</span>
+              <span id="luxorDistBadge" class="px-3 py-1 rounded-full bg-navy-950/90 text-slate-200 text-xs font-semibold border border-white/15">~285 km road distance</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Luxor Ancient Temples &amp; Valley of the Kings</h2>
+            <div id="luxorTiersContainer" class="space-y-3"></div>
+          </div>
+          <div class="relative z-10 px-6 sm:px-7 pb-6 grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="bookSubpageTrip('luxor_bus', 'lcCustomHotelInput')" class="py-3 rounded-xl bg-white/10 hover:bg-champagne-500 hover:text-navy-950 font-bold text-xs transition">Book Bus</button>
+            <button type="button" onclick="bookSubpageTrip('luxor_hiace', 'lcCustomHotelInput')" class="py-3 rounded-xl bg-white/10 hover:bg-champagne-500 hover:text-navy-950 font-bold text-xs transition">Book HiAce</button>
+            <button type="button" onclick="bookSubpageTrip('luxor_private', 'lcCustomHotelInput')" class="py-3 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">Book Private</button>
+          </div>
+        </article>
+
+        <!-- Cairo Card -->
+        <article class="photo-bg rounded-3xl bg-navy-900 border border-white/15 shadow-2xl flex flex-col justify-between">
+          <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/091022/d4af37?text=Cairo';" alt="Cairo" class="bg-photo opacity-20" />
+          <div class="relative z-10 p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-champagne-500 text-navy-950 text-xs font-extrabold">CAIRO</span>
+              <span id="cairoDistBadge" class="px-3 py-1 rounded-full bg-navy-950/90 text-slate-200 text-xs font-semibold border border-white/15">~465 km road distance</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Cairo Giza Pyramids &amp; Museums</h2>
+            <div id="cairoTiersContainer" class="space-y-3"></div>
+          </div>
+          <div class="relative z-10 px-6 sm:px-7 pb-6 grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="bookSubpageTrip('cairo_bus', 'lcCustomHotelInput')" class="py-3 rounded-xl bg-white/10 hover:bg-champagne-500 hover:text-navy-950 font-bold text-xs transition">Book Bus</button>
+            <button type="button" onclick="bookSubpageTrip('cairo_hiace', 'lcCustomHotelInput')" class="py-3 rounded-xl bg-white/10 hover:bg-champagne-500 hover:text-navy-950 font-bold text-xs transition">Book HiAce</button>
+            <button type="button" onclick="bookSubpageTrip('cairo_private', 'lcCustomHotelInput')" class="py-3 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">Book Private</button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Popular Routes & Fixed Rates Section -->
-  <section id="routes" class="py-16 sm:py-24 bg-navy-900/50 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-gold-400 font-bold text-xs uppercase tracking-widest" data-i18n="routesTag">Transparent Pricing</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="routesTitle">Popular Airport & Resort Routes</h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-3" data-i18n="routesDesc">
-          All prices are per private vehicle (not per person) including airport parking, taxes, and meet & greet service.
+  <!-- ======================================================================= -->
+  <!-- PAGE 3: SEA, SAFARI & SCUBA DIVING SUB-PAGE                             -->
+  <!-- ======================================================================= -->
+  <section id="page-adventures" class="spa-page">
+    <div class="photo-bg py-16 sm:py-20 px-4 sm:px-6 border-b border-white/10">
+      <img
+        src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x700/040812/38bdf8?text=Sea+Safari+%26+Diving';"
+        alt="Red Sea Water Background"
+        class="bg-photo opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/75"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+          <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400">Home</button>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-sky-400 font-bold">Sea, Safari &amp; Diving Sub-Page</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-7">
+            <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-white">Sea Trips, Desert Safari &amp; Diving</h1>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Type any hotel or resort name and select your pickup distance zone—rates adjust automatically for further coastal hotels.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 glass-panel border border-sky-400/35 rounded-2xl p-4 space-y-2.5">
+            <div>
+              <label for="advCustomHotelInput" class="block text-[11px] font-bold text-slate-200 mb-1">Your Pickup Hotel / Place (Optional)</label>
+              <input id="advCustomHotelInput" list="allEgyptPlacesList" type="text" placeholder="Type any hotel or resort..." class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label for="advPickupZoneSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-sky-400 mb-1">Pickup Distance Zone</label>
+              <select id="advPickupZoneSelect" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-sky-400">
+                <option value="hurghada">Hurghada / Safaga Marina (Included)</option>
+                <option value="makadi_gouna">Makadi / Sahl Hasheesh / El Gouna (+$5)</option>
+                <option value="soma_bay">Soma Bay (+$5)</option>
+                <option value="marsa_alam">Marsa Alam (+$15)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div id="adventuresCardsGrid" class="grid md:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- PAGE 4: NATIONWIDE DISTANCE TRANSFERS SUB-PAGE                          -->
+  <!-- ======================================================================= -->
+  <section id="page-transfers" class="spa-page">
+    <div class="photo-bg py-16 sm:py-20 px-4 sm:px-6 border-b border-white/10">
+      <img
+        src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x700/040812/34d399?text=Distance+Transfers';"
+        alt="Transfers Highway Background"
+        class="bg-photo opacity-30"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/75"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+          <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400">Home</button>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-emerald-400 font-bold">Distance-Based Transfers Sub-Page</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-white">Distance-Based Transfers &amp; Custom Routes</h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+          Enter any custom pickup or drop-off location, or adjust exact kilometers directly if your spot is off-highway.
         </p>
       </div>
+    </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Route Card 1 -->
-        <div class="glass-card rounded-3xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div class="photo-bg rounded-3xl border border-emerald-400/35 p-6 sm:p-8 shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1600x700/091022/34d399?text=Route+Calculator';" alt="Highway Route" class="bg-photo opacity-15" />
+        <div class="relative z-10 space-y-6">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold">Most Popular</span>
-              <span class="text-2xl font-extrabold text-white">€25 <span class="text-xs font-normal text-slate-400">/ car</span></span>
-            </div>
-            <h3 class="text-lg font-bold text-white">Hurghada Airport ⇄ Safaga</h3>
-            <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock me-1 text-gold-400"></i> Approx. 45 mins • All Safaga Hotels & Port</p>
+            <h2 class="font-serif text-2xl font-bold text-white">Custom Route &amp; Distance Calculator</h2>
+            <p class="text-xs text-slate-300 mt-1">Type any hotel, airport, or custom location and fine-tune distance if needed.</p>
           </div>
-          <button
-            onclick="selectQuickRoute('Hurghada Airport (HRG)', 'Safaga Hotels / Port')"
-            class="mt-6 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-bold text-sm border border-gold-500/30 transition cursor-pointer"
-            data-i18n="selectRouteBtn"
-          >
-            Select This Route
-          </button>
-        </div>
 
-        <!-- Route Card 2 -->
-        <div class="glass-card rounded-3xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-redsea-500/15 text-redsea-400 text-xs font-bold">Luxury Resort</span>
-              <span class="text-2xl font-extrabold text-white">€22 <span class="text-xs font-normal text-slate-400">/ car</span></span>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="trCustomFrom" class="block text-xs font-bold text-slate-200 mb-1">Custom Pickup Name</label>
+              <input id="trCustomFrom" list="allEgyptPlacesList" type="text" placeholder="Any hotel, airport, address..." class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
             </div>
-            <h3 class="text-lg font-bold text-white">Hurghada Airport ⇄ Soma Bay</h3>
-            <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock me-1 text-gold-400"></i> Approx. 40 mins • Kempinski, Cascades, Robinson</p>
+            <div>
+              <label for="trCustomTo" class="block text-xs font-bold text-slate-200 mb-1">Custom Drop-off Name</label>
+              <input id="trCustomTo" list="allEgyptPlacesList" type="text" placeholder="Any hotel, airport, address..." class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label for="trFromZone" class="block text-xs font-bold text-slate-200 mb-1">From Zone</label>
+              <select id="trFromZone" class="zone-select w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400"></select>
+            </div>
+            <div>
+              <label for="trToZone" class="block text-xs font-bold text-slate-200 mb-1">To Zone</label>
+              <select id="trToZone" class="zone-select w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400"></select>
+            </div>
           </div>
-          <button
-            onclick="selectQuickRoute('Hurghada Airport (HRG)', 'Soma Bay Resorts')"
-            class="mt-6 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-bold text-sm border border-gold-500/30 transition cursor-pointer"
-            data-i18n="selectRouteBtn"
-          >
-            Select This Route
-          </button>
-        </div>
 
-        <!-- Route Card 3 -->
-        <div class="glass-card rounded-3xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-bold">Direct Transfer</span>
-              <span class="text-2xl font-extrabold text-white">€20 <span class="text-xs font-normal text-slate-400">/ car</span></span>
+          <div class="grid sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label for="trVehicleType" class="block text-xs font-bold text-slate-200 mb-1">Vehicle Class</label>
+              <select id="trVehicleType" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <option value="sedan">Private Sedan (1–3 Pax)</option>
+                <option value="hiace">Toyota HiAce (4–10 Pax)</option>
+                <option value="bus">Tourist Bus (11–35 Pax)</option>
+              </select>
             </div>
-            <h3 class="text-lg font-bold text-white">Hurghada Airport ⇄ Makadi Bay</h3>
-            <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock me-1 text-gold-400"></i> Approx. 30 mins • All Makadi Resorts</p>
+            <div>
+              <label for="trManualKmOverride" class="block text-xs font-bold text-slate-200 mb-1">Distance KM (Auto or Custom)</label>
+              <div class="flex gap-2">
+                <input id="trManualKmOverride" type="number" min="1" max="2000" placeholder="Auto KM" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                <button type="button" onclick="clearManualKm()" title="Reset to Auto Zone Distance" class="px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200">
+                  Auto
+                </button>
+              </div>
+            </div>
+            <button type="button" onclick="bookCustomTransferFromPage()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Book Custom Transfer</span>
+            </button>
           </div>
-          <button
-            onclick="selectQuickRoute('Hurghada Airport (HRG)', 'Makadi Bay Resorts')"
-            class="mt-6 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-bold text-sm border border-gold-500/30 transition cursor-pointer"
-            data-i18n="selectRouteBtn"
-          >
-            Select This Route
-          </button>
-        </div>
 
-        <!-- Route Card 4 -->
-        <div class="glass-card rounded-3xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-bold">Direct Transfer</span>
-              <span class="text-2xl font-extrabold text-white">€25 <span class="text-xs font-normal text-slate-400">/ car</span></span>
+          <div class="pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-navy-950/90 rounded-2xl p-4 border border-white/10">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Distance</div>
+              <div id="trCalcKm" class="text-xl font-extrabold text-white mt-1">60 km</div>
             </div>
-            <h3 class="text-lg font-bold text-white">Hurghada Airport ⇄ El Gouna</h3>
-            <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock me-1 text-gold-400"></i> Approx. 35 mins • Marina & Lagoon Hotels</p>
+            <div class="bg-navy-950/90 rounded-2xl p-4 border border-white/10">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Est. Duration</div>
+              <div id="trCalcTime" class="text-xl font-extrabold text-white mt-1">~55 min</div>
+            </div>
+            <div class="bg-navy-950/90 rounded-2xl p-4 border border-white/10">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Rate / KM</div>
+              <div id="trCalcRateKm" class="text-xl font-extrabold text-sky-400 mt-1">$0.35 / km</div>
+            </div>
+            <div class="bg-navy-950/90 rounded-2xl p-4 border border-champagne-500/40">
+              <div class="text-[11px] text-champagne-300 uppercase font-bold">Total Fare</div>
+              <div id="trCalcPrice" class="text-2xl font-extrabold text-champagne-400 mt-1">$31</div>
+            </div>
           </div>
-          <button
-            onclick="selectQuickRoute('Hurghada Airport (HRG)', 'El Gouna')"
-            class="mt-6 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-bold text-sm border border-gold-500/30 transition cursor-pointer"
-            data-i18n="selectRouteBtn"
-          >
-            Select This Route
-          </button>
         </div>
+      </div>
 
-        <!-- Route Card 5 -->
-        <div class="glass-card rounded-3xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-bold">Long Distance</span>
-              <span class="text-2xl font-extrabold text-white">€85 <span class="text-xs font-normal text-slate-400">/ car</span></span>
-            </div>
-            <h3 class="text-lg font-bold text-white">Hurghada / Safaga ⇄ Marsa Alam</h3>
-            <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock me-1 text-gold-400"></i> Approx. 2.5 hrs • Door-to-Door Comfort</p>
-          </div>
-          <button
-            onclick="selectQuickRoute('Hurghada Airport (HRG)', 'Marsa Alam')"
-            class="mt-6 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-bold text-sm border border-gold-500/30 transition cursor-pointer"
-            data-i18n="selectRouteBtn"
-          >
-            Select This Route
-          </button>
-        </div>
-
-        <!-- Route Card 6 -->
-        <div class="glass-card rounded-3xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold">Private Excursion</span>
-              <span class="text-2xl font-extrabold text-white">€110 <span class="text-xs font-normal text-slate-400">/ car</span></span>
-            </div>
-            <h3 class="text-lg font-bold text-white">Safaga / Hurghada ⇄ Luxor</h3>
-            <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock me-1 text-gold-400"></i> Approx. 3.5 hrs • Private A/C Vehicle</p>
-          </div>
-          <button
-            onclick="selectQuickRoute('Safaga Hotels / Port', 'Luxor')"
-            class="mt-6 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-bold text-sm border border-gold-500/30 transition cursor-pointer"
-            data-i18n="selectRouteBtn"
-          >
-            Select This Route
-          </button>
-        </div>
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-white mb-4">Popular Egypt Distance Routes</h3>
+        <div id="popularRoutesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </div>
   </section>
 
-  <!-- Our Modern Fleet Section -->
-  <section id="fleet" class="py-16 sm:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-gold-400 font-bold text-xs uppercase tracking-widest" data-i18n="fleetTag">Comfort & Safety</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="fleetTitle">Our Modern Air-Conditioned Fleet</h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-3" data-i18n="fleetDesc">
-          Clean, sanitized, late-model vehicles driven by licensed professional chauffeurs.
-        </p>
-      </div>
+  <!-- ======================================================================= -->
+  <!-- PAGE 5: ALL EGYPT HOTELS & AIRPORTS DIRECTORY SUB-PAGE                  -->
+  <!-- ======================================================================= -->
+  <section id="page-directory" class="spa-page">
+    <div class="photo-bg py-12 px-4 sm:px-6 border-b border-white/10">
+      <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=2000&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1920x500/040812/d4af37?text=Egypt+Hotels+%26+Airports';" alt="Egypt Directory Banner" class="bg-photo opacity-25" />
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/85 to-navy-950"></div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Fleet 1: Sedan -->
-        <div class="glass-card rounded-3xl overflow-hidden border border-white/10 group">
-          <div class="h-48 bg-navy-800 relative overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80"
-              onerror="this.src='https://placehold.co/800x450/111e36/eab308?text=Comfort+Sedan'"
-              alt="Comfort Sedan"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 end-3 bg-navy-950/85 text-gold-400 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">
-              1 – 3 Passengers
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-white">Comfort Sedan</h3>
-            <p class="text-xs text-slate-400 mt-1">Hyundai Elantra, Toyota Corolla or similar</p>
-            <div class="flex items-center gap-4 mt-4 text-xs text-slate-300 font-semibold">
-              <span><i class="fa-solid fa-user-group text-gold-400 me-1"></i> Max 3</span>
-              <span><i class="fa-solid fa-suitcase-rolling text-gold-400 me-1"></i> 3 Bags</span>
-              <span><i class="fa-solid fa-snowflake text-redsea-400 me-1"></i> Dual A/C</span>
-            </div>
-          </div>
+      <div class="relative z-10 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
+          <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400">Home</button>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-champagne-400 font-bold">Hotels &amp; Airports Directory</span>
         </div>
 
-        <!-- Fleet 2: VIP Minivan -->
-        <div class="glass-card rounded-3xl overflow-hidden border border-gold-500/30 group">
-          <div class="h-48 bg-navy-800 relative overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80"
-              onerror="this.src='https://placehold.co/800x450/111e36/eab308?text=VIP+Minivan+H1'"
-              alt="VIP Minivan"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 end-3 bg-gold-500 text-navy-950 text-xs font-extrabold px-3 py-1 rounded-full">
-              4 – 7 Passengers
-            </span>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-white">Egypt Airports &amp; Major Hotels</h1>
+            <p class="text-slate-300 text-sm mt-1.5 max-w-2xl">
+              Search any hotel or airport, open its map pin, or set it as pickup/drop-off. You can also type any custom location not listed here.
+            </p>
           </div>
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-white">VIP Minivan (Hyundai H1)</h3>
-            <p class="text-xs text-slate-400 mt-1">Spacious leather cabin, ideal for families & golf bags</p>
-            <div class="flex items-center gap-4 mt-4 text-xs text-slate-300 font-semibold">
-              <span><i class="fa-solid fa-user-group text-gold-400 me-1"></i> Max 7</span>
-              <span><i class="fa-solid fa-suitcase-rolling text-gold-400 me-1"></i> 7 Bags</span>
-              <span><i class="fa-solid fa-wifi text-redsea-400 me-1"></i> Free Wi-Fi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Fleet 3: Minibus -->
-        <div class="glass-card rounded-3xl overflow-hidden border border-white/10 group">
-          <div class="h-48 bg-navy-800 relative overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80"
-              onerror="this.src='https://placehold.co/800x450/111e36/eab308?text=Toyota+HiAce+Minibus'"
-              alt="Toyota HiAce Minibus"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 end-3 bg-navy-950/85 text-gold-400 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">
-              8 – 13 Passengers
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-white">Toyota HiAce Minibus</h3>
-            <p class="text-xs text-slate-400 mt-1">High-roof group shuttle with large luggage compartment</p>
-            <div class="flex items-center gap-4 mt-4 text-xs text-slate-300 font-semibold">
-              <span><i class="fa-solid fa-user-group text-gold-400 me-1"></i> Max 13</span>
-              <span><i class="fa-solid fa-suitcase-rolling text-gold-400 me-1"></i> 13 Bags</span>
-              <span><i class="fa-solid fa-snowflake text-redsea-400 me-1"></i> Full A/C</span>
-            </div>
+          <div class="relative w-full lg:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="dirSearchInput" type="text" placeholder="Search hotel, airport, or city..." class="w-full rounded-xl bg-navy-900 border border-white/15 pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-champagne-500" />
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Why Choose Us -->
-  <section id="why-us" class="py-16 bg-navy-900/60 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-6 rounded-3xl bg-navy-950/70 border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-plane-circle-check"></i>
-          </div>
-          <h3 class="font-bold text-white text-base mb-1.5" data-i18n="why1Title">Flight Delay Protection</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="why1Desc">We monitor your flight in real-time. If your flight is delayed, your driver waits at no extra cost.</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-navy-950/70 border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-user-tie"></i>
-          </div>
-          <h3 class="font-bold text-white text-base mb-1.5" data-i18n="why2Title">VIP Meet & Greet</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="why2Desc">Your driver greets you outside the arrivals terminal holding a clear sign with your name.</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-navy-950/70 border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-tag"></i>
-          </div>
-          <h3 class="font-bold text-white text-base mb-1.5" data-i18n="why3Title">100% Fixed Rates</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="why3Desc">No hidden fees, no meter surprises, and no prepayment required. Pay cash directly to your driver.</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-navy-950/70 border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-headset"></i>
-          </div>
-          <h3 class="font-bold text-white text-base mb-1.5" data-i18n="why4Title">24/7 Direct Support</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="why4Desc">Reach our dispatch team anytime via WhatsApp or Email for instant changes or assistance.</p>
-        </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div id="dirRegionPills" class="flex flex-wrap gap-2 mb-7">
+        <button type="button" data-reg="ALL" class="dir-pill px-4 py-2 rounded-xl text-xs font-extrabold bg-champagne-500 text-navy-950 transition">All Egypt</button>
+        <button type="button" data-reg="Airports" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">Airports</button>
+        <button type="button" data-reg="Safaga & Soma Bay" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">Safaga &amp; Soma Bay</button>
+        <button type="button" data-reg="Hurghada" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">Hurghada</button>
+        <button type="button" data-reg="Makadi & Sahl Hasheesh" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">Makadi &amp; Sahl Hasheesh</button>
+        <button type="button" data-reg="El Gouna & Marsa Alam" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">El Gouna &amp; Marsa Alam</button>
+        <button type="button" data-reg="Cairo & Giza" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">Cairo &amp; Giza</button>
+        <button type="button" data-reg="Luxor & Aswan" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">Luxor &amp; Aswan</button>
+        <button type="button" data-reg="Sharm, Alex & North Coast" class="dir-pill px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-white/10">Sharm, Alex &amp; North Coast</button>
       </div>
+
+      <div id="dirCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-navy-950 border-t border-white/10 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8 items-center">
-        <div>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center text-navy-950">
-              <i class="fa-solid fa-crown"></i>
-            </div>
-            <span class="text-xl font-extrabold text-white">RED SEA <span class="text-gold-400">VIP</span></span>
-          </div>
-          <p class="text-xs text-slate-400 mt-3 max-w-sm leading-relaxed" data-i18n="footerDesc">
-            Premier private airport & hotel transfer specialists serving Hurghada, Safaga, Soma Bay, Makadi Bay, El Gouna & Luxor.
-          </p>
-        </div>
+  <!-- ======================================================================= -->
+  <!-- FOOTER (PHONE ONLY — NO EMAIL — WITH DISCREET OWNER ACCESS LOCK)        -->
+  <!-- ======================================================================= -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-6 bg-navy-950">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-champagne-500 text-navy-950 flex items-center justify-center font-bold text-sm">
+          <i class="fa-solid fa-crown"></i>
+        </span>
+        <span class="font-serif font-bold text-white text-sm sm:text-base">Red Sea &amp; Egypt <span class="text-champagne-500">Elite</span></span>
+      </div>
 
-        <div class="space-y-2.5 text-sm">
-          <h4 class="font-bold text-white uppercase text-xs tracking-wider text-gold-400" data-i18n="footerContact">Direct Reservations</h4>
-          <a href="https://wa.me/201013968383" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-emerald-400 transition">
-            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
-            <span dir="ltr">+20 101 396 8383</span>
-          </a>
-          <a href="mailto:askilarmts@gmail.com" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition">
-            <i class="fa-solid fa-envelope text-gold-400"></i>
-            <span>askilarmts@gmail.com</span>
-          </a>
-        </div>
+      <a href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-400/40 text-xs sm:text-sm font-bold text-white transition">
+        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+        <span>+20 101 396 8383</span>
+      </a>
 
-        <div class="md:text-end">
-          <a href="#booking" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition">
-            <i class="fa-solid fa-calendar-check"></i>
-            <span data-i18n="footerCta">Book Your Transfer Now</span>
-          </a>
-          <p class="text-xs text-slate-500 mt-4">© 2026 Red Sea VIP Transfer. All rights reserved.</p>
-        </div>
+      <div class="flex items-center gap-3 text-xs text-slate-500">
+        <span>© 2026 Red Sea &amp; Egypt Elite</span>
+        <button type="button" onclick="handleOwnerAccessClick()" title="Owner Price Control" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-champagne-500/20 text-slate-400 hover:text-champagne-400 border border-white/10 flex items-center justify-center transition">
+          <i id="footerLockIcon" class="fa-solid fa-lock text-xs"></i>
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a
-    href="https://wa.me/201013968383?text=Hello%20Red%20Sea%20VIP%20Transfer%2C%20I%20need%20help%20booking%20a%20transfer."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat on WhatsApp"
-    class="fixed bottom-5 end-5 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-600/40 flex items-center justify-center text-2xl transition hover:scale-110"
-  >
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: OWNER PIN AUTHENTICATION                                       -->
+  <!-- ======================================================================= -->
+  <div id="ownerLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="bg-navy-900 border border-champagne-500/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-champagne-500/20 text-champagne-400 flex items-center justify-center">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+          <h3 class="font-serif text-lg font-bold text-white">Owner Access Only</h3>
+        </div>
+        <button type="button" onclick="closeOwnerLoginModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
 
-  <!-- Application Logic -->
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Only the site owner can unlock and modify prices. Visitors can browse and book freely without changing prices.
+      </p>
+
+      <form id="ownerPinForm" class="space-y-3">
+        <div>
+          <label for="ownerPinInput" class="block text-xs font-bold text-slate-300 mb-1">Owner PIN</label>
+          <input id="ownerPinInput" type="password" inputmode="numeric" maxlength="10" required placeholder="Enter PIN (Default: 2026)" class="w-full rounded-xl bg-navy-950 border border-white/15 px-4 py-3 text-center text-lg tracking-[0.3em] font-extrabold text-champagne-400 focus:outline-none focus:border-champagne-500" />
+        </div>
+        <div id="ownerPinError" class="hidden text-xs font-bold text-rose-400 text-center">Invalid Owner PIN.</div>
+        <button type="submit" class="w-full bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold py-3 rounded-xl transition">
+          Unlock Owner Price Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: OWNER PRICE CONTROL PANEL                                      -->
+  <!-- ======================================================================= -->
+  <div id="ownerDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-navy-900 border border-champagne-500/40 rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-champagne-400">Owner Privileges Active</span>
+          <h2 class="font-serif text-2xl font-bold text-white">Price &amp; Distance Rate Control</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="lockOwnerSession()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
+            <i class="fa-solid fa-lock mr-1"></i> Lock
+          </button>
+          <button type="button" onclick="closeOwnerDashboard()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ownerSaveToast" class="hidden rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-4 py-2.5 text-xs font-bold">
+        ✓ Prices saved and applied across all pages!
+      </div>
+
+      <!-- Luxor & Cairo -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">Luxor &amp; Cairo Base Rates (USD)</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-navy-950 p-4 rounded-2xl border border-white/10 space-y-3">
+            <div class="font-bold text-white text-sm">Luxor</div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Bus ($/pax)</label>
+                <input id="editLuxorBus" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">HiAce ($/pax)</label>
+                <input id="editLuxorHiace" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Private ($/car)</label>
+                <input id="editLuxorPrivate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-navy-950 p-4 rounded-2xl border border-white/10 space-y-3">
+            <div class="font-bold text-white text-sm">Cairo</div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Bus ($/pax)</label>
+                <input id="editCairoBus" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">HiAce ($/pax)</label>
+                <input id="editCairoHiace" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Private ($/car)</label>
+                <input id="editCairoPrivate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sea, Safari & Diving -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-sky-400 uppercase tracking-wider">Sea, Safari &amp; Diving ($ / person)</h3>
+        <div class="grid grid-cols-3 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Sea &amp; Island</label>
+            <input id="editSeaRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Desert Safari</label>
+            <input id="editSafariRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Scuba Diving</label>
+            <input id="editDivingRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Distance Transfer Formula -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Distance Transfer Rates ($ / KM &amp; Base)</h3>
+        <div class="grid sm:grid-cols-4 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
+          <div>
+            <label class="block text-[11px] text-slate-300 mb-1">Base Fee ($)</label>
+            <input id="editTrBase" type="number" step="1" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-300 mb-1">Sedan ($/km)</label>
+            <input id="editTrSedanKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-300 mb-1">HiAce ($/km)</label>
+            <input id="editTrHiaceKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-300 mb-1">Bus ($/km)</label>
+            <input id="editTrBusKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4 pt-2 border-t border-white/10">
+        <div class="w-full sm:w-48">
+          <label class="block text-[11px] text-slate-400 mb-1">Owner PIN</label>
+          <input id="editOwnerPin" type="text" maxlength="10" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-sm font-bold text-champagne-400" />
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="resetDefaultConfig()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200 transition">
+            Reset Defaults
+          </button>
+          <button type="button" onclick="saveOwnerConfig()" class="px-6 py-2.5 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-champagne-500/20">
+            Save Prices
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <datalist id="allEgyptPlacesList"></datalist>
+
   <script>
-    // Configuration: Your WhatsApp & Email
-    const WHATSAPP_NUMBER = "201013968383";
-    const BOOKING_EMAIL = "askilarmts@gmail.com";
+    const WHATSAPP_PHONE = "201013968383";
+    const STORAGE_KEY = "redsea_egypt_elite_cfg_v2";
 
-    let currentLang = "en";
-    let tripType = "One-Way";
-
-    // Set default date to tomorrow
-    window.addEventListener("DOMContentLoaded", () => {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const dateInput = document.getElementById("pickupDate");
-      if (dateInput) {
-        dateInput.value = tomorrow.toISOString().split("T")[0];
-      }
-      updateEstimate();
-    });
-
-    // Translations Dictionary (EN & AR)
-    const translations = {
-      en: {
-        brandSub: "Private Airport Transfers",
-        navBook: "Book Transfer",
-        navRoutes: "Fixed Rates",
-        navFleet: "Our Fleet",
-        navWhy: "Why Us",
-        navWhatsapp: "24/7 WhatsApp",
-        heroBadge: "Official Red Sea VIP Chauffeur Service",
-        heroTitle: 'Luxury Private Transfers Across the <span class="text-gold-400">Red Sea</span>',
-        heroDesc: "Stress-free airport pickups from Hurghada (HRG) to Safaga, Soma Bay, Makadi, El Gouna & Luxor. Fixed rates, modern A/C vehicles, and 24/7 English-speaking drivers.",
-        pillFlight: "Free Flight Tracking",
-        pillMeet: "Airport Name Sign",
-        pillPay: "Pay Cash on Arrival",
-        pillSupport: "Instant Confirmation",
-        formTitle: "Book Your Private Ride",
-        formSubtitle: "Instant confirmation via WhatsApp or Email • No prepayment required",
-        estPriceLabel: "Estimated Fare",
-        oneWay: "One-Way Transfer",
-        roundTrip: "Round-Trip (Save 10%)",
-        labelPickup: "Pickup Location *",
-        labelDropoff: "Drop-off Location *",
-        labelDate: "Pickup Date *",
-        labelTime: "Pickup Time *",
-        labelVehicle: "Vehicle Class *",
-        labelName: "Full Name *",
-        labelPax: "Passengers *",
-        labelFlight: "Flight / Hotel Room",
-        labelNotes: "Hotel Name / Special Requests (Child Seat, Extra Luggage)",
-        btnBookWhatsapp: "Book via WhatsApp",
-        btnBookEmail: "Book via Email",
-        popupBlockedMsg: "Popup blocked? Tap to open WhatsApp directly:",
-        openWhatsappDirect: "Open WhatsApp",
-        noPrepayNote: '<i class="fa-solid fa-lock text-gold-400 me-1"></i> Pay driver in EUR, USD, GBP or EGP',
-        btnCopy: "Copy Booking Summary",
-        routesTag: "Transparent Pricing",
-        routesTitle: "Popular Airport & Resort Routes",
-        routesDesc: "All prices are per private vehicle (not per person) including airport parking, taxes, and meet & greet service.",
-        selectRouteBtn: "Select This Route",
-        fleetTag: "Comfort & Safety",
-        fleetTitle: "Our Modern Air-Conditioned Fleet",
-        fleetDesc: "Clean, sanitized, late-model vehicles driven by licensed professional chauffeurs.",
-        why1Title: "Flight Delay Protection",
-        why1Desc: "We monitor your flight in real-time. If your flight is delayed, your driver waits at no extra cost.",
-        why2Title: "VIP Meet & Greet",
-        why2Desc: "Your driver greets you outside the arrivals terminal holding a clear sign with your name.",
-        why3Title: "100% Fixed Rates",
-        why3Desc: "No hidden fees, no meter surprises, and no prepayment required. Pay cash directly to your driver.",
-        why4Title: "24/7 Direct Support",
-        why4Desc: "Reach our dispatch team anytime via WhatsApp or Email for instant changes or assistance.",
-        footerDesc: "Premier private airport & hotel transfer specialists serving Hurghada, Safaga, Soma Bay, Makadi Bay, El Gouna & Luxor.",
-        footerContact: "Direct Reservations",
-        footerCta: "Book Your Transfer Now"
-      },
-      ar: {
-        brandSub: "توصيل مطارات وفنادق VIP",
-        navBook: "احجز رحلتك",
-        navRoutes: "الأسعار الثابتة",
-        navFleet: "أسطول السيارات",
-        navWhy: "لماذا نحن",
-        navWhatsapp: "واتساب 24/7",
-        heroBadge: "خدمة الليموزين والتوصيل الخاص بالبحر الأحمر",
-        heroTitle: 'توصيل خاص وفاخر في جميع أنحاء <span class="text-gold-400">البحر الأحمر</span>',
-        heroDesc: "استقبال وتوصيل مريح من مطار الغردقة (HRG) إلى سفاجا، سوما باي، مكادي، الجونة والأقصر. أسعار ثابتة، سيارات حديثة مكيفة، وسائقون محترفون.",
-        pillFlight: "متابعة مواعيد الطيران مجاناً",
-        pillMeet: "استقبال بالاسم في المطار",
-        pillPay: "الدفع نقداً عند الوصول",
-        pillSupport: "تأكيد فوري للحجز",
-        formTitle: "احجز سيارتك الخاصة الآن",
-        formSubtitle: "تأكيد فوري عبر واتساب أو البريد الإلكتروني • بدون دفع مسبق",
-        estPriceLabel: "التكلفة التقديرية",
-        oneWay: "ذهاب فقط",
-        roundTrip: "ذهاب وعودة (خصم 10%)",
-        labelPickup: "مكان الانطلاق *",
-        labelDropoff: "وجهة الوصول *",
-        labelDate: "تاريخ الرحلة *",
-        labelTime: "وقت التحرك *",
-        labelVehicle: "نوع السيارة *",
-        labelName: "الاسم بالكامل *",
-        labelPax: "عدد الركاب *",
-        labelFlight: "رقم الرحلة / الغرفة",
-        labelNotes: "اسم الفندق أو طلبات خاصة (كرسي أطفال، حقائب إضافية)",
-        btnBookWhatsapp: "احجز عبر واتساب",
-        btnBookEmail: "احجز عبر البريد الإلكتروني",
-        popupBlockedMsg: "تم حظر النافذة المنبثقة؟ اضغط لفتح واتساب مباشرة:",
-        openWhatsappDirect: "فتح واتساب الآن",
-        noPrepayNote: '<i class="fa-solid fa-lock text-gold-400 me-1"></i> الدفع للسائق باليورو أو الدولار أو الجنيه',
-        btnCopy: "نسخ تفاصيل الحجز",
-        routesTag: "أسعار واضحة وثابتة",
-        routesTitle: "أشهر وجهات المطارات والمنتجعات",
-        routesDesc: "جميع الأسعار للسيارة الخاصة بالكامل (وليس للفرد) شاملة رسوم المطار والاستقبال.",
-        selectRouteBtn: "اختر هذه الوجهة",
-        fleetTag: "الراحة والأمان",
-        fleetTitle: "أسطول سياراتنا الحديثة والمكيفة",
-        fleetDesc: "سيارات حديثة ومعقمة بالكامل يقودها سائقون محترفون ومرخصون.",
-        why1Title: "متابعة تأخير الطيران",
-        why1Desc: "نتابع رحلتك الجوية لحظة بلحظة. في حالة تأخير الطائرة، ينتظرك السائق بدون أي رسوم إضافية.",
-        why2Title: "استقبال VIP بالاسم",
-        why2Desc: "ينتظرك السائق أمام صالة الوصول حاملاً لافتة واضحة باسمك لمساعدتك في الحقائب.",
-        why3Title: "أسعار ثابتة 100%",
-        why3Desc: "لا توجد رسوم خفية ولا عدادات مفاجئة. ادفع نقداً للسائق عند الوصول.",
-        why4Title: "دعم مباشر على مدار الساعة",
-        why4Desc: "تواصل مع فريقنا في أي وقت عبر واتساب أو الإيميل لتعديل حجزك فوراً.",
-        footerDesc: "متخصصون في خدمات التوصيل الخاص من وإلى مطار الغردقة، سفاجا، سوما باي، مكادي، الجونة والأقصر.",
-        footerContact: "الحجز المباشر",
-        footerCta: "احجز رحلتك الآن"
+    const DEFAULT_CONFIG = {
+      ownerPin: "2026",
+      luxor: { bus: 55, hiace: 85, private: 185 },
+      cairo: { bus: 60, hiace: 95, private: 210 },
+      adventures: { sea: 28, safari: 25, diving: 45 },
+      transferFormula: {
+        baseFee: 10,
+        sedanPerKm: 0.35,
+        hiacePerKm: 0.50,
+        busPerKm: 0.85
       }
     };
 
-    function toggleLanguage() {
-      currentLang = currentLang === "en" ? "ar" : "en";
-      const html = document.documentElement;
-      html.lang = currentLang;
-      html.dir = currentLang === "ar" ? "rtl" : "ltr";
+    let appConfig = loadConfig();
+    let isOwnerUnlocked = false;
 
-      document.getElementById("langLabel").textContent = currentLang === "en" ? "العربية" : "English";
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[currentLang][key]) {
-          el.innerHTML = translations[currentLang][key];
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            ...DEFAULT_CONFIG,
+            ...p,
+            luxor: { ...DEFAULT_CONFIG.luxor, ...(p.luxor || {}) },
+            cairo: { ...DEFAULT_CONFIG.cairo, ...(p.cairo || {}) },
+            adventures: { ...DEFAULT_CONFIG.adventures, ...(p.adventures || {}) },
+            transferFormula: { ...DEFAULT_CONFIG.transferFormula, ...(p.transferFormula || {}) }
+          };
         }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    const EGYPT_ZONES = [
+      { id: "hrg_airport", name: "Hurghada Airport (HRG)", lat: 27.1783, lng: 33.7994, pickupAddon: 0 },
+      { id: "hurghada", name: "Hurghada", lat: 27.2579, lng: 33.8116, pickupAddon: 0 },
+      { id: "safaga", name: "Safaga", lat: 26.7491, lng: 33.9365, pickupAddon: 0 },
+      { id: "soma_bay", name: "Soma Bay", lat: 26.8548, lng: 33.9876, pickupAddon: 5 },
+      { id: "makadi", name: "Makadi Bay", lat: 26.9912, lng: 33.8995, pickupAddon: 5 },
+      { id: "sahl_hasheesh", name: "Sahl Hasheesh", lat: 27.0436, lng: 33.8965, pickupAddon: 5 },
+      { id: "el_gouna", name: "El Gouna", lat: 27.3942, lng: 33.6782, pickupAddon: 5 },
+      { id: "marsa_alam", name: "Marsa Alam & Airport (RMF)", lat: 25.0676, lng: 34.8790, pickupAddon: 20 },
+      { id: "luxor", name: "Luxor & Airport (LXR)", lat: 25.6872, lng: 32.6396, pickupAddon: 30 },
+      { id: "aswan", name: "Aswan & Airport (ASW)", lat: 24.0889, lng: 32.8998, pickupAddon: 45 },
+      { id: "cairo_airport", name: "Cairo Airport (CAI)", lat: 30.1114, lng: 31.4139, pickupAddon: 40 },
+      { id: "cairo_giza", name: "Cairo, Giza & Sphinx (SPX)", lat: 30.0131, lng: 31.2089, pickupAddon: 40 },
+      { id: "alexandria", name: "Alexandria & Borg El Arab (HBE)", lat: 31.2001, lng: 29.9187, pickupAddon: 55 },
+      { id: "sharm", name: "Sharm El Sheikh & Airport (SSH)", lat: 27.9158, lng: 34.3299, pickupAddon: 50 }
+    ];
+
+    const EGYPT_DIRECTORY = [
+      { name: "Hurghada International Airport (HRG)", region: "Airports", type: "Airport", zoneId: "hrg_airport", city: "Hurghada" },
+      { name: "Cairo International Airport (CAI)", region: "Airports", type: "Airport", zoneId: "cairo_airport", city: "Cairo" },
+      { name: "Sphinx International Airport (SPX)", region: "Airports", type: "Airport", zoneId: "cairo_giza", city: "Giza / Cairo" },
+      { name: "Luxor International Airport (LXR)", region: "Airports", type: "Airport", zoneId: "luxor", city: "Luxor" },
+      { name: "Aswan International Airport (ASW)", region: "Airports", type: "Airport", zoneId: "aswan", city: "Aswan" },
+      { name: "Sharm El Sheikh International Airport (SSH)", region: "Airports", type: "Airport", zoneId: "sharm", city: "Sharm El Sheikh" },
+      { name: "Marsa Alam International Airport (RMF)", region: "Airports", type: "Airport", zoneId: "marsa_alam", city: "Marsa Alam" },
+      { name: "Borg El Arab International Airport (HBE)", region: "Airports", type: "Airport", zoneId: "alexandria", city: "Alexandria" },
+
+      { name: "Menaville Safaga Beach Resort", region: "Safaga & Soma Bay", type: "Hotel", zoneId: "safaga", city: "Safaga" },
+      { name: "Imperial Shams Abu Soma Resort", region: "Safaga & Soma Bay", type: "Hotel", zoneId: "safaga", city: "Safaga" },
+      { name: "Caribbean World Resort Soma Bay", region: "Safaga & Soma Bay", type: "Hotel", zoneId: "soma_bay", city: "Soma Bay" },
+      { name: "Kempinski Hotel Soma Bay", region: "Safaga & Soma Bay", type: "Hotel", zoneId: "soma_bay", city: "Soma Bay" },
+      { name: "Sentido Palm Royale Soma Bay", region: "Safaga & Soma Bay", type: "Hotel", zoneId: "soma_bay", city: "Soma Bay" },
+
+      { name: "Steigenberger ALDAU Beach Hotel", region: "Hurghada", type: "Hotel", zoneId: "hurghada", city: "Hurghada" },
+      { name: "Pickalbatros White Beach Resort", region: "Hurghada", type: "Hotel", zoneId: "hurghada", city: "Hurghada" },
+      { name: "Swiss Inn Resort Hurghada", region: "Hurghada", type: "Hotel", zoneId: "hurghada", city: "Hurghada" },
+      { name: "Marriott Hurghada Beach Resort", region: "Hurghada", type: "Hotel", zoneId: "hurghada", city: "Hurghada" },
+
+      { name: "Jaz Makadina Resort", region: "Makadi & Sahl Hasheesh", type: "Hotel", zoneId: "makadi", city: "Makadi Bay" },
+      { name: "Steigenberger Makadi", region: "Makadi & Sahl Hasheesh", type: "Hotel", zoneId: "makadi", city: "Makadi Bay" },
+      { name: "The Oberoi Beach Resort, Sahl Hasheesh", region: "Makadi & Sahl Hasheesh", type: "Hotel", zoneId: "sahl_hasheesh", city: "Sahl Hasheesh" },
+      { name: "Premier Le Reve Hotel & Spa", region: "Makadi & Sahl Hasheesh", type: "Hotel", zoneId: "sahl_hasheesh", city: "Sahl Hasheesh" },
+
+      { name: "Sheraton Miramar Resort El Gouna", region: "El Gouna & Marsa Alam", type: "Hotel", zoneId: "el_gouna", city: "El Gouna" },
+      { name: "Steigenberger Golf Resort El Gouna", region: "El Gouna & Marsa Alam", type: "Hotel", zoneId: "el_gouna", city: "El Gouna" },
+      { name: "Three Corners Fayrouz Plaza Beach Resort", region: "El Gouna & Marsa Alam", type: "Hotel", zoneId: "marsa_alam", city: "Marsa Alam" },
+      { name: "Hilton Marsa Nubian Resort", region: "El Gouna & Marsa Alam", type: "Hotel", zoneId: "marsa_alam", city: "Marsa Alam" },
+
+      { name: "Marriott Mena House, Cairo", region: "Cairo & Giza", type: "Hotel", zoneId: "cairo_giza", city: "Giza" },
+      { name: "Four Seasons Hotel Cairo at Nile Plaza", region: "Cairo & Giza", type: "Hotel", zoneId: "cairo_giza", city: "Cairo" },
+      { name: "The St. Regis Cairo", region: "Cairo & Giza", type: "Hotel", zoneId: "cairo_giza", city: "Cairo" },
+      { name: "Steigenberger Hotel El Tahrir Cairo", region: "Cairo & Giza", type: "Hotel", zoneId: "cairo_giza", city: "Downtown Cairo" },
+
+      { name: "Sofitel Winter Palace Luxor", region: "Luxor & Aswan", type: "Hotel", zoneId: "luxor", city: "Luxor" },
+      { name: "Steigenberger Nile Palace Luxor", region: "Luxor & Aswan", type: "Hotel", zoneId: "luxor", city: "Luxor" },
+      { name: "Hilton Luxor Resort & Spa", region: "Luxor & Aswan", type: "Hotel", zoneId: "luxor", city: "Luxor" },
+      { name: "Sofitel Legend Old Cataract Aswan", region: "Luxor & Aswan", type: "Hotel", zoneId: "aswan", city: "Aswan" },
+
+      { name: "Four Seasons Resort Sharm El Sheikh", region: "Sharm, Alex & North Coast", type: "Hotel", zoneId: "sharm", city: "Sharm El Sheikh" },
+      { name: "Rixos Premium Seagate Sharm El Sheikh", region: "Sharm, Alex & North Coast", type: "Hotel", zoneId: "sharm", city: "Sharm El Sheikh" },
+      { name: "Four Seasons Hotel Alexandria at San Stefano", region: "Sharm, Alex & North Coast", type: "Hotel", zoneId: "alexandria", city: "Alexandria" },
+      { name: "Al Alamein Hotel (North Coast)", region: "Sharm, Alex & North Coast", type: "Hotel", zoneId: "alexandria", city: "North Coast" }
+    ];
+
+    function computeRoadDistanceKm(zoneA, zoneB) {
+      if (zoneA === zoneB) return 15;
+      const a = EGYPT_ZONES.find((z) => z.id === zoneA) || EGYPT_ZONES[0];
+      const b = EGYPT_ZONES.find((z) => z.id === zoneB) || EGYPT_ZONES[1];
+      const R = 6371;
+      const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+      const dLon = ((b.lng - a.lng) * Math.PI) / 180;
+      const lat1 = (a.lat * Math.PI) / 180;
+      const lat2 = (b.lat * Math.PI) / 180;
+      const h =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.sin(dLon / 2) * Math.sin(dLon / 2) * Math.cos(lat1) * Math.cos(lat2);
+      const straight = 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+      return Math.max(15, Math.round(straight * 1.28));
+    }
+
+    function formatDuration(km) {
+      const mins = Math.round((km / 75) * 60 + 10);
+      if (mins < 60) return `~${mins} min`;
+      const hrs = Math.floor(mins / 60);
+      const rem = mins % 60;
+      return rem > 0 ? `~${hrs}h ${rem}m` : `~${hrs}h`;
+    }
+
+    function calculateTransferFare(zoneA, zoneB, vehicleClass, customKm = null) {
+      const km = customKm && customKm > 0 ? Math.round(customKm) : computeRoadDistanceKm(zoneA, zoneB);
+      const f = appConfig.transferFormula;
+      const rate = vehicleClass === 'hiace' ? f.hiacePerKm : vehicleClass === 'bus' ? f.busPerKm : f.sedanPerKm;
+      const raw = f.baseFee + km * rate;
+      const price = Math.max(15, Math.round(raw / 5) * 5);
+      return { km, duration: formatDuration(km), price, rate };
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.spa-page').forEach((p) => p.classList.remove('active'));
+      const target = document.getElementById(`page-${pageId}`) || document.getElementById('page-home');
+      target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === pageId;
+        btn.classList.toggle('bg-champagne-500', active);
+        btn.classList.toggle('text-navy-950', active);
+        btn.classList.toggle('text-slate-300', !active);
       });
+      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === pageId;
+        btn.classList.toggle('text-champagne-400', active);
+        btn.classList.toggle('bg-white/10', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function setTripType(type) {
-      tripType = type;
-      const btnOneWay = document.getElementById("btnOneWay");
-      const btnRoundTrip = document.getElementById("btnRoundTrip");
+    function populateSelectors() {
+      document.querySelectorAll('.zone-select').forEach((sel) => {
+        const prev = sel.value;
+        sel.innerHTML = EGYPT_ZONES.map((z) => `<option value="${z.id}">${z.name}</option>`).join('');
+        if (prev) sel.value = prev;
+      });
+      document.getElementById('homePickupZone').value = 'hrg_airport';
+      document.getElementById('homeDropoffZone').value = 'safaga';
+      document.getElementById('trFromZone').value = 'hrg_airport';
+      document.getElementById('trToZone').value = 'safaga';
 
-      if (type === "One-Way") {
-        btnOneWay.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gold-500 text-navy-950 shadow";
-        btnRoundTrip.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white";
+      const dl = document.getElementById('allEgyptPlacesList');
+      dl.innerHTML = EGYPT_DIRECTORY.map((d) => `<option value="${d.name}"></option>`).join('');
+    }
+
+    function updateHomeEstimator() {
+      const service = document.getElementById('homeServiceType').value;
+      const pZoneId = document.getElementById('homePickupZone').value;
+      const dZoneId = document.getElementById('homeDropoffZone').value;
+      const vehicle = document.getElementById('homeVehicleClass').value;
+      const guests = Math.max(1, parseInt(document.getElementById('homeGuests').value || '1', 10));
+
+      const isTransfer = service === 'transfer';
+      document.getElementById('homeVehicleWrapper').classList.toggle('hidden', !isTransfer);
+      document.getElementById('homeDropoffZoneWrapper').classList.toggle('hidden', !isTransfer);
+      document.getElementById('homeDropoffFreeWrapper').classList.toggle('hidden', !isTransfer);
+
+      const pZone = EGYPT_ZONES.find((z) => z.id === pZoneId) || EGYPT_ZONES[0];
+
+      if (isTransfer) {
+        const calc = calculateTransferFare(pZoneId, dZoneId, vehicle);
+        const cap = vehicle === 'sedan' ? 3 : vehicle === 'hiace' ? 10 : 35;
+        const count = Math.ceil(guests / cap);
+        const total = calc.price * count;
+        document.getElementById('homeDistanceLabel').textContent = `Distance: ~${calc.km} km (${calc.duration})`;
+        document.getElementById('homeFormulaLabel').textContent = `$${calc.price} × ${count} ${vehicle.toUpperCase()} (${guests} guests)`;
+        document.getElementById('homeTotalPrice').textContent = `$${total}`;
+        return { total, summary: `~${calc.km} km (${calc.duration}) • ${count}x ${vehicle.toUpperCase()}` };
+      }
+
+      const addon = pZone.pickupAddon || 0;
+      if (service.startsWith('luxor_') || service.startsWith('cairo_')) {
+        const [city, tier] = service.split('_');
+        const dist = computeRoadDistanceKm(pZoneId, city === 'luxor' ? 'luxor' : 'cairo_giza');
+        const base = appConfig[city][tier];
+        if (tier === 'private') {
+          const cars = Math.ceil(guests / 4);
+          const perCar = base + addon * 2;
+          const total = perCar * cars;
+          document.getElementById('homeDistanceLabel').textContent = `Route Distance: ~${dist} km`;
+          document.getElementById('homeFormulaLabel').textContent = `$${perCar} / private car × ${cars}`;
+          document.getElementById('homeTotalPrice').textContent = `$${total}`;
+          return { total, summary: `~${dist} km • ${cars} Private Car(s)` };
+        }
+        const perPax = base + addon;
+        const total = perPax * guests;
+        document.getElementById('homeDistanceLabel').textContent = `Route Distance: ~${dist} km`;
+        document.getElementById('homeFormulaLabel').textContent = `$${perPax} / guest × ${guests}`;
+        document.getElementById('homeTotalPrice').textContent = `$${total}`;
+        return { total, summary: `~${dist} km • $${perPax}/pax × ${guests}` };
+      }
+
+      const baseAdv = appConfig.adventures[service] || 28;
+      const perPax = baseAdv + Math.round(addon * 0.5);
+      const total = perPax * guests;
+      document.getElementById('homeDistanceLabel').textContent = `Zone: ${pZone.name}`;
+      document.getElementById('homeFormulaLabel').textContent = `$${perPax} / guest × ${guests}`;
+      document.getElementById('homeTotalPrice').textContent = `$${total}`;
+      return { total, summary: `${pZone.name} • $${perPax}/pax × ${guests}` };
+    }
+
+    function renderLuxorCairoPage() {
+      const zoneKey = document.getElementById('lcPickupZoneSelect').value;
+      const addon = zoneKey === 'hurghada' ? 0 : zoneKey === 'marsa_alam' ? 25 : 5;
+      const zMap = { hurghada: 'safaga', makadi_gouna: 'makadi', soma_bay: 'soma_bay', marsa_alam: 'marsa_alam' };
+      const zId = zMap[zoneKey] || 'safaga';
+
+      document.getElementById('luxorDistBadge').textContent = `~${computeRoadDistanceKm(zId, 'luxor')} km road distance`;
+      document.getElementById('cairoDistBadge').textContent = `~${computeRoadDistanceKm(zId, 'cairo_giza')} km road distance`;
+
+      const renderCity = (obj) => `
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-navy-950/90 border border-white/10">
+          <div>
+            <div class="font-bold text-white text-sm"><i class="fa-solid fa-bus text-champagne-400 mr-2"></i>Bus</div>
+            <div class="text-[11px] text-slate-400">A/C Coach • Guide • Lunch</div>
+          </div>
+          <div class="text-right">
+            <span class="text-lg font-extrabold text-champagne-400">$${obj.bus + addon}</span>
+            <span class="text-[11px] text-slate-400 block">/ person</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-navy-950/90 border border-white/10">
+          <div>
+            <div class="font-bold text-white text-sm"><i class="fa-solid fa-van-shuttle text-champagne-400 mr-2"></i>HiAce</div>
+            <div class="text-[11px] text-slate-400">Small Group Van • Guide • Lunch</div>
+          </div>
+          <div class="text-right">
+            <span class="text-lg font-extrabold text-champagne-400">$${obj.hiace + addon}</span>
+            <span class="text-[11px] text-slate-400 block">/ person</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-navy-950/90 border border-champagne-500/35">
+          <div>
+            <div class="font-bold text-white text-sm"><i class="fa-solid fa-car-side text-champagne-400 mr-2"></i>Private</div>
+            <div class="text-[11px] text-slate-400">Private Car • Flexible Schedule</div>
+          </div>
+          <div class="text-right">
+            <span class="text-lg font-extrabold text-champagne-400">$${obj.private + addon * 2}</span>
+            <span class="text-[11px] text-slate-400 block">/ car</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('luxorTiersContainer').innerHTML = renderCity(appConfig.luxor);
+      document.getElementById('cairoTiersContainer').innerHTML = renderCity(appConfig.cairo);
+    }
+
+    function renderAdventuresPage() {
+      const zoneKey = document.getElementById('advPickupZoneSelect').value;
+      const addon = zoneKey === 'hurghada' ? 0 : zoneKey === 'marsa_alam' ? 15 : 5;
+
+      const cards = [
+        {
+          key: 'sea',
+          badge: 'Sea Trip & Islands',
+          icon: 'fa-ship',
+          title: 'Red Sea Boat & Island Excursion',
+          desc: 'Full-day Red Sea cruise, snorkeling stops, island relaxation, lunch & drinks.',
+          img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+          price: appConfig.adventures.sea + addon
+        },
+        {
+          key: 'safari',
+          badge: 'Desert Safari',
+          icon: 'fa-mountain-sun',
+          title: 'Desert Safari (4x4 Jeep, Quad & Dinner)',
+          desc: 'Quad bikes, 4x4 desert dunes, sunset views & Bedouin evening.',
+          img: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=80',
+          price: appConfig.adventures.safari + addon
+        },
+        {
+          key: 'diving',
+          badge: 'Scuba Diving',
+          icon: 'fa-water',
+          title: 'Red Sea Scuba Diving',
+          desc: 'Guided scuba dives with equipment and instructor across vibrant Red Sea reefs.',
+          img: 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=1000&q=80',
+          price: appConfig.adventures.diving + addon
+        }
+      ];
+
+      document.getElementById('adventuresCardsGrid').innerHTML = cards
+        .map(
+          (c) => `
+          <article class="rounded-3xl overflow-hidden bg-navy-900 border border-white/15 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="relative h-52 overflow-hidden">
+                <img src="${c.img}" onerror="this.onerror=null;this.src='https://placehold.co/900x500/091022/d4af37?text=${encodeURIComponent(c.badge)}';" alt="${c.title}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent"></div>
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold bg-navy-950/85 text-champagne-300 border border-white/15">
+                  <i class="fa-solid ${c.icon} mr-1"></i> ${c.badge}
+                </span>
+                <div class="absolute bottom-3 right-4 text-right">
+                  <span class="text-2xl font-extrabold text-champagne-400">$${c.price}</span>
+                  <span class="text-xs text-white">/ pax</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-bold text-white mb-2">${c.title}</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">${c.desc}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="bookSubpageTrip('${c.key}', 'advCustomHotelInput')" class="w-full py-3 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">
+                Book Now ($${c.price} / person)
+              </button>
+            </div>
+          </article>`
+        )
+        .join('');
+    }
+
+    function updateTransfersSubpage() {
+      const fromId = document.getElementById('trFromZone').value;
+      const toId = document.getElementById('trToZone').value;
+      const veh = document.getElementById('trVehicleType').value;
+      const manualVal = parseFloat(document.getElementById('trManualKmOverride').value);
+      const customKm = !isNaN(manualVal) && manualVal > 0 ? manualVal : null;
+
+      const res = calculateTransferFare(fromId, toId, veh, customKm);
+      document.getElementById('trCalcKm').textContent = `${res.km} km${customKm ? ' (Custom)' : ''}`;
+      document.getElementById('trCalcTime').textContent = res.duration;
+      document.getElementById('trCalcRateKm').textContent = `$${res.rate.toFixed(2)} / km`;
+      document.getElementById('trCalcPrice').textContent = `$${res.price}`;
+
+      const corridors = [
+        ["hrg_airport", "hurghada", "Hurghada Airport ↔ Hurghada"],
+        ["hrg_airport", "safaga", "Hurghada Airport ↔ Safaga"],
+        ["hrg_airport", "soma_bay", "Hurghada Airport ↔ Soma Bay"],
+        ["hrg_airport", "makadi", "Hurghada Airport ↔ Makadi / Sahl Hasheesh"],
+        ["hrg_airport", "el_gouna", "Hurghada Airport ↔ El Gouna"],
+        ["safaga", "marsa_alam", "Safaga / Hurghada ↔ Marsa Alam"],
+        ["safaga", "luxor", "Safaga / Hurghada ↔ Luxor"],
+        ["safaga", "cairo_giza", "Safaga / Hurghada ↔ Cairo / Giza"],
+        ["cairo_airport", "cairo_giza", "Cairo Airport ↔ Cairo / Giza"]
+      ];
+
+      document.getElementById('popularRoutesGrid').innerHTML = corridors
+        .map(([a, b, label]) => {
+          const s = calculateTransferFare(a, b, 'sedan');
+          const h = calculateTransferFare(a, b, 'hiace');
+          return `
+            <div class="bg-navy-900 border border-white/10 hover:border-emerald-400/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+              <div>
+                <div class="text-[11px] text-slate-400 mb-1"><i class="fa-solid fa-road text-emerald-400 mr-1"></i>~${s.km} km (${s.duration})</div>
+                <div class="font-bold text-sm text-white">${label}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+                <div>
+                  <span class="text-slate-400">Sedan:</span> <strong class="text-champagne-400">$${s.price}</strong>
+                  <span class="text-slate-500 mx-1">|</span>
+                  <span class="text-slate-400">HiAce:</span> <strong class="text-white">$${h.price}</strong>
+                </div>
+                <button type="button" onclick="applyTransferPair('${a}', '${b}')" class="font-extrabold text-emerald-400 hover:underline">
+                  Select →
+                </button>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    let activeRegion = 'ALL';
+    function renderDirectorySubpage() {
+      const q = document.getElementById('dirSearchInput').value.trim().toLowerCase();
+      const filtered = EGYPT_DIRECTORY.filter((item) => {
+        const regOk = activeRegion === 'ALL' || item.region === activeRegion;
+        const qOk =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.city.toLowerCase().includes(q) ||
+          item.region.toLowerCase().includes(q);
+        return regOk && qOk;
+      });
+
+      document.getElementById('dirCardsGrid').innerHTML = filtered
+        .map((item) => {
+          const dist = computeRoadDistanceKm('hrg_airport', item.zoneId);
+          const fare = calculateTransferFare('hrg_airport', item.zoneId, 'sedan');
+          const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ', Egypt')}`;
+
+          return `
+            <div class="bg-navy-900 border border-white/10 hover:border-champagne-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                    item.type === 'Airport'
+                      ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
+                      : 'bg-champagne-500/15 text-champagne-300 border border-champagne-500/30'
+                  }">${item.type}</span>
+                  <span class="text-[11px] text-slate-400">~${dist} km from HRG ($${fare.price})</span>
+                </div>
+                <div class="font-bold text-sm text-white">${item.name}</div>
+                <div class="text-xs text-slate-400 mt-0.5">${item.city}</div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-white/10">
+                <button type="button" onclick="setPlaceFromDir('pickup', '${item.zoneId}', '${item.name.replace(/'/g, "\\'")}')" class="py-2 rounded-xl bg-champagne-500/15 hover:bg-champagne-500 text-champagne-300 hover:text-navy-950 text-[11px] font-extrabold transition">
+                  Pickup
+                </button>
+                <button type="button" onclick="setPlaceFromDir('dropoff', '${item.zoneId}', '${item.name.replace(/'/g, "\\'")}')" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-navy-950 text-[11px] font-extrabold transition">
+                  Drop-off
+                </button>
+                <a href="${mapHref}" target="_blank" rel="noopener" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200 flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-location-dot text-champagne-400"></i> Map
+                </a>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    window.clearManualKm = function () {
+      document.getElementById('trManualKmOverride').value = '';
+      updateTransfersSubpage();
+    };
+
+    window.bookSubpageTrip = function (serviceCode, customInputId) {
+      document.getElementById('homeServiceType').value = serviceCode;
+      const customVal = document.getElementById(customInputId)?.value.trim();
+      if (customVal) document.getElementById('homePickupFree').value = customVal;
+      updateHomeEstimator();
+      navigateTo('home');
+    };
+
+    window.applyTransferPair = function (fromId, toId) {
+      document.getElementById('trFromZone').value = fromId;
+      document.getElementById('trToZone').value = toId;
+      document.getElementById('trManualKmOverride').value = '';
+      updateTransfersSubpage();
+    };
+
+    window.bookCustomTransferFromPage = function () {
+      document.getElementById('homeServiceType').value = 'transfer';
+      document.getElementById('homePickupZone').value = document.getElementById('trFromZone').value;
+      document.getElementById('homeDropoffZone').value = document.getElementById('trToZone').value;
+      document.getElementById('homeVehicleClass').value = document.getElementById('trVehicleType').value;
+      const cFrom = document.getElementById('trCustomFrom').value.trim();
+      const cTo = document.getElementById('trCustomTo').value.trim();
+      if (cFrom) document.getElementById('homePickupFree').value = cFrom;
+      if (cTo) document.getElementById('homeDropoffFree').value = cTo;
+      updateHomeEstimator();
+      navigateTo('home');
+    };
+
+    window.setPlaceFromDir = function (role, zoneId, placeName) {
+      document.getElementById('homeServiceType').value = 'transfer';
+      if (role === 'pickup') {
+        document.getElementById('homePickupZone').value = zoneId;
+        document.getElementById('homePickupFree').value = placeName;
       } else {
-        btnRoundTrip.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gold-500 text-navy-950 shadow";
-        btnOneWay.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white";
+        document.getElementById('homeDropoffZone').value = zoneId;
+        document.getElementById('homeDropoffFree').value = placeName;
       }
-      updateEstimate();
+      updateHomeEstimator();
+      navigateTo('home');
+    };
+
+    document.getElementById('homeBookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const sSel = document.getElementById('homeServiceType');
+      const serviceLabel = sSel.options[sSel.selectedIndex].text;
+      const pickupText = document.getElementById('homePickupFree').value.trim();
+      const dropoffText = document.getElementById('homeDropoffFree').value.trim();
+      const pZoneLabel = document.getElementById('homePickupZone').options[document.getElementById('homePickupZone').selectedIndex].text;
+      const dZoneLabel = document.getElementById('homeDropoffZone').options[document.getElementById('homeDropoffZone').selectedIndex].text;
+      const date = document.getElementById('homeDate').value;
+      const guests = document.getElementById('homeGuests').value;
+      const { total, summary } = updateHomeEstimator();
+
+      const msg = [
+        `Hello Red Sea & Egypt Elite, I would like to book:`,
+        `• Service: ${serviceLabel}`,
+        `• Pickup: ${pickupText} (${pZoneLabel})`,
+        sSel.value === 'transfer' ? `• Drop-off: ${dropoffText} (${dZoneLabel})` : null,
+        `• Date: ${date}`,
+        `• Guests: ${guests}`,
+        `• Distance / Calc: ${summary}`,
+        `• Total Price: $${total}`
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    // Owner Auth & Panel
+    window.handleOwnerAccessClick = function () {
+      if (isOwnerUnlocked) return openOwnerDashboard();
+      document.getElementById('ownerPinError').classList.add('hidden');
+      document.getElementById('ownerPinInput').value = '';
+      document.getElementById('ownerLoginModal').classList.remove('hidden');
+      document.getElementById('ownerLoginModal').classList.add('flex');
+    };
+
+    window.closeOwnerLoginModal = function () {
+      document.getElementById('ownerLoginModal').classList.add('hidden');
+      document.getElementById('ownerLoginModal').classList.remove('flex');
+    };
+
+    document.getElementById('ownerPinForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (document.getElementById('ownerPinInput').value.trim() === appConfig.ownerPin) {
+        isOwnerUnlocked = true;
+        document.getElementById('footerLockIcon').className = 'fa-solid fa-unlock text-xs text-champagne-400';
+        const badge = document.getElementById('ownerActiveBadge');
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        closeOwnerLoginModal();
+        openOwnerDashboard();
+      } else {
+        document.getElementById('ownerPinError').classList.remove('hidden');
+      }
+    });
+
+    window.openOwnerDashboard = function () {
+      if (!isOwnerUnlocked) return handleOwnerAccessClick();
+      document.getElementById('editLuxorBus').value = appConfig.luxor.bus;
+      document.getElementById('editLuxorHiace').value = appConfig.luxor.hiace;
+      document.getElementById('editLuxorPrivate').value = appConfig.luxor.private;
+      document.getElementById('editCairoBus').value = appConfig.cairo.bus;
+      document.getElementById('editCairoHiace').value = appConfig.cairo.hiace;
+      document.getElementById('editCairoPrivate').value = appConfig.cairo.private;
+      document.getElementById('editSeaRate').value = appConfig.adventures.sea;
+      document.getElementById('editSafariRate').value = appConfig.adventures.safari;
+      document.getElementById('editDivingRate').value = appConfig.adventures.diving;
+      document.getElementById('editTrBase').value = appConfig.transferFormula.baseFee;
+      document.getElementById('editTrSedanKm').value = appConfig.transferFormula.sedanPerKm;
+      document.getElementById('editTrHiaceKm').value = appConfig.transferFormula.hiacePerKm;
+      document.getElementById('editTrBusKm').value = appConfig.transferFormula.busPerKm;
+      document.getElementById('editOwnerPin').value = appConfig.ownerPin;
+      document.getElementById('ownerSaveToast').classList.add('hidden');
+      document.getElementById('ownerDashboardModal').classList.remove('hidden');
+      document.getElementById('ownerDashboardModal').classList.add('flex');
+    };
+
+    window.closeOwnerDashboard = function () {
+      document.getElementById('ownerDashboardModal').classList.add('hidden');
+      document.getElementById('ownerDashboardModal').classList.remove('flex');
+    };
+
+    window.lockOwnerSession = function () {
+      isOwnerUnlocked = false;
+      document.getElementById('footerLockIcon').className = 'fa-solid fa-lock text-xs';
+      const badge = document.getElementById('ownerActiveBadge');
+      badge.classList.add('hidden');
+      badge.classList.remove('inline-flex');
+      closeOwnerDashboard();
+    };
+
+    window.saveOwnerConfig = function () {
+      if (!isOwnerUnlocked) return;
+      appConfig.luxor.bus = Math.max(1, Number(document.getElementById('editLuxorBus').value) || 55);
+      appConfig.luxor.hiace = Math.max(1, Number(document.getElementById('editLuxorHiace').value) || 85);
+      appConfig.luxor.private = Math.max(1, Number(document.getElementById('editLuxorPrivate').value) || 185);
+      appConfig.cairo.bus = Math.max(1, Number(document.getElementById('editCairoBus').value) || 60);
+      appConfig.cairo.hiace = Math.max(1, Number(document.getElementById('editCairoHiace').value) || 95);
+      appConfig.cairo.private = Math.max(1, Number(document.getElementById('editCairoPrivate').value) || 210);
+      appConfig.adventures.sea = Math.max(1, Number(document.getElementById('editSeaRate').value) || 28);
+      appConfig.adventures.safari = Math.max(1, Number(document.getElementById('editSafariRate').value) || 25);
+      appConfig.adventures.diving = Math.max(1, Number(document.getElementById('editDivingRate').value) || 45);
+      appConfig.transferFormula.baseFee = Math.max(0, Number(document.getElementById('editTrBase').value) || 10);
+      appConfig.transferFormula.sedanPerKm = Math.max(0.05, Number(document.getElementById('editTrSedanKm').value) || 0.35);
+      appConfig.transferFormula.hiacePerKm = Math.max(0.05, Number(document.getElementById('editTrHiaceKm').value) || 0.50);
+      appConfig.transferFormula.busPerKm = Math.max(0.05, Number(document.getElementById('editTrBusKm').value) || 0.85);
+      const pin = document.getElementById('editOwnerPin').value.trim();
+      if (pin.length >= 4) appConfig.ownerPin = pin;
+
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig)); } catch (e) {}
+      refreshAll();
+      document.getElementById('ownerSaveToast').classList.remove('hidden');
+    };
+
+    window.resetDefaultConfig = function () {
+      if (!isOwnerUnlocked) return;
+      appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      openOwnerDashboard();
+      refreshAll();
+      document.getElementById('ownerSaveToast').classList.remove('hidden');
+    };
+
+    function refreshAll() {
+      updateHomeEstimator();
+      renderLuxorCairoPage();
+      renderAdventuresPage();
+      updateTransfersSubpage();
+      renderDirectorySubpage();
     }
 
-    // Dynamic Fare Calculator (Base EUR rates)
-    function updateEstimate() {
-      const pickup = document.getElementById("pickupLocation").value;
-      const dropoff = document.getElementById("dropoffLocation").value;
-      const vehicle = document.getElementById("vehicleType").value;
+    ['homeServiceType', 'homeVehicleClass', 'homePickupZone', 'homeDropoffZone', 'homeGuests'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', updateHomeEstimator);
+      document.getElementById(id).addEventListener('input', updateHomeEstimator);
+    });
 
-      let basePrice = 25; // Default rate
+    document.getElementById('lcPickupZoneSelect').addEventListener('change', renderLuxorCairoPage);
+    document.getElementById('advPickupZoneSelect').addEventListener('change', renderAdventuresPage);
+    ['trFromZone', 'trToZone', 'trVehicleType', 'trManualKmOverride'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateTransfersSubpage);
+      document.getElementById(id).addEventListener('change', updateTransfersSubpage);
+    });
 
-      const routeKey = [pickup, dropoff].sort().join(" - ");
-      if (pickup === dropoff) {
-        basePrice = 15;
-      } else if (routeKey.includes("Marsa Alam")) {
-        basePrice = 85;
-      } else if (routeKey.includes("Luxor")) {
-        basePrice = 110;
-      } else if (routeKey.includes("Makadi Bay")) {
-        basePrice = 20;
-      } else if (routeKey.includes("Soma Bay")) {
-        basePrice = 22;
-      } else if (routeKey.includes("Safaga") || routeKey.includes("El Gouna")) {
-        basePrice = 25;
-      } else if (routeKey.includes("Sahl Hasheesh")) {
-        basePrice = 20;
-      } else if (routeKey.includes("Hurghada City")) {
-        basePrice = 15;
-      }
+    document.getElementById('dirSearchInput').addEventListener('input', renderDirectorySubpage);
+    document.querySelectorAll('.dir-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dir-pill').forEach((b) => {
+          b.classList.remove('bg-champagne-500', 'text-navy-950', 'font-extrabold');
+          b.classList.add('bg-navy-900', 'text-slate-300', 'font-bold');
+        });
+        btn.classList.remove('bg-navy-900', 'text-slate-300', 'font-bold');
+        btn.classList.add('bg-champagne-500', 'text-navy-950', 'font-extrabold');
+        activeRegion = btn.getAttribute('data-reg');
+        renderDirectorySubpage();
+      });
+    });
 
-      // Vehicle multiplier
-      if (vehicle.includes("Minivan")) {
-        basePrice += 10;
-      } else if (vehicle.includes("Minibus")) {
-        basePrice += 20;
-      }
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('homeDate').value = tomorrow.toISOString().split('T')[0];
 
-      // Round trip discount (10% off double)
-      if (tripType === "Round-Trip") {
-        basePrice = Math.round(basePrice * 2 * 0.9);
-      }
-
-      document.getElementById("estimatedPrice").textContent = `€${basePrice}`;
-      return `€${basePrice}`;
-    }
-
-    function selectQuickRoute(pickup, dropoff) {
-      document.getElementById("pickupLocation").value = pickup;
-      document.getElementById("dropoffLocation").value = dropoff;
-      updateEstimate();
-      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-      showToast(currentLang === "en" ? "Route selected! Complete your date & time." : "تم اختيار الوجهة! أكمل التاريخ والوقت.");
-    }
-
-    function getBookingData() {
-      const name = document.getElementById("passengerName").value.trim() || "Valued Guest";
-      const pickup = document.getElementById("pickupLocation").value;
-      const dropoff = document.getElementById("dropoffLocation").value;
-      const date = document.getElementById("pickupDate").value || "Not specified";
-      const time = document.getElementById("pickupTime").value || "Not specified";
-      const vehicle = document.getElementById("vehicleType").value;
-      const pax = document.getElementById("passengerCount").value || "2";
-      const flight = document.getElementById("flightNumber").value.trim() || "N/A";
-      const notes = document.getElementById("specialNotes").value.trim() || "None";
-      const price = updateEstimate();
-
-      return { name, pickup, dropoff, date, time, vehicle, pax, flight, notes, price, tripType };
-    }
-
-    function formatBookingMessage(data) {
-      return [
-        "👑 *NEW TRANSFER BOOKING - RED SEA VIP*",
-        "----------------------------------",
-        `👤 *Passenger:* ${data.name}`,
-        `🔄 *Trip Type:* ${data.tripType}`,
-        `📍 *Pickup:* ${data.pickup}`,
-        `🏁 *Drop-off:* ${data.dropoff}`,
-        `📅 *Date:* ${data.date}`,
-        `⏰ *Time:* ${data.time}`,
-        `🚘 *Vehicle:* ${data.vehicle}`,
-        `👥 *Passengers:* ${data.pax}`,
-        `✈️ *Flight / Room:* ${data.flight}`,
-        `📝 *Notes:* ${data.notes}`,
-        `💶 *Estimated Fare:* ${data.price}`,
-        "----------------------------------",
-        "Please confirm availability."
-      ].join("\n");
-    }
-
-    // 1. Send directly to WhatsApp (+20 101 396 8383)
-    function submitViaWhatsApp() {
-      const nameInput = document.getElementById("passengerName");
-      if (!nameInput.value.trim()) {
-        nameInput.focus();
-        showToast(currentLang === "en" ? "Please enter your name first." : "من فضلك أدخل اسمك أولاً.");
-        return;
-      }
-
-      const data = getBookingData();
-      const message = formatBookingMessage(data);
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-      // Update fallback link with the exact generated WhatsApp URL
-      const fallbackBox = document.getElementById("whatsappFallbackBox");
-      const fallbackLink = document.getElementById("whatsappFallbackLink");
-      if (fallbackLink) {
-        fallbackLink.href = url;
-      }
-
-      try {
-        const openedWindow = window.open(url, "_blank", "noopener,noreferrer");
-
-        // If popup blocker or sandboxed iframe blocks window.open, show direct link fallback
-        if (!openedWindow || openedWindow.closed || typeof openedWindow.closed === "undefined") {
-          if (fallbackBox) {
-            fallbackBox.classList.remove("hidden");
-          }
-          showToast(
-            currentLang === "en"
-              ? "Popup blocked. Use the direct WhatsApp button below."
-              : "المتصفح منع النافذة. اضغط على زر فتح واتساب الظاهر بالأسفل."
-          );
-        } else {
-          if (fallbackBox) {
-            fallbackBox.classList.add("hidden");
-          }
-          showToast(
-            currentLang === "en"
-              ? "Opening WhatsApp with your booking details..."
-              : "جاري فتح واتساب بتفاصيل الحجز..."
-          );
-        }
-      } catch (err) {
-        if (fallbackBox) {
-          fallbackBox.classList.remove("hidden");
-        }
-        window.location.href = url;
-      }
-    }
-
-    // 2. Send directly to Email (askilarmts@gmail.com)
-    function submitViaEmail() {
-      const nameInput = document.getElementById("passengerName");
-      if (!nameInput.value.trim()) {
-        nameInput.focus();
-        showToast(currentLang === "en" ? "Please enter your name first." : "من فضلك أدخل اسمك أولاً.");
-        return;
-      }
-
-      const data = getBookingData();
-      const subject = `VIP Transfer Booking: ${data.pickup} to ${data.dropoff} (${data.date})`;
-      const body = formatBookingMessage(data).replace(/\*/g, "");
-      const mailtoUrl = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
-      showToast(currentLang === "en" ? "Opening your email app..." : "جاري فتح تطبيق البريد الإلكتروني...");
-    }
-
-    // 3. Copy Booking Summary (Fallback using execCommand)
-    function copyBookingDetails() {
-      const data = getBookingData();
-      const text = formatBookingMessage(data).replace(/\*/g, "");
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast(currentLang === "en" ? "Booking summary copied to clipboard!" : "تم نسخ تفاصيل الحجز بنجاح!");
-      } catch (err) {
-        showToast("Unable to copy automatically.");
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      const toastMsg = document.getElementById("toast-msg");
-      toastMsg.textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 3200);
-    }
+    populateSelectors();
+    refreshAll();
+    navigateTo('home');
   </script>
 </body>
 </html>
