@@ -308,7 +308,23 @@
                 <input id="homeGuests" type="number" min="1" max="60" value="2" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-500" />
               </div>
             </div>
-
+<div class="mb-4">
+  <label class="block text-sm text-slate-300 mb-2">Trip Type</label>
+  <div class="grid grid-cols-2 gap-3">
+    <label class="cursor-pointer">
+      <input type="radio" name="tripType" value="One Way" checked onchange="toggleReturnDate()" class="peer sr-only" />
+      <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium transition">One Way</div>
+    </label>
+    <label class="cursor-pointer">
+      <input type="radio" name="tripType" value="Round Trip" onchange="toggleReturnDate()" class="peer sr-only" />
+      <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium transition">Round Trip</div>
+    </label>
+  </div>
+</div>
+<div id="returnDateContainer" class="hidden mb-4">
+  <label for="returnDate" class="block text-sm text-slate-300 mb-2">Return Date</label>
+  <input type="date" id="returnDate" name="returnDate" class="w-full rounded-xl bg-navy-900 border border-slate-700 px-4 py-2.5 text-white focus:border-champagne-400 focus:outline-none" />
+</div>
             <!-- Live Distance & Fare Box -->
             <div class="rounded-2xl bg-navy-950 border border-champagne-500/40 p-4 flex items-center justify-between gap-3">
               <div>
@@ -1517,5 +1533,15 @@
     refreshAll();
     navigateTo('home');
   </script>
+  <script>
+  function toggleReturnDate() {
+    const isRound = document.querySelector('input[name="tripType"]:checked').value === 'Round Trip';
+    const box = document.getElementById('returnDateContainer');
+    const input = document.getElementById('returnDate');
+    box.classList.toggle('hidden', !isRound);
+    input.required = isRound;
+    if (!isRound) input.value = '';
+  }
+</script>
 </body>
 </html>
