@@ -116,15 +116,15 @@
         </button>
       </nav>
 
-      <!-- WhatsApp Contact & Owner Badge (No Email Anywhere) -->
+      <!-- WhatsApp Contact & Owner Badge -->
       <div class="flex items-center gap-2">
         <span id="ownerActiveBadge" onclick="openOwnerDashboard()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold cursor-pointer">
           <i class="fa-solid fa-unlock-keyhole"></i>
           <span class="hidden sm:inline">Owner Mode</span>
         </span>
-        <a href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+        <a id="headerWhatsappLink" href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
           <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
-          <span>+20 101 396 8383</span>
+          <span id="headerWhatsappText">+20 101 396 8383</span>
         </a>
       </div>
     </div>
@@ -174,6 +174,12 @@
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagne-500/15 border border-champagne-500/35 text-champagne-300 text-xs font-bold tracking-wide">
             <i class="fa-solid fa-earth-africa text-champagne-400"></i>
             <span>CHOOSE ANY HOTEL, AIRPORT, OR PLACE IN EGYPT • DISTANCE-BASED FARES</span>
+          </div>
+
+          <!-- Active Offer Banner (Controlled by Owner) -->
+          <div id="activeOfferBanner" class="hidden items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-extrabold">
+            <i class="fa-solid fa-tags text-emerald-400"></i>
+            <span id="activeOfferBannerText"></span>
           </div>
 
           <h1 class="font-serif text-3xl sm:text-5xl xl:text-6xl font-extrabold leading-[1.13] text-white">
@@ -310,24 +316,30 @@
             </div>
 
             <!-- Trip Type: One Way / Round Trip -->
-            <div class="mb-4">
-              <label class="block text-sm text-slate-300 mb-2">Trip Type</label>
+            <div class="mb-2">
+              <label class="block text-xs font-semibold text-slate-200 mb-1.5">Trip Type</label>
               <div class="grid grid-cols-2 gap-3">
                 <label class="cursor-pointer">
                   <input type="radio" name="tripType" value="One Way" checked onchange="toggleReturnDate()" class="peer sr-only" />
-                  <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium transition">One Way</div>
+                  <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium text-xs sm:text-sm transition">One Way</div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="tripType" value="Round Trip" onchange="toggleReturnDate()" class="peer sr-only" />
-                  <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium transition">Round Trip</div>
+                  <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium text-xs sm:text-sm transition">Round Trip</div>
                 </label>
               </div>
             </div>
 
             <!-- Return Date Field -->
-            <div id="returnDateContainer" class="hidden mb-4">
-              <label for="returnDate" class="block text-sm text-slate-300 mb-2">Return Date</label>
-              <input type="date" id="returnDate" name="returnDate" class="w-full rounded-xl bg-navy-900 border border-slate-700 px-4 py-2.5 text-white focus:border-champagne-400 focus:outline-none" />
+            <div id="returnDateContainer" class="hidden mb-2">
+              <label for="returnDate" class="block text-xs font-semibold text-slate-200 mb-1">Return Date</label>
+              <input type="date" id="returnDate" name="returnDate" class="w-full rounded-xl bg-navy-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-champagne-400 focus:outline-none" />
+            </div>
+
+            <!-- Active Offer Tag Inside Booking Card -->
+            <div id="formOfferBadge" class="hidden rounded-xl bg-champagne-500/15 border border-champagne-400/35 px-3 py-2 text-[11px] font-bold text-champagne-300 flex items-center justify-between gap-2">
+              <span id="formOfferLabelText">Offer Active</span>
+              <span id="formDiscountPercentBadge" class="px-2 py-0.5 rounded-md bg-champagne-500 text-navy-950 font-extrabold text-[10px]"></span>
             </div>
 
             <!-- Live Distance & Fare Box -->
@@ -340,6 +352,7 @@
                 <div id="homeFormulaLabel" class="text-[11px] text-slate-400 mt-1">Distance-calculated fare</div>
               </div>
               <div class="text-right shrink-0">
+                <div id="homeBeforeDiscountPrice" class="hidden text-xs line-through text-slate-500 font-bold"></div>
                 <div id="homeTotalPrice" class="text-2xl font-extrabold text-champagne-400">$25</div>
                 <div class="text-[10px] text-emerald-400 font-bold">Instant Quote</div>
               </div>
@@ -347,7 +360,7 @@
 
             <button type="submit" class="w-full bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-champagne-500/20">
               <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span>Book via WhatsApp (+20 101 396 8383)</span>
+              <span id="submitWhatsappBtnText">Book via WhatsApp (+20 101 396 8383)</span>
             </button>
           </form>
         </div>
@@ -716,9 +729,9 @@
         <span class="font-serif font-bold text-white text-sm sm:text-base">Red Sea &amp; Egypt <span class="text-champagne-500">Elite</span></span>
       </div>
 
-      <a href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-400/40 text-xs sm:text-sm font-bold text-white transition">
+      <a id="footerWhatsappLink" href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-400/40 text-xs sm:text-sm font-bold text-white transition">
         <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-        <span>+20 101 396 8383</span>
+        <span id="footerWhatsappText">+20 101 396 8383</span>
       </a>
 
       <div class="flex items-center gap-3 text-xs text-slate-500">
@@ -748,7 +761,7 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        Only the site owner can unlock and modify prices. Visitors can browse and book freely without changing prices.
+        Only the site owner can unlock and modify prices, offers, discounts, and trip multipliers.
       </p>
 
       <form id="ownerPinForm" class="space-y-3">
@@ -765,14 +778,14 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: OWNER PRICE CONTROL PANEL                                      -->
+  <!-- MODAL 2: OWNER PRICE & OFFERS CONTROL PANEL                           -->
   <!-- ======================================================================= -->
   <div id="ownerDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-5 overflow-y-auto">
     <div class="bg-navy-900 border border-champagne-500/40 rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-champagne-400">Owner Privileges Active</span>
-          <h2 class="font-serif text-2xl font-bold text-white">Price &amp; Distance Rate Control</h2>
+          <h2 class="font-serif text-2xl font-bold text-white">Price, Round Trip &amp; Offers Control</h2>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="lockOwnerSession()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
@@ -785,12 +798,46 @@
       </div>
 
       <div id="ownerSaveToast" class="hidden rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-4 py-2.5 text-xs font-bold">
-        ✓ Prices saved and applied across all pages!
+        ✓ Settings saved and applied across the site!
+      </div>
+
+      <!-- NEW OPTION 1: ROUND TRIP & ONE WAY PRICE CONTROL -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">1. Round Trip vs One Way Price Control</h3>
+        <div class="grid sm:grid-cols-2 gap-4 bg-navy-950 p-4 rounded-2xl border border-champagne-500/30">
+          <div>
+            <label for="editRoundTripMultiplier" class="block text-xs font-bold text-slate-200 mb-1">Round Trip Price Multiplier (e.g. 2 = Double, 1.8 = 10% Return Deal)</label>
+            <input id="editRoundTripMultiplier" type="number" step="0.05" min="1" max="5" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-champagne-400" />
+            <span class="text-[11px] text-slate-400 block mt-1">One Way stays at 1.0× base fare.</span>
+          </div>
+          <div>
+            <label for="editRoundTripExtraDiscount" class="block text-xs font-bold text-slate-200 mb-1">Extra Round Trip Discount (%)</label>
+            <input id="editRoundTripExtraDiscount" type="number" step="1" min="0" max="80" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-emerald-400" />
+            <span class="text-[11px] text-slate-400 block mt-1">Applied only when visitor chooses Round Trip.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW OPTION 2: OFFERS & GENERAL DISCOUNTS -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">2. Offers &amp; Discounts Control</h3>
+        <div class="grid sm:grid-cols-3 gap-4 bg-navy-950 p-4 rounded-2xl border border-emerald-400/30">
+          <div>
+            <label for="editGeneralDiscount" class="block text-xs font-bold text-slate-200 mb-1">General Offer Discount (%)</label>
+            <input id="editGeneralDiscount" type="number" step="1" min="0" max="90" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-emerald-400" />
+            <span class="text-[11px] text-slate-400 block mt-1">0 = No discount.</span>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="editOfferTitle" class="block text-xs font-bold text-slate-200 mb-1">Special Offer / Promo Title (Shown on Site &amp; WhatsApp)</label>
+            <input id="editOfferTitle" type="text" placeholder="e.g., Red Sea Early Bird Offer / Ramadan Deal..." class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            <span class="text-[11px] text-slate-400 block mt-1">Leave empty if you don't want an offer banner.</span>
+          </div>
+        </div>
       </div>
 
       <!-- Luxor & Cairo -->
       <div class="space-y-3">
-        <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">Luxor &amp; Cairo Base Rates (USD)</h3>
+        <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">3. Luxor &amp; Cairo Base Rates (USD)</h3>
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="bg-navy-950 p-4 rounded-2xl border border-white/10 space-y-3">
             <div class="font-bold text-white text-sm">Luxor</div>
@@ -832,7 +879,7 @@
 
       <!-- Sea, Safari & Diving -->
       <div class="space-y-3">
-        <h3 class="text-sm font-extrabold text-sky-400 uppercase tracking-wider">Sea, Safari &amp; Diving ($ / person)</h3>
+        <h3 class="text-sm font-extrabold text-sky-400 uppercase tracking-wider">4. Sea, Safari &amp; Diving ($ / person)</h3>
         <div class="grid grid-cols-3 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
           <div>
             <label class="block text-xs text-slate-300 mb-1">Sea &amp; Island</label>
@@ -851,7 +898,7 @@
 
       <!-- Distance Transfer Formula -->
       <div class="space-y-3">
-        <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Distance Transfer Rates ($ / KM &amp; Base)</h3>
+        <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">5. Distance Transfer Rates ($ / KM &amp; Base)</h3>
         <div class="grid sm:grid-cols-4 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
           <div>
             <label class="block text-[11px] text-slate-300 mb-1">Base Fee ($)</label>
@@ -873,16 +920,22 @@
       </div>
 
       <div class="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4 pt-2 border-t border-white/10">
-        <div class="w-full sm:w-48">
-          <label class="block text-[11px] text-slate-400 mb-1">Owner PIN</label>
-          <input id="editOwnerPin" type="text" maxlength="10" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-sm font-bold text-champagne-400" />
+        <div class="grid grid-cols-2 gap-3 w-full sm:w-auto">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">WhatsApp Number</label>
+            <input id="editWhatsappNumber" type="text" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-sm font-bold text-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Owner PIN</label>
+            <input id="editOwnerPin" type="text" maxlength="10" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-sm font-bold text-champagne-400" />
+          </div>
         </div>
         <div class="flex flex-wrap gap-2.5">
           <button type="button" onclick="resetDefaultConfig()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200 transition">
             Reset Defaults
           </button>
           <button type="button" onclick="saveOwnerConfig()" class="px-6 py-2.5 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-champagne-500/20">
-            Save Prices
+            Save All Settings
           </button>
         </div>
       </div>
@@ -892,11 +945,16 @@
   <datalist id="allEgyptPlacesList"></datalist>
 
   <script>
-    const WHATSAPP_PHONE = "201013968383";
-    const STORAGE_KEY = "redsea_egypt_elite_cfg_v2";
+    const DEFAULT_WHATSAPP_PHONE = "201013968383";
+    const STORAGE_KEY = "redsea_egypt_elite_cfg_v3";
 
     const DEFAULT_CONFIG = {
       ownerPin: "2026",
+      whatsappPhone: DEFAULT_WHATSAPP_PHONE,
+      roundTripMultiplier: 2,
+      roundTripExtraDiscount: 0,
+      generalDiscount: 0,
+      offerTitle: "",
       luxor: { bus: 55, hiace: 85, private: 185 },
       cairo: { bus: 60, hiace: 95, private: 210 },
       adventures: { sea: 28, safari: 25, diving: 45 },
@@ -927,6 +985,86 @@
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function getWhatsappPhone() {
+      const clean = String(appConfig.whatsappPhone || DEFAULT_WHATSAPP_PHONE).replace(/\D/g, '');
+      return clean || DEFAULT_WHATSAPP_PHONE;
+    }
+
+    function applyOfferAndTripRules(baseAmount, isRoundTrip) {
+      const rtMult = isRoundTrip ? Math.max(1, Number(appConfig.roundTripMultiplier) || 2) : 1;
+      const beforeDiscount = Math.round(baseAmount * rtMult);
+
+      const genDisc = Math.min(90, Math.max(0, Number(appConfig.generalDiscount) || 0));
+      const rtDisc = isRoundTrip ? Math.min(80, Math.max(0, Number(appConfig.roundTripExtraDiscount) || 0)) : 0;
+      const totalDiscPct = Math.min(90, genDisc + rtDisc);
+
+      const finalPrice = Math.max(1, Math.round(beforeDiscount * (1 - totalDiscPct / 100)));
+      return {
+        beforeDiscount,
+        finalPrice,
+        totalDiscPct,
+        genDisc,
+        rtDisc,
+        rtMult
+      };
+    }
+
+    function applySiteBrandingAndOffers() {
+      const phone = getWhatsappPhone();
+      const formatted = `+${phone.replace(/(\d{2})(\d{3})(\d{3})(\d+)/, '$1 $2 $3 $4')}`;
+      const hLink = document.getElementById('headerWhatsappLink');
+      const hText = document.getElementById('headerWhatsappText');
+      const fLink = document.getElementById('footerWhatsappLink');
+      const fText = document.getElementById('footerWhatsappText');
+      const btnText = document.getElementById('submitWhatsappBtnText');
+
+      if (hLink) hLink.href = `https://wa.me/${phone}`;
+      if (hText) hText.textContent = formatted;
+      if (fLink) fLink.href = `https://wa.me/${phone}`;
+      if (fText) fText.textContent = formatted;
+      if (btnText) btnText.textContent = `Book via WhatsApp (${formatted})`;
+
+      const offerTitle = (appConfig.offerTitle || '').trim();
+      const genDisc = Number(appConfig.generalDiscount) || 0;
+      const rtDisc = Number(appConfig.roundTripExtraDiscount) || 0;
+      const hasAnyOffer = Boolean(offerTitle) || genDisc > 0 || rtDisc > 0;
+
+      const banner = document.getElementById('activeOfferBanner');
+      const bannerText = document.getElementById('activeOfferBannerText');
+      const formBadge = document.getElementById('formOfferBadge');
+      const formLabelText = document.getElementById('formOfferLabelText');
+      const formPctBadge = document.getElementById('formDiscountPercentBadge');
+
+      if (hasAnyOffer) {
+        const parts = [];
+        if (offerTitle) parts.push(offerTitle);
+        if (genDisc > 0) parts.push(`${genDisc}% Off`);
+        if (rtDisc > 0) parts.push(`+${rtDisc}% Extra Round Trip Deal`);
+        const combined = parts.join(' • ');
+
+        if (banner && bannerText) {
+          bannerText.textContent = combined;
+          banner.classList.remove('hidden');
+          banner.classList.add('inline-flex');
+        }
+        if (formBadge && formLabelText && formPctBadge) {
+          formLabelText.textContent = offerTitle || 'Special Offer Active';
+          formPctBadge.textContent = genDisc > 0 ? `${genDisc}% OFF` : `RT -${rtDisc}%`;
+          formBadge.classList.remove('hidden');
+          formBadge.classList.add('flex');
+        }
+      } else {
+        if (banner) {
+          banner.classList.add('hidden');
+          banner.classList.remove('inline-flex');
+        }
+        if (formBadge) {
+          formBadge.classList.add('hidden');
+          formBadge.classList.remove('flex');
+        }
+      }
     }
 
     function getSelectedTripType() {
@@ -1085,15 +1223,45 @@
       dl.innerHTML = EGYPT_DIRECTORY.map((d) => `<option value="${d.name}"></option>`).join('');
     }
 
+    function renderPriceBox(rawBaseTotal, distLabel, formulaPrefix) {
+      const roundTrip = isRoundTripSelected();
+      const pricing = applyOfferAndTripRules(rawBaseTotal, roundTrip);
+      const tripLabel = roundTrip ? `Round Trip (×${pricing.rtMult})` : 'One Way';
+
+      document.getElementById('homeDistanceLabel').textContent = `${distLabel} • ${tripLabel}`;
+
+      const parts = [formulaPrefix];
+      if (roundTrip) parts.push(`×${pricing.rtMult} Round Trip`);
+      if (pricing.totalDiscPct > 0) parts.push(`-${pricing.totalDiscPct}% Offer`);
+      document.getElementById('homeFormulaLabel').textContent = parts.join(' • ');
+
+      const beforeEl = document.getElementById('homeBeforeDiscountPrice');
+      const totalEl = document.getElementById('homeTotalPrice');
+
+      if (pricing.totalDiscPct > 0 && pricing.finalPrice < pricing.beforeDiscount) {
+        beforeEl.textContent = `$${pricing.beforeDiscount}`;
+        beforeEl.classList.remove('hidden');
+      } else {
+        beforeEl.classList.add('hidden');
+      }
+      totalEl.textContent = `$${pricing.finalPrice}`;
+
+      const offerNote = appConfig.offerTitle ? `${appConfig.offerTitle}${pricing.totalDiscPct > 0 ? ` (${pricing.totalDiscPct}% off)` : ''}` : (pricing.totalDiscPct > 0 ? `${pricing.totalDiscPct}% Discount` : 'None');
+      return {
+        total: pricing.finalPrice,
+        beforeDiscount: pricing.beforeDiscount,
+        discountPct: pricing.totalDiscPct,
+        offerNote,
+        summary: `${distLabel} • ${getSelectedTripType()}`
+      };
+    }
+
     function updateHomeEstimator() {
       const service = document.getElementById('homeServiceType').value;
       const pZoneId = document.getElementById('homePickupZone').value;
       const dZoneId = document.getElementById('homeDropoffZone').value;
       const vehicle = document.getElementById('homeVehicleClass').value;
       const guests = Math.max(1, parseInt(document.getElementById('homeGuests').value || '1', 10));
-      const roundTrip = isRoundTripSelected();
-      const multiplier = roundTrip ? 2 : 1;
-      const tripLabel = roundTrip ? 'Round Trip (×2)' : 'One Way';
 
       const isTransfer = service === 'transfer';
       document.getElementById('homeVehicleWrapper').classList.toggle('hidden', !isTransfer);
@@ -1106,11 +1274,12 @@
         const calc = calculateTransferFare(pZoneId, dZoneId, vehicle);
         const cap = vehicle === 'sedan' ? 3 : vehicle === 'hiace' ? 10 : 35;
         const count = Math.ceil(guests / cap);
-        const total = calc.price * count * multiplier;
-        document.getElementById('homeDistanceLabel').textContent = `Distance: ~${calc.km} km (${calc.duration}) • ${tripLabel}`;
-        document.getElementById('homeFormulaLabel').textContent = `$${calc.price} × ${count} ${vehicle.toUpperCase()} (${guests} guests)${roundTrip ? ' × 2 Round Trip' : ''}`;
-        document.getElementById('homeTotalPrice').textContent = `$${total}`;
-        return { total, summary: `~${calc.km} km (${calc.duration}) • ${count}x ${vehicle.toUpperCase()} • ${getSelectedTripType()}` };
+        const rawTotal = calc.price * count;
+        return renderPriceBox(
+          rawTotal,
+          `Distance: ~${calc.km} km (${calc.duration})`,
+          `$${calc.price} × ${count} ${vehicle.toUpperCase()} (${guests} guests)`
+        );
       }
 
       const addon = pZone.pickupAddon || 0;
@@ -1121,27 +1290,27 @@
         if (tier === 'private') {
           const cars = Math.ceil(guests / 4);
           const perCar = base + addon * 2;
-          const total = perCar * cars * multiplier;
-          document.getElementById('homeDistanceLabel').textContent = `Route Distance: ~${dist} km • ${tripLabel}`;
-          document.getElementById('homeFormulaLabel').textContent = `$${perCar} / private car × ${cars}${roundTrip ? ' × 2 Round Trip' : ''}`;
-          document.getElementById('homeTotalPrice').textContent = `$${total}`;
-          return { total, summary: `~${dist} km • ${cars} Private Car(s) • ${getSelectedTripType()}` };
+          return renderPriceBox(
+            perCar * cars,
+            `Route Distance: ~${dist} km`,
+            `$${perCar} / private car × ${cars}`
+          );
         }
         const perPax = base + addon;
-        const total = perPax * guests * multiplier;
-        document.getElementById('homeDistanceLabel').textContent = `Route Distance: ~${dist} km • ${tripLabel}`;
-        document.getElementById('homeFormulaLabel').textContent = `$${perPax} / guest × ${guests}${roundTrip ? ' × 2 Round Trip' : ''}`;
-        document.getElementById('homeTotalPrice').textContent = `$${total}`;
-        return { total, summary: `~${dist} km • $${perPax}/pax × ${guests} • ${getSelectedTripType()}` };
+        return renderPriceBox(
+          perPax * guests,
+          `Route Distance: ~${dist} km`,
+          `$${perPax} / guest × ${guests}`
+        );
       }
 
       const baseAdv = appConfig.adventures[service] || 28;
       const perPax = baseAdv + Math.round(addon * 0.5);
-      const total = perPax * guests * multiplier;
-      document.getElementById('homeDistanceLabel').textContent = `Zone: ${pZone.name} • ${tripLabel}`;
-      document.getElementById('homeFormulaLabel').textContent = `$${perPax} / guest × ${guests}${roundTrip ? ' × 2 Round Trip' : ''}`;
-      document.getElementById('homeTotalPrice').textContent = `$${total}`;
-      return { total, summary: `${pZone.name} • $${perPax}/pax × ${guests} • ${getSelectedTripType()}` };
+      return renderPriceBox(
+        perPax * guests,
+        `Zone: ${pZone.name}`,
+        `$${perPax} / guest × ${guests}`
+      );
     }
 
     function renderLuxorCairoPage() {
@@ -1412,7 +1581,7 @@
       const tripType = getSelectedTripType();
       const returnDate = document.getElementById('returnDate')?.value || '';
       const guests = document.getElementById('homeGuests').value;
-      const { total, summary } = updateHomeEstimator();
+      const { total, discountPct, offerNote, summary } = updateHomeEstimator();
 
       const msg = [
         `Hello Red Sea & Egypt Elite, I would like to book:`,
@@ -1423,11 +1592,13 @@
         `• Date: ${date}`,
         tripType === 'Round Trip' && returnDate ? `• Return Date: ${returnDate}` : null,
         `• Guests: ${guests}`,
-        `• Distance / Calc: ${summary}`,
+        `• Calculation: ${summary}`,
+        offerNote !== 'None' ? `• Offer / Discount: ${offerNote}` : null,
+        discountPct > 0 ? `• Discount Applied: ${discountPct}%` : null,
         `• Total Price: $${total}`
       ].filter(Boolean).join('\n');
 
-      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${getWhatsappPhone()}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
 
     // Owner Auth & Panel
@@ -1461,6 +1632,10 @@
 
     window.openOwnerDashboard = function () {
       if (!isOwnerUnlocked) return handleOwnerAccessClick();
+      document.getElementById('editRoundTripMultiplier').value = appConfig.roundTripMultiplier;
+      document.getElementById('editRoundTripExtraDiscount').value = appConfig.roundTripExtraDiscount;
+      document.getElementById('editGeneralDiscount').value = appConfig.generalDiscount;
+      document.getElementById('editOfferTitle').value = appConfig.offerTitle || '';
       document.getElementById('editLuxorBus').value = appConfig.luxor.bus;
       document.getElementById('editLuxorHiace').value = appConfig.luxor.hiace;
       document.getElementById('editLuxorPrivate').value = appConfig.luxor.private;
@@ -1474,6 +1649,7 @@
       document.getElementById('editTrSedanKm').value = appConfig.transferFormula.sedanPerKm;
       document.getElementById('editTrHiaceKm').value = appConfig.transferFormula.hiacePerKm;
       document.getElementById('editTrBusKm').value = appConfig.transferFormula.busPerKm;
+      document.getElementById('editWhatsappNumber').value = appConfig.whatsappPhone || DEFAULT_WHATSAPP_PHONE;
       document.getElementById('editOwnerPin').value = appConfig.ownerPin;
       document.getElementById('ownerSaveToast').classList.add('hidden');
       document.getElementById('ownerDashboardModal').classList.remove('hidden');
@@ -1496,6 +1672,11 @@
 
     window.saveOwnerConfig = function () {
       if (!isOwnerUnlocked) return;
+      appConfig.roundTripMultiplier = Math.max(1, Number(document.getElementById('editRoundTripMultiplier').value) || 2);
+      appConfig.roundTripExtraDiscount = Math.min(80, Math.max(0, Number(document.getElementById('editRoundTripExtraDiscount').value) || 0));
+      appConfig.generalDiscount = Math.min(90, Math.max(0, Number(document.getElementById('editGeneralDiscount').value) || 0));
+      appConfig.offerTitle = document.getElementById('editOfferTitle').value.trim();
+
       appConfig.luxor.bus = Math.max(1, Number(document.getElementById('editLuxorBus').value) || 55);
       appConfig.luxor.hiace = Math.max(1, Number(document.getElementById('editLuxorHiace').value) || 85);
       appConfig.luxor.private = Math.max(1, Number(document.getElementById('editLuxorPrivate').value) || 185);
@@ -1509,6 +1690,10 @@
       appConfig.transferFormula.sedanPerKm = Math.max(0.05, Number(document.getElementById('editTrSedanKm').value) || 0.35);
       appConfig.transferFormula.hiacePerKm = Math.max(0.05, Number(document.getElementById('editTrHiaceKm').value) || 0.50);
       appConfig.transferFormula.busPerKm = Math.max(0.05, Number(document.getElementById('editTrBusKm').value) || 0.85);
+
+      const waClean = document.getElementById('editWhatsappNumber').value.replace(/\D/g, '');
+      if (waClean.length >= 8) appConfig.whatsappPhone = waClean;
+
       const pin = document.getElementById('editOwnerPin').value.trim();
       if (pin.length >= 4) appConfig.ownerPin = pin;
 
@@ -1527,6 +1712,7 @@
     };
 
     function refreshAll() {
+      applySiteBrandingAndOffers();
       updateHomeEstimator();
       renderLuxorCairoPage();
       renderAdventuresPage();
