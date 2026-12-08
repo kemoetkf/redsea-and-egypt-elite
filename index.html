@@ -56,7 +56,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .glass-panel {
-      background: rgba(9, 16, 34, 0.80);
+      background: rgba(9, 16, 34, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
@@ -72,6 +72,14 @@
       object-fit: cover;
       pointer-events: none;
     }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.82) sepia(0.35) saturate(2) hue-rotate(5deg);
+      cursor: pointer;
+    }
+    .luxury-card-glow:hover {
+      box-shadow: 0 20px 50px -15px rgba(212, 175, 55, 0.18), 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
   </style>
   <meta name="google-site-verification" content="DjIzkwj1yg7EaYWwJyW_ckwt4ftksNGoa7FOSdC9ayA" />
 </head>
@@ -81,56 +89,58 @@
   <!-- TOP LUXURY NAVIGATION BAR                                               -->
   <!-- ======================================================================= -->
   <header class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Logo -->
-      <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group">
+      <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
         <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-champagne-300 via-champagne-500 to-champagne-600 text-navy-950 flex items-center justify-center shadow-lg shadow-champagne-500/20 group-hover:scale-105 transition">
           <i class="fa-solid fa-crown text-base"></i>
         </span>
         <div>
-          <span class="font-serif font-bold text-base sm:text-xl tracking-wide text-white block leading-none">
+          <span class="font-serif font-bold text-sm sm:text-xl tracking-wide text-white block leading-none">
             Red Sea &amp; Egypt <span class="text-champagne-500">Elite</span>
           </span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 hidden sm:block mt-1">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 hidden xl:block mt-1">
             Any Hotel or Airport in Egypt • Custom &amp; Distance Rates
           </span>
         </div>
       </a>
 
       <!-- Desktop Multi-Page Navigation -->
-      <nav class="hidden lg:flex items-center gap-1.5 bg-navy-900/90 p-1.5 rounded-2xl border border-white/10">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+      <nav class="hidden lg:flex items-center gap-1 bg-navy-900/90 p-1.5 rounded-2xl border border-white/10">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-xl text-xs font-bold transition">
           Home
         </button>
-        <button type="button" data-nav="luxor-cairo" onclick="navigateTo('luxor-cairo')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+        <button type="button" data-nav="luxor-cairo" onclick="navigateTo('luxor-cairo')" class="nav-link px-3 py-2 rounded-xl text-xs font-bold transition">
           Luxor &amp; Cairo
         </button>
-        <button type="button" data-nav="adventures" onclick="navigateTo('adventures')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+        <button type="button" data-nav="adventures" onclick="navigateTo('adventures')" class="nav-link px-3 py-2 rounded-xl text-xs font-bold transition">
           Sea, Safari &amp; Diving
         </button>
-        <button type="button" data-nav="transfers" onclick="navigateTo('transfers')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+        <button type="button" data-nav="transfers" onclick="navigateTo('transfers')" class="nav-link px-3 py-2 rounded-xl text-xs font-bold transition">
           Transfers &amp; Distance
         </button>
-        <button type="button" data-nav="directory" onclick="navigateTo('directory')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition">
+        <button type="button" data-nav="directory" onclick="navigateTo('directory')" class="nav-link px-3 py-2 rounded-xl text-xs font-bold transition">
           Hotels &amp; Airports
         </button>
       </nav>
 
-      <!-- WhatsApp Contact & Owner Badge (No Email Anywhere) -->
-      <div class="flex items-center gap-2">
-        <span id="ownerActiveBadge" onclick="openOwnerDashboard()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold cursor-pointer">
-          <i class="fa-solid fa-unlock-keyhole"></i>
-          <span class="hidden sm:inline">Owner Mode</span>
-        </span>
-        <a href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+      <!-- Direct Owner Control Access & WhatsApp Contact (No Email Anywhere) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="topOwnerBtn" onclick="handleOwnerAccessClick()" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-champagne-500/15 hover:bg-champagne-500/25 border border-champagne-500/40 text-champagne-300 text-xs font-extrabold transition cursor-pointer">
+          <i id="topOwnerIcon" class="fa-solid fa-lock text-champagne-400"></i>
+          <span id="topOwnerLabel">Owner Panel</span>
+        </button>
+
+        <a id="headerWhatsAppBtn" href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
           <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
-          <span>+20 101 396 8383</span>
+          <span id="headerWhatsAppDisplay" class="hidden sm:inline">+20 101 396 8383</span>
+          <span class="sm:hidden">WhatsApp</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Navigation (5 Quick Slots Including Direct Owner Panel) -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-navy-950/95 backdrop-blur-xl border-t border-white/15 px-1 py-1.5 grid grid-cols-5 gap-1">
     <button type="button" data-nav="home" onclick="navigateTo('home')" class="mobile-nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
       <i class="fa-solid fa-house text-sm mb-0.5"></i>
@@ -148,9 +158,9 @@
       <i class="fa-solid fa-route text-sm mb-0.5"></i>
       <span>Transfers</span>
     </button>
-    <button type="button" data-nav="directory" onclick="navigateTo('directory')" class="mobile-nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
-      <i class="fa-solid fa-hotel text-sm mb-0.5"></i>
-      <span>Hotels</span>
+    <button type="button" onclick="handleOwnerAccessClick()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold text-champagne-400 bg-champagne-500/10 transition">
+      <i class="fa-solid fa-sliders text-sm mb-0.5"></i>
+      <span>Owner</span>
     </button>
   </nav>
 
@@ -171,9 +181,9 @@
       <div class="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Hero & Sub-Page Gateway -->
         <div class="lg:col-span-7 space-y-6 pt-1">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagne-500/15 border border-champagne-500/35 text-champagne-300 text-xs font-bold tracking-wide">
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-champagne-500/15 border border-champagne-500/35 text-champagne-300 text-xs font-bold tracking-wide">
             <i class="fa-solid fa-earth-africa text-champagne-400"></i>
-            <span>CHOOSE ANY HOTEL, AIRPORT, OR PLACE IN EGYPT • DISTANCE-BASED FARES</span>
+            <span>ANY HOTEL OR AIRPORT IN EGYPT • OWNER-MANAGED PROGRAMS, TIMINGS &amp; FARES</span>
           </div>
 
           <h1 class="font-serif text-3xl sm:text-5xl xl:text-6xl font-extrabold leading-[1.13] text-white">
@@ -181,7 +191,7 @@
           </h1>
 
           <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Type or select <strong>any</strong> hotel, resort, airport, or custom spot anywhere in Egypt. Fares adapt automatically by road distance and pickup location for Luxor, Cairo, Sea Trips, Desert Safari, Scuba Diving, and Private Transfers.
+            Type or select <strong>any</strong> hotel, resort, airport, or custom spot anywhere in Egypt. Choose your exact pickup date &amp; time, One Way or Round Trip, and book from owner-curated programs or distance-calculated transfers.
           </p>
 
           <!-- Sub-Page Navigation Cards -->
@@ -238,24 +248,13 @@
             <h2 class="font-serif text-xl font-bold text-white">Open Custom Booking</h2>
             <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Any Place in Egypt</span>
           </div>
-          <p class="text-xs text-slate-300 mb-4">Type any hotel, airport, or custom spot freely—or pick from suggestions—and book via WhatsApp.</p>
+          <p class="text-xs text-slate-300 mb-4">Select any program or transfer, set pickup date &amp; time, and book directly on WhatsApp.</p>
 
           <form id="homeBookingForm" class="space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="homeServiceType" class="block text-xs font-semibold text-slate-200 mb-1">Service Type</label>
-                <select id="homeServiceType" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-champagne-500">
-                  <option value="transfer">Private Transfer (By Distance)</option>
-                  <option value="luxor_bus">Luxor Trip — Bus</option>
-                  <option value="luxor_hiace">Luxor Trip — HiAce</option>
-                  <option value="luxor_private">Luxor Trip — Private</option>
-                  <option value="cairo_bus">Cairo Trip — Bus</option>
-                  <option value="cairo_hiace">Cairo Trip — HiAce</option>
-                  <option value="cairo_private">Cairo Trip — Private</option>
-                  <option value="sea">Sea Trip &amp; Island</option>
-                  <option value="safari">Desert Safari</option>
-                  <option value="diving">Scuba Diving</option>
-                </select>
+                <label for="homeServiceType" class="block text-xs font-semibold text-slate-200 mb-1">Service / Program</label>
+                <select id="homeServiceType" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-champagne-500"></select>
               </div>
 
               <div id="homeVehicleWrapper">
@@ -268,7 +267,17 @@
               </div>
             </div>
 
-            <!-- Free-Text + Datalist + Distance Region for Pickup -->
+            <!-- Selected Program Info Banner (shown when an owner program is chosen) -->
+            <div id="selectedProgramBanner" class="hidden rounded-xl bg-champagne-500/10 border border-champagne-500/30 px-3.5 py-2.5 text-xs text-slate-200 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span id="selectedProgramTitle" class="font-extrabold text-champagne-300"></span>
+                <span id="selectedProgramMeta" class="text-[11px] font-mono text-slate-300"></span>
+              </div>
+              <div id="selectedProgramScheduleRow" class="text-[11px] text-emerald-300 font-semibold"></div>
+              <p id="selectedProgramDesc" class="text-[11px] text-slate-300"></p>
+            </div>
+
+            <!-- Free-Text + Datalist for Pickup -->
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="homePickupFree" class="text-xs font-semibold text-slate-200">Pickup Hotel / Airport / Place</label>
@@ -298,59 +307,134 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <!-- Pickup Date, Pickup Time & Guests -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label for="homeDate" class="block text-xs font-semibold text-slate-200 mb-1">Date</label>
-                <input id="homeDate" type="date" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-500" />
+                <label for="homeDate" class="block text-xs font-semibold text-slate-200 mb-1">Pickup Date</label>
+                <input id="homeDate" type="date" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-champagne-500" />
+              </div>
+              <div>
+                <label for="homePickupTime" class="block text-xs font-semibold text-slate-200 mb-1">Pickup Time</label>
+                <input id="homePickupTime" type="time" value="08:00" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-champagne-500" />
               </div>
               <div>
                 <label for="homeGuests" class="block text-xs font-semibold text-slate-200 mb-1">Guests</label>
-                <input id="homeGuests" type="number" min="1" max="60" value="2" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-500" />
+                <input id="homeGuests" type="number" min="1" max="60" value="2" required class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-champagne-500" />
               </div>
+            </div>
+
+            <!-- Quick Pickup Time Slots + Custom/Flexible Time Option -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-slate-300">Quick Pickup Slots &amp; Timing Note</span>
+                <button type="button" onclick="setFlexibleTimeNote()" class="text-[10px] font-bold text-champagne-400 hover:underline">
+                  Flexible / Flight Time
+                </button>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 mb-2">
+                <button type="button" onclick="applyQuickPickupTime('06:30')" class="py-1.5 rounded-lg bg-navy-950 hover:bg-champagne-500/20 border border-white/10 text-[11px] font-bold text-slate-200 transition">06:30</button>
+                <button type="button" onclick="applyQuickPickupTime('08:00')" class="py-1.5 rounded-lg bg-navy-950 hover:bg-champagne-500/20 border border-white/10 text-[11px] font-bold text-slate-200 transition">08:00</button>
+                <button type="button" onclick="applyQuickPickupTime('14:00')" class="py-1.5 rounded-lg bg-navy-950 hover:bg-champagne-500/20 border border-white/10 text-[11px] font-bold text-slate-200 transition">14:00</button>
+                <button type="button" onclick="applyQuickPickupTime('19:30')" class="py-1.5 rounded-lg bg-navy-950 hover:bg-champagne-500/20 border border-white/10 text-[11px] font-bold text-slate-200 transition">19:30</button>
+              </div>
+              <input id="homeTimingNote" type="text" placeholder="Optional timing note (e.g. Flight arrival 11:20 AM or custom schedule)..." class="w-full rounded-xl bg-navy-950 border border-white/10 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-champagne-500" />
             </div>
 
             <!-- Trip Type: One Way / Round Trip -->
-            <div class="mb-4">
-              <label class="block text-sm text-slate-300 mb-2">Trip Type</label>
+            <div class="pt-0.5">
+              <label class="block text-xs font-semibold text-slate-200 mb-1.5">Trip Type</label>
               <div class="grid grid-cols-2 gap-3">
                 <label class="cursor-pointer">
                   <input type="radio" name="tripType" value="One Way" checked onchange="toggleReturnDate()" class="peer sr-only" />
-                  <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium transition">One Way</div>
+                  <div class="text-center py-2 px-3 rounded-xl border border-slate-700 bg-navy-950 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/15 peer-checked:text-champagne-300 text-xs font-bold transition">
+                    One Way
+                  </div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="tripType" value="Round Trip" onchange="toggleReturnDate()" class="peer sr-only" />
-                  <div class="text-center py-2.5 px-4 rounded-xl border border-slate-700 bg-navy-900 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/10 peer-checked:text-champagne-300 font-medium transition">Round Trip</div>
+                  <div class="text-center py-2 px-3 rounded-xl border border-slate-700 bg-navy-950 text-slate-300 peer-checked:border-champagne-400 peer-checked:bg-champagne-400/15 peer-checked:text-champagne-300 text-xs font-bold transition">
+                    Round Trip
+                  </div>
                 </label>
               </div>
             </div>
 
-            <!-- Return Date Field -->
-            <div id="returnDateContainer" class="hidden mb-4">
-              <label for="returnDate" class="block text-sm text-slate-300 mb-2">Return Date</label>
-              <input type="date" id="returnDate" name="returnDate" class="w-full rounded-xl bg-navy-900 border border-slate-700 px-4 py-2.5 text-white focus:border-champagne-400 focus:outline-none" />
+            <!-- Return Date & Return Time (Shown when Round Trip is selected) -->
+            <div id="returnDateContainer" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-2xl bg-navy-950/80 border border-champagne-500/30">
+              <div>
+                <label for="returnDate" class="block text-xs font-semibold text-champagne-300 mb-1">Return Date</label>
+                <input type="date" id="returnDate" name="returnDate" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:border-champagne-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="homeReturnTime" class="block text-xs font-semibold text-champagne-300 mb-1">Return Pickup Time</label>
+                <input type="time" id="homeReturnTime" name="homeReturnTime" value="17:00" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white focus:border-champagne-400 focus:outline-none" />
+              </div>
             </div>
 
             <!-- Live Distance & Fare Box -->
             <div class="rounded-2xl bg-navy-950 border border-champagne-500/40 p-4 flex items-center justify-between gap-3">
-              <div>
+              <div class="space-y-1">
                 <div class="flex items-center gap-2 text-xs font-bold text-champagne-400">
                   <i class="fa-solid fa-road"></i>
-                  <span id="homeDistanceLabel">Distance: ~60 km (~55 min)</span>
+                  <span id="homeDistanceLabel">Distance: ~60 km (~55 min) • One Way</span>
                 </div>
-                <div id="homeFormulaLabel" class="text-[11px] text-slate-400 mt-1">Distance-calculated fare</div>
+                <div id="homeFormulaLabel" class="text-[11px] text-slate-400">Distance-calculated fare</div>
+                <div id="homeAppliedOfferBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-300 text-[10px] font-extrabold"></div>
               </div>
               <div class="text-right shrink-0">
+                <div id="homeOriginalPrice" class="hidden text-xs line-through text-slate-400 font-semibold"></div>
                 <div id="homeTotalPrice" class="text-2xl font-extrabold text-champagne-400">$25</div>
-                <div class="text-[10px] text-emerald-400 font-bold">Instant Quote</div>
+                <div id="homeQuoteBadge" class="text-[10px] text-emerald-400 font-bold">Instant Quote • USD</div>
               </div>
             </div>
 
             <button type="submit" class="w-full bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-champagne-500/20">
               <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span>Book via WhatsApp (+20 101 396 8383)</span>
+              <span id="homeSubmitBtnLabel">Book via WhatsApp (+20 101 396 8383)</span>
             </button>
+
+            <!-- Reliable On-Page Booking Status & Direct Fallback Link -->
+            <div id="bookingFeedbackBox" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3.5 text-xs text-emerald-200 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div id="bookingFeedbackText" class="font-bold leading-relaxed"></div>
+                <button type="button" onclick="dismissBookingFeedback()" aria-label="Close booking notice" class="text-emerald-300 hover:text-white shrink-0">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-emerald-400/20">
+                <a id="bookingDirectWaLink" href="https://wa.me/201013968383" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold transition">
+                  <i class="fa-brands fa-whatsapp text-sm"></i>
+                  <span>Open WhatsApp Now</span>
+                </a>
+                <span class="text-[11px] text-emerald-300/90">Ready with your trip details</span>
+              </div>
+            </div>
           </form>
         </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Owner Programs Showcase Section -->
+    <section id="ownerProgramsShowcase" class="py-14 px-4 sm:px-6 border-b border-white/10 bg-navy-900/40">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="text-champagne-400 text-xs font-extrabold uppercase tracking-[0.2em]">Curated Programs, Schedules &amp; Packages</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Active Programs &amp; Trips</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Programs and pickup timings configured by Karim—filter by category or open Owner Panel to customize everything.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-prog-filter="ALL" onclick="setProgramFilter('ALL')" class="prog-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-champagne-500 text-navy-950 transition">All</button>
+            <button type="button" data-prog-filter="luxor-cairo" onclick="setProgramFilter('luxor-cairo')" class="prog-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 transition">Luxor &amp; Cairo</button>
+            <button type="button" data-prog-filter="adventures" onclick="setProgramFilter('adventures')" class="prog-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 transition">Sea, Safari &amp; Diving</button>
+            <button type="button" data-prog-filter="transfers" onclick="setProgramFilter('transfers')" class="prog-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 transition">Transfers</button>
+            <button type="button" onclick="handleOwnerAccessClick()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-champagne-500/15 hover:bg-champagne-500/25 border border-champagne-500/40 text-xs font-extrabold text-champagne-300 transition">
+              <i class="fa-solid fa-sliders"></i>
+              <span>Edit Programs &amp; Times</span>
+            </button>
+          </div>
+        </div>
+        <div id="homeProgramsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
@@ -457,7 +541,7 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-10">
       <div class="grid lg:grid-cols-2 gap-8">
         <!-- Luxor Card -->
         <article class="photo-bg rounded-3xl bg-navy-900 border border-white/15 shadow-2xl flex flex-col justify-between">
@@ -494,6 +578,12 @@
             <button type="button" onclick="bookSubpageTrip('cairo_private', 'lcCustomHotelInput')" class="py-3 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">Book Private</button>
           </div>
         </article>
+      </div>
+
+      <!-- Custom Programs under Luxor & Cairo -->
+      <div id="lcCustomProgramsBlock" class="hidden space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-white">Additional Luxor &amp; Cairo Programs</h3>
+        <div id="lcCustomProgramsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </div>
   </section>
@@ -545,8 +635,14 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-10">
       <div id="adventuresCardsGrid" class="grid md:grid-cols-3 gap-7"></div>
+
+      <!-- Custom Programs under Adventures -->
+      <div id="advCustomProgramsBlock" class="hidden space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-white">Additional Sea, Safari &amp; Custom Programs</h3>
+        <div id="advCustomProgramsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
     </div>
   </section>
 
@@ -716,15 +812,16 @@
         <span class="font-serif font-bold text-white text-sm sm:text-base">Red Sea &amp; Egypt <span class="text-champagne-500">Elite</span></span>
       </div>
 
-      <a href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-400/40 text-xs sm:text-sm font-bold text-white transition">
+      <a id="footerWhatsAppBtn" href="https://wa.me/201013968383" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-400/40 text-xs sm:text-sm font-bold text-white transition">
         <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-        <span>+20 101 396 8383</span>
+        <span id="footerWhatsAppDisplay">+20 101 396 8383</span>
       </a>
 
       <div class="flex items-center gap-3 text-xs text-slate-500">
         <span>© 2026 Red Sea &amp; Egypt Elite</span>
-        <button type="button" onclick="handleOwnerAccessClick()" title="Owner Price Control" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-champagne-500/20 text-slate-400 hover:text-champagne-400 border border-white/10 flex items-center justify-center transition">
+        <button type="button" onclick="handleOwnerAccessClick()" title="Owner Control Panel" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-champagne-500/20 text-slate-300 hover:text-champagne-400 border border-white/10 flex items-center gap-1.5 transition cursor-pointer">
           <i id="footerLockIcon" class="fa-solid fa-lock text-xs"></i>
+          <span class="text-[11px] font-bold">Owner</span>
         </button>
       </div>
     </div>
@@ -740,7 +837,7 @@
           <span class="w-9 h-9 rounded-xl bg-champagne-500/20 text-champagne-400 flex items-center justify-center">
             <i class="fa-solid fa-shield-halved"></i>
           </span>
-          <h3 class="font-serif text-lg font-bold text-white">Owner Access Only</h3>
+          <h3 class="font-serif text-lg font-bold text-white">Owner Control Panel</h3>
         </div>
         <button type="button" onclick="closeOwnerLoginModal()" class="text-slate-400 hover:text-white">
           <i class="fa-solid fa-xmark text-lg"></i>
@@ -748,7 +845,7 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        Only the site owner can unlock and modify prices. Visitors can browse and book freely without changing prices.
+        Enter the Owner PIN to manage programs, pickup timings/schedules, prices, round-trip rules, and zones.
       </p>
 
       <form id="ownerPinForm" class="space-y-3">
@@ -758,21 +855,21 @@
         </div>
         <div id="ownerPinError" class="hidden text-xs font-bold text-rose-400 text-center">Invalid Owner PIN.</div>
         <button type="submit" class="w-full bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold py-3 rounded-xl transition">
-          Unlock Owner Price Panel
+          Unlock Owner Control Panel
         </button>
       </form>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: OWNER PRICE CONTROL PANEL                                      -->
+  <!-- MODAL 2: OWNER FULL CONTROL PANEL (PROGRAMS & TIMINGS, RATES, RULES, ZONES) -->
   <!-- ======================================================================= -->
   <div id="ownerDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-navy-900 border border-champagne-500/40 rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-6">
+    <div class="bg-navy-900 border border-champagne-500/40 rounded-3xl max-w-5xl w-full p-5 sm:p-7 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-champagne-400">Owner Privileges Active</span>
-          <h2 class="font-serif text-2xl font-bold text-white">Price &amp; Distance Rate Control</h2>
+          <h2 class="font-serif text-2xl font-bold text-white">Programs, Timings, Prices &amp; Rules Control</h2>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="lockOwnerSession()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
@@ -785,106 +882,323 @@
       </div>
 
       <div id="ownerSaveToast" class="hidden rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-4 py-2.5 text-xs font-bold">
-        ✓ Prices saved and applied across all pages!
+        ✓ All programs, schedules, prices, and trip rules saved and applied live!
       </div>
 
-      <!-- Luxor & Cairo -->
-      <div class="space-y-3">
-        <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">Luxor &amp; Cairo Base Rates (USD)</h3>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div class="bg-navy-950 p-4 rounded-2xl border border-white/10 space-y-3">
-            <div class="font-bold text-white text-sm">Luxor</div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Bus ($/pax)</label>
-                <input id="editLuxorBus" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">HiAce ($/pax)</label>
-                <input id="editLuxorHiace" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Private ($/car)</label>
-                <input id="editLuxorPrivate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
-              </div>
+      <!-- Owner Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+        <button type="button" data-owner-tab="programs" onclick="switchOwnerTab('programs')" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-champagne-500 text-navy-950 transition">
+          1. Programs &amp; Timings
+        </button>
+        <button type="button" data-owner-tab="offers" onclick="switchOwnerTab('offers')" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 transition">
+          2. Offers &amp; Promos
+        </button>
+        <button type="button" data-owner-tab="pricing" onclick="switchOwnerTab('pricing')" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 transition">
+          3. Base &amp; KM Rates
+        </button>
+        <button type="button" data-owner-tab="rules" onclick="switchOwnerTab('rules')" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 transition">
+          4. Round Trip &amp; Rules
+        </button>
+        <button type="button" data-owner-tab="zones" onclick="switchOwnerTab('zones')" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 transition">
+          5. Zones &amp; Backup
+        </button>
+      </div>
+
+      <!-- TAB 1: PROGRAMS & TIMINGS MANAGER -->
+      <div id="ownerTab-programs" class="owner-tab-panel space-y-5">
+        <div class="bg-navy-950 border border-champagne-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">Add New Program, Schedule &amp; Pricing</h3>
+            <span class="text-[11px] text-slate-400">Set pickup window, duration, pricing mode, zone &amp; KM</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="newProgTitle" class="block text-[11px] text-slate-300 mb-1">Program Name</label>
+              <input id="newProgTitle" type="text" placeholder="e.g. Giftun VIP Boat & Snorkel" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500" />
+            </div>
+            <div>
+              <label for="newProgCategory" class="block text-[11px] text-slate-300 mb-1">Category</label>
+              <select id="newProgCategory" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white">
+                <option value="adventures">Sea, Safari &amp; Diving</option>
+                <option value="luxor-cairo">Luxor &amp; Cairo</option>
+                <option value="transfers">Transfers &amp; Routes</option>
+                <option value="custom">Special / Custom Program</option>
+              </select>
+            </div>
+            <div>
+              <label for="newProgPricingMode" class="block text-[11px] text-slate-300 mb-1">Pricing Mode</label>
+              <select id="newProgPricingMode" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white">
+                <option value="per_person">Per Person (/ pax)</option>
+                <option value="per_car">Per Car / Package</option>
+                <option value="distance">Distance (KM Rate)</option>
+              </select>
+            </div>
+            <div>
+              <label for="newProgPrice" class="block text-[11px] text-slate-300 mb-1">Base Price</label>
+              <input id="newProgPrice" type="number" min="0" step="1" placeholder="45" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm font-bold text-champagne-400" />
             </div>
           </div>
 
-          <div class="bg-navy-950 p-4 rounded-2xl border border-white/10 space-y-3">
-            <div class="font-bold text-white text-sm">Cairo</div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Bus ($/pax)</label>
-                <input id="editCairoBus" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label for="newProgSchedule" class="block text-[11px] text-emerald-300 font-semibold mb-1">Pickup Schedule / Window</label>
+              <input id="newProgSchedule" type="text" placeholder="e.g. 07:00 AM – 07:30 AM" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500" />
+            </div>
+            <div>
+              <label for="newProgDuration" class="block text-[11px] text-slate-300 mb-1">Duration</label>
+              <input id="newProgDuration" type="text" placeholder="e.g. ~8 Hours / Full Day" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500" />
+            </div>
+            <div>
+              <label for="newProgBadge" class="block text-[11px] text-slate-300 mb-1">Highlight Badge</label>
+              <input id="newProgBadge" type="text" placeholder="e.g. Bestseller / VIP" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500" />
+            </div>
+            <div>
+              <label for="newProgDefaultZone" class="block text-[11px] text-slate-300 mb-1">Default Zone</label>
+              <select id="newProgDefaultZone" class="zone-select w-full rounded-xl bg-navy-900 border border-white/15 px-2.5 py-2 text-xs text-white"></select>
+            </div>
+            <div>
+              <label for="newProgRouteKm" class="block text-[11px] text-slate-300 mb-1">Route KM (if Distance)</label>
+              <input id="newProgRouteKm" type="number" min="0" step="1" placeholder="0 (Auto)" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="newProgDesc" class="block text-[11px] text-slate-300 mb-1">Program Details / Includes</label>
+            <input id="newProgDesc" type="text" placeholder="Pickup, timing details, equipment, guide, lunch, or route notes..." class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500" />
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="addOwnerProgram()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i>
+              <span>Add Program to List</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">All Programs, Schedules &amp; Prices (Edit, Toggle Visibility &amp; Delete)</h3>
+          <div id="ownerProgramsEditorList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: OFFERS & PROMOTIONS MANAGER -->
+      <div id="ownerTab-offers" class="owner-tab-panel hidden space-y-5">
+        <div class="bg-navy-950 border border-rose-400/30 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-rose-300 uppercase tracking-wider">Create New Offer / Promotion</h3>
+            <span class="text-[11px] text-slate-400">Applies automatically across matching trips, programs &amp; transfers</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="newOfferLabel" class="block text-[11px] text-slate-300 mb-1">Offer Title / Badge Label</label>
+              <input id="newOfferLabel" type="text" placeholder="e.g. Hot Deal / Early Bird" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500" />
+            </div>
+            <div>
+              <label for="newOfferScope" class="block text-[11px] text-slate-300 mb-1">Target Scope</label>
+              <select id="newOfferScope" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white"></select>
+            </div>
+            <div>
+              <label for="newOfferDiscountType" class="block text-[11px] text-slate-300 mb-1">Discount Type</label>
+              <select id="newOfferDiscountType" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm text-white">
+                <option value="percentage">Percentage Off (%)</option>
+                <option value="fixed_amount">Fixed Amount Off ($ / Unit)</option>
+              </select>
+            </div>
+            <div>
+              <label for="newOfferValue" class="block text-[11px] text-slate-300 mb-1">Discount Value</label>
+              <input id="newOfferValue" type="number" min="0" step="0.5" placeholder="15" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs sm:text-sm font-extrabold text-rose-300" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label for="newOfferCode" class="block text-[11px] text-slate-300 mb-1">Promo Code (Optional)</label>
+              <input id="newOfferCode" type="text" placeholder="e.g. REDSEA15" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs font-mono uppercase text-champagne-300 placeholder-slate-500" />
+            </div>
+            <div>
+              <label for="newOfferExpiry" class="block text-[11px] text-slate-300 mb-1">Expiry Date (Optional)</label>
+              <input id="newOfferExpiry" type="date" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label for="newOfferNote" class="block text-[11px] text-slate-300 mb-1">Highlight Note (Optional)</label>
+              <input id="newOfferNote" type="text" placeholder="e.g. Limited seats • Book before Friday" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="addOwnerOffer()" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-tag"></i>
+              <span>Add Offer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">Active &amp; Saved Offers</h3>
+          <div id="ownerOffersEditorList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BASE & KM PRICING -->
+      <div id="ownerTab-pricing" class="owner-tab-panel hidden space-y-5">
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">Luxor &amp; Cairo Base Rates</h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-navy-950 p-4 rounded-2xl border border-white/10 space-y-3">
+              <div class="font-bold text-white text-sm">Luxor</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">Bus (/pax)</label>
+                  <input id="editLuxorBus" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">HiAce (/pax)</label>
+                  <input id="editLuxorHiace" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">Private (/car)</label>
+                  <input id="editLuxorPrivate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+                </div>
               </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">HiAce ($/pax)</label>
-                <input id="editCairoHiace" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+            </div>
+
+            <div class="bg-navy-950 p-4 rounded-2xl border border-white/10 space-y-3">
+              <div class="font-bold text-white text-sm">Cairo</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">Bus (/pax)</label>
+                  <input id="editCairoBus" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">HiAce (/pax)</label>
+                  <input id="editCairoHiace" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">Private (/car)</label>
+                  <input id="editCairoPrivate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
+                </div>
               </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Private ($/car)</label>
-                <input id="editCairoPrivate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-2 text-sm font-bold text-white" />
-              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-sky-400 uppercase tracking-wider">Sea, Safari &amp; Diving (/ person)</h3>
+          <div class="grid grid-cols-3 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Sea &amp; Island</label>
+              <input id="editSeaRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Desert Safari</label>
+              <input id="editSafariRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Scuba Diving</label>
+              <input id="editDivingRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Distance Transfer Rates (/ KM &amp; Base)</h3>
+          <div class="grid sm:grid-cols-4 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Base Fee</label>
+              <input id="editTrBase" type="number" step="1" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Sedan (/km)</label>
+              <input id="editTrSedanKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">HiAce (/km)</label>
+              <input id="editTrHiaceKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Bus (/km)</label>
+              <input id="editTrBusKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Sea, Safari & Diving -->
-      <div class="space-y-3">
-        <h3 class="text-sm font-extrabold text-sky-400 uppercase tracking-wider">Sea, Safari &amp; Diving ($ / person)</h3>
-        <div class="grid grid-cols-3 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
+      <!-- TAB 3: ROUND TRIP MULTIPLIER, TIMING RULES, WHATSAPP & OWNER PIN -->
+      <div id="ownerTab-rules" class="owner-tab-panel hidden space-y-5">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-navy-950 p-4 sm:p-5 rounded-2xl border border-white/10">
           <div>
-            <label class="block text-xs text-slate-300 mb-1">Sea &amp; Island</label>
-            <input id="editSeaRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            <label for="editRoundTripMultiplier" class="block text-xs font-bold text-champagne-300 mb-1">Round Trip Multiplier</label>
+            <input id="editRoundTripMultiplier" type="number" min="1" max="5" step="0.05" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm font-extrabold text-champagne-400" />
+            <p class="text-[11px] text-slate-400 mt-1">e.g. 2.0 = double One Way, 1.8 = 10% round-trip discount.</p>
           </div>
           <div>
-            <label class="block text-xs text-slate-300 mb-1">Desert Safari</label>
-            <input id="editSafariRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            <label for="editDefaultPickupTime" class="block text-xs font-bold text-sky-300 mb-1">Default Pickup Time</label>
+            <input id="editDefaultPickupTime" type="time" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm font-bold text-white" />
+            <p class="text-[11px] text-slate-400 mt-1">Default pickup time applied to booking form.</p>
           </div>
           <div>
-            <label class="block text-xs text-slate-300 mb-1">Scuba Diving</label>
-            <input id="editDivingRate" type="number" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Distance Transfer Formula -->
-      <div class="space-y-3">
-        <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Distance Transfer Rates ($ / KM &amp; Base)</h3>
-        <div class="grid sm:grid-cols-4 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10">
-          <div>
-            <label class="block text-[11px] text-slate-300 mb-1">Base Fee ($)</label>
-            <input id="editTrBase" type="number" step="1" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            <label for="editMinFare" class="block text-xs font-bold text-amber-300 mb-1">Minimum Total Fare</label>
+            <input id="editMinFare" type="number" min="0" step="1" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm font-bold text-white" />
+            <p class="text-[11px] text-slate-400 mt-1">Minimum fare floor for calculated quotes.</p>
           </div>
           <div>
-            <label class="block text-[11px] text-slate-300 mb-1">Sedan ($/km)</label>
-            <input id="editTrSedanKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            <label for="editCurrencySymbol" class="block text-xs font-bold text-champagne-300 mb-1">Currency Symbol</label>
+            <input id="editCurrencySymbol" type="text" maxlength="6" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm font-extrabold text-white" />
+            <p class="text-[11px] text-slate-400 mt-1">Default: $ (USD)</p>
           </div>
           <div>
-            <label class="block text-[11px] text-slate-300 mb-1">HiAce ($/km)</label>
-            <input id="editTrHiaceKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            <label for="editWhatsAppPhone" class="block text-xs font-bold text-emerald-300 mb-1">WhatsApp Booking Number</label>
+            <input id="editWhatsAppPhone" type="text" maxlength="20" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm font-bold text-white" />
+            <p class="text-[11px] text-slate-400 mt-1">Digits with country code, e.g. 201013968383</p>
           </div>
           <div>
-            <label class="block text-[11px] text-slate-300 mb-1">Bus ($/km)</label>
-            <input id="editTrBusKm" type="number" step="0.05" class="w-full rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm font-bold text-white" />
+            <label for="editOwnerPin" class="block text-xs font-bold text-slate-200 mb-1">Owner PIN</label>
+            <input id="editOwnerPin" type="text" maxlength="10" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm font-bold text-champagne-400" />
+            <p class="text-[11px] text-slate-400 mt-1">Minimum 4 characters/digits.</p>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4 pt-2 border-t border-white/10">
-        <div class="w-full sm:w-48">
-          <label class="block text-[11px] text-slate-400 mb-1">Owner PIN</label>
-          <input id="editOwnerPin" type="text" maxlength="10" class="w-full rounded-xl bg-navy-950 border border-white/15 px-3 py-2 text-sm font-bold text-champagne-400" />
+      <!-- TAB 4: ZONES & ADD-ONS + JSON BACKUP -->
+      <div id="ownerTab-zones" class="owner-tab-panel hidden space-y-5">
+        <div class="bg-navy-950 p-4 sm:p-5 rounded-2xl border border-white/10 space-y-4">
+          <div>
+            <h3 class="text-sm font-extrabold text-champagne-400 uppercase tracking-wider">Zone Pickup Add-Ons &amp; Coordinates</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Adjust extra pickup fees per region; road KM and transfer prices recalculate automatically.</p>
+          </div>
+          <div id="ownerZonesEditorGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
-        <div class="flex flex-wrap gap-2.5">
-          <button type="button" onclick="resetDefaultConfig()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200 transition">
-            Reset Defaults
-          </button>
-          <button type="button" onclick="saveOwnerConfig()" class="px-6 py-2.5 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-champagne-500/20">
-            Save Prices
-          </button>
+
+        <div class="bg-navy-950 p-4 sm:p-5 rounded-2xl border border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-sky-400 uppercase tracking-wider">Config Backup &amp; Restore (JSON)</h3>
+              <p class="text-[11px] text-slate-400">Export or import your full configuration including all programs, schedules, and rates.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportConfigJson()" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-bold transition">
+                Export JSON
+              </button>
+              <button type="button" onclick="importConfigJson()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-bold transition">
+                Import JSON
+              </button>
+            </div>
+          </div>
+          <textarea id="ownerJsonBox" rows="4" placeholder="Click Export JSON to view config, or paste saved JSON here and click Import JSON..." class="w-full rounded-xl bg-navy-900 border border-white/15 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-champagne-500"></textarea>
+          <div id="ownerJsonStatus" class="hidden text-xs font-bold text-emerald-400"></div>
         </div>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-white/10">
+        <button type="button" onclick="resetDefaultConfig()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200 transition">
+          Reset Defaults
+        </button>
+        <button type="button" onclick="saveOwnerConfig()" class="px-6 py-2.5 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-champagne-500/20">
+          Save All Changes
+        </button>
       </div>
     </div>
   </div>
@@ -892,67 +1206,10 @@
   <datalist id="allEgyptPlacesList"></datalist>
 
   <script>
-    const WHATSAPP_PHONE = "201013968383";
-    const STORAGE_KEY = "redsea_egypt_elite_cfg_v2";
+    const DEFAULT_WHATSAPP = "201013968383";
+    const STORAGE_KEY = "redsea_egypt_elite_cfg_v6";
 
-    const DEFAULT_CONFIG = {
-      ownerPin: "2026",
-      luxor: { bus: 55, hiace: 85, private: 185 },
-      cairo: { bus: 60, hiace: 95, private: 210 },
-      adventures: { sea: 28, safari: 25, diving: 45 },
-      transferFormula: {
-        baseFee: 10,
-        sedanPerKm: 0.35,
-        hiacePerKm: 0.50,
-        busPerKm: 0.85
-      }
-    };
-
-    let appConfig = loadConfig();
-    let isOwnerUnlocked = false;
-
-    function loadConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          return {
-            ...DEFAULT_CONFIG,
-            ...p,
-            luxor: { ...DEFAULT_CONFIG.luxor, ...(p.luxor || {}) },
-            cairo: { ...DEFAULT_CONFIG.cairo, ...(p.cairo || {}) },
-            adventures: { ...DEFAULT_CONFIG.adventures, ...(p.adventures || {}) },
-            transferFormula: { ...DEFAULT_CONFIG.transferFormula, ...(p.transferFormula || {}) }
-          };
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    }
-
-    function getSelectedTripType() {
-      return document.querySelector('input[name="tripType"]:checked')?.value || 'One Way';
-    }
-
-    function isRoundTripSelected() {
-      return getSelectedTripType() === 'Round Trip';
-    }
-
-    window.toggleReturnDate = function () {
-      const isRound = isRoundTripSelected();
-      const box = document.getElementById('returnDateContainer');
-      const input = document.getElementById('returnDate');
-      const mainDate = document.getElementById('homeDate')?.value;
-
-      if (box) box.classList.toggle('hidden', !isRound);
-      if (input) {
-        input.required = isRound;
-        if (mainDate) input.min = mainDate;
-        if (!isRound) input.value = '';
-      }
-      updateHomeEstimator();
-    };
-
-    const EGYPT_ZONES = [
+    const DEFAULT_ZONES = [
       { id: "hrg_airport", name: "Hurghada Airport (HRG)", lat: 27.1783, lng: 33.7994, pickupAddon: 0 },
       { id: "hurghada", name: "Hurghada", lat: 27.2579, lng: 33.8116, pickupAddon: 0 },
       { id: "safaga", name: "Safaga", lat: 26.7491, lng: 33.9365, pickupAddon: 0 },
@@ -968,6 +1225,408 @@
       { id: "alexandria", name: "Alexandria & Borg El Arab (HBE)", lat: 31.2001, lng: 29.9187, pickupAddon: 55 },
       { id: "sharm", name: "Sharm El Sheikh & Airport (SSH)", lat: 27.9158, lng: 34.3299, pickupAddon: 50 }
     ];
+
+    const DEFAULT_PROGRAMS = [
+      {
+        id: "prog_luxor_vip",
+        title: "Luxor Valley of the Kings & Karnak Full Day",
+        category: "luxor-cairo",
+        badge: "Signature Cultural",
+        price: 75,
+        pricingMode: "per_person",
+        schedule: "05:00 AM – 05:30 AM Pickup",
+        duration: "~15 Hours • ~285 km",
+        defaultZone: "safaga",
+        routeKm: 285,
+        desc: "A/C transport, professional Egyptologist guide, temple stops, and traditional lunch.",
+        active: true
+      },
+      {
+        id: "prog_cairo_pyramids",
+        title: "Cairo Giza Pyramids & Grand Museum Tour",
+        category: "luxor-cairo",
+        badge: "Iconic Heritage",
+        price: 85,
+        pricingMode: "per_person",
+        schedule: "01:30 AM – 02:00 AM Pickup",
+        duration: "Full Day • ~465 km",
+        defaultZone: "safaga",
+        routeKm: 465,
+        desc: "Giza Plateau panoramic views, museum visit, guided commentary, and lunch.",
+        active: true
+      },
+      {
+        id: "prog_giftun_island",
+        title: "Orange / Giftun Island Boat & Coral Snorkel",
+        category: "adventures",
+        badge: "Top Red Sea",
+        price: 32,
+        pricingMode: "per_person",
+        schedule: "08:00 AM – 08:30 AM Pickup",
+        duration: "~8 Hours • Marina Cruise",
+        defaultZone: "hurghada",
+        routeKm: 25,
+        desc: "Boat cruise, two coral snorkeling stops, island time, buffet lunch & drinks.",
+        active: true
+      },
+      {
+        id: "prog_desert_sunset",
+        title: "Mega Desert Safari: Quad, 4x4 Jeep & Bedouin Night",
+        category: "adventures",
+        badge: "Sunset Adventure",
+        price: 28,
+        pricingMode: "per_person",
+        schedule: "01:30 PM – 02:00 PM Pickup",
+        duration: "~5 Hours • Sunset to Night",
+        defaultZone: "hurghada",
+        routeKm: 35,
+        desc: "Quad bike ride, 4x4 canyon drive, sunset photography, dinner & live show.",
+        active: true
+      },
+      {
+        id: "prog_intro_dive",
+        title: "Guided Red Sea Scuba Dive (2 Reef Sites)",
+        category: "adventures",
+        badge: "Certified Dive",
+        price: 48,
+        pricingMode: "per_person",
+        schedule: "07:30 AM – 08:00 AM Pickup",
+        duration: "~7 Hours • Full Equipment",
+        defaultZone: "hurghada",
+        routeKm: 20,
+        desc: "Certified dive instructor, full gear included, safety briefing & two dive sites.",
+        active: true
+      }
+    ];
+
+    const DEFAULT_CONFIG = {
+      ownerPin: "2026",
+      whatsappPhone: DEFAULT_WHATSAPP,
+      currencySymbol: "$",
+      defaultPickupTime: "08:00",
+      minFare: 15,
+      roundTripMultiplier: 2,
+      luxor: { bus: 55, hiace: 85, private: 185 },
+      cairo: { bus: 60, hiace: 95, private: 210 },
+      adventures: { sea: 28, safari: 25, diving: 45 },
+      transferFormula: {
+        baseFee: 10,
+        sedanPerKm: 0.35,
+        hiacePerKm: 0.50,
+        busPerKm: 0.85
+      },
+      zones: JSON.parse(JSON.stringify(DEFAULT_ZONES)),
+      programs: JSON.parse(JSON.stringify(DEFAULT_PROGRAMS)),
+      offers: [
+        {
+          id: "offer_welcome_10",
+          label: "Hot Deal",
+          scope: "all",
+          discountType: "percentage",
+          value: 10,
+          code: "REDSEA10",
+          expiryDate: "",
+          note: "10% instant special on active trips & transfers",
+          active: true
+        }
+      ]
+    };
+
+    let appConfig = loadConfig();
+    let isOwnerUnlocked = false;
+    let activeOwnerTab = "programs";
+    let activeProgramFilter = "ALL";
+
+    function normalizeProgram(rawProg) {
+      const modeMap = {
+        "per person": "per_person",
+        "per_person": "per_person",
+        "per car": "per_car",
+        "per trip": "per_car",
+        "per_car": "per_car",
+        "distance": "distance"
+      };
+      const pricingMode = modeMap[rawProg.pricingMode] || modeMap[rawProg.unit] || "per_person";
+      return {
+        id: rawProg.id || `prog_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title: String(rawProg.title || "Custom Program"),
+        category: rawProg.category || "adventures",
+        badge: String(rawProg.badge || ""),
+        price: Math.max(0, Number(rawProg.price) || 0),
+        pricingMode,
+        schedule: String(rawProg.schedule || "Flexible / Confirmed via WhatsApp"),
+        duration: String(rawProg.duration || rawProg.meta || "Custom Schedule"),
+        defaultZone: rawProg.defaultZone || "hurghada",
+        routeKm: Math.max(0, Number(rawProg.routeKm) || 0),
+        desc: String(rawProg.desc || ""),
+        active: rawProg.active !== false
+      };
+    }
+
+    function normalizeOffer(rawOffer) {
+      const dType = rawOffer.discountType === "fixed_amount" ? "fixed_amount" : "percentage";
+      return {
+        id: rawOffer.id || `offer_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        label: String(rawOffer.label || "Special Offer"),
+        scope: String(rawOffer.scope || "all"),
+        discountType: dType,
+        value: Math.max(0, Number(rawOffer.value) || 0),
+        code: String(rawOffer.code || "").trim().toUpperCase(),
+        expiryDate: String(rawOffer.expiryDate || ""),
+        note: String(rawOffer.note || ""),
+        active: rawOffer.active !== false
+      };
+    }
+
+    function isOfferCurrentlyValid(offer) {
+      if (!offer || offer.active === false) return false;
+      if ((Number(offer.value) || 0) <= 0) return false;
+      if (offer.expiryDate) {
+        const todayStr = new Date().toISOString().split("T")[0];
+        if (offer.expiryDate < todayStr) return false;
+      }
+      return true;
+    }
+
+    function offerMatchesTarget(offer, targetInfo) {
+      if (!isOfferCurrentlyValid(offer)) return false;
+      const scope = offer.scope || "all";
+      if (scope === "all") return true;
+      if (targetInfo.programId && scope === `program:${targetInfo.programId}`) return true;
+      if (targetInfo.category && scope === `category:${targetInfo.category}`) return true;
+      return false;
+    }
+
+    function applyBestOfferToAmount(baseAmount, targetInfo) {
+      const rawAmount = Math.max(0, Number(baseAmount) || 0);
+      const offers = Array.isArray(appConfig.offers) ? appConfig.offers : [];
+      let bestOffer = null;
+      let bestDiscount = 0;
+
+      for (const offer of offers) {
+        if (!offerMatchesTarget(offer, targetInfo)) continue;
+        let disc = 0;
+        if (offer.discountType === "percentage") {
+          const pct = Math.min(100, Math.max(0, Number(offer.value) || 0));
+          disc = rawAmount * (pct / 100);
+        } else {
+          disc = Math.min(rawAmount, Math.max(0, Number(offer.value) || 0));
+        }
+        if (disc > bestDiscount) {
+          bestDiscount = disc;
+          bestOffer = offer;
+        }
+      }
+
+      if (!bestOffer || bestDiscount <= 0) {
+        return {
+          originalAmount: Math.round(rawAmount),
+          finalAmount: Math.round(rawAmount),
+          discountAmount: 0,
+          offer: null
+        };
+      }
+
+      const finalAmount = Math.max(0, Math.round(rawAmount - bestDiscount));
+      return {
+        originalAmount: Math.round(rawAmount),
+        finalAmount,
+        discountAmount: Math.round(rawAmount - finalAmount),
+        offer: bestOffer
+      };
+    }
+
+    function formatOfferBadgeText(offer, cur) {
+      if (!offer) return "";
+      const valStr = offer.discountType === "percentage" ? `${offer.value}% OFF` : `${cur}${offer.value} OFF`;
+      const parts = [offer.label || "Offer", valStr];
+      if (offer.code) parts.push(`Code: ${offer.code}`);
+      if (offer.note) parts.push(offer.note);
+      return parts.join(" • ");
+    }
+
+    function formatPricingModeLabel(mode) {
+      if (mode === "per_car") return "per car / package";
+      if (mode === "distance") return "distance rate";
+      return "per person";
+    }
+
+    function loadConfig() {
+      try {
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("redsea_egypt_elite_cfg_v5") ||
+          localStorage.getItem("redsea_egypt_elite_cfg_v4") ||
+          localStorage.getItem("redsea_egypt_elite_cfg_v3");
+        if (raw) {
+          const p = JSON.parse(raw);
+          const rawProgs = Array.isArray(p.programs) && p.programs.length ? p.programs : DEFAULT_PROGRAMS;
+          const rawOffers = Array.isArray(p.offers) ? p.offers : DEFAULT_CONFIG.offers;
+          return {
+            ...DEFAULT_CONFIG,
+            ...p,
+            luxor: { ...DEFAULT_CONFIG.luxor, ...(p.luxor || {}) },
+            cairo: { ...DEFAULT_CONFIG.cairo, ...(p.cairo || {}) },
+            adventures: { ...DEFAULT_CONFIG.adventures, ...(p.adventures || {}) },
+            transferFormula: { ...DEFAULT_CONFIG.transferFormula, ...(p.transferFormula || {}) },
+            zones: Array.isArray(p.zones) && p.zones.length ? p.zones : JSON.parse(JSON.stringify(DEFAULT_ZONES)),
+            programs: rawProgs.map(normalizeProgram),
+            offers: rawOffers.map(normalizeOffer)
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function getActiveZones() {
+      return Array.isArray(appConfig.zones) && appConfig.zones.length ? appConfig.zones : DEFAULT_ZONES;
+    }
+
+    function getCurrency() {
+      return String(appConfig.currencySymbol || "$").trim() || "$";
+    }
+
+    function getMinFare() {
+      const m = Number(appConfig.minFare);
+      return !isNaN(m) && m >= 0 ? m : 15;
+    }
+
+    function getCleanWhatsAppNumber() {
+      const digits = String(appConfig.whatsappPhone || DEFAULT_WHATSAPP).replace(/\D/g, "");
+      return digits || DEFAULT_WHATSAPP;
+    }
+
+    function openWhatsAppWithMessage(msg, statusHeadline = "Booking message prepared for WhatsApp.") {
+      const phone = getCleanWhatsAppNumber();
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      const feedbackBox = document.getElementById("bookingFeedbackBox");
+      const feedbackText = document.getElementById("bookingFeedbackText");
+      const directLink = document.getElementById("bookingDirectWaLink");
+
+      if (directLink) {
+        directLink.href = waUrl;
+      }
+      if (feedbackText) {
+        feedbackText.textContent = `${statusHeadline} If WhatsApp did not open automatically, tap "Open WhatsApp Now" below.`;
+      }
+      if (feedbackBox) {
+        feedbackBox.classList.remove("hidden");
+        feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      try {
+        const tempAnchor = document.createElement("a");
+        tempAnchor.href = waUrl;
+        tempAnchor.target = "_blank";
+        tempAnchor.rel = "noopener noreferrer";
+        tempAnchor.style.display = "none";
+        document.body.appendChild(tempAnchor);
+        tempAnchor.click();
+        document.body.removeChild(tempAnchor);
+      } catch (err) {
+        try {
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        } catch (openErr) {
+          // Direct fallback link remains visible in bookingFeedbackBox
+        }
+      }
+    }
+
+    window.dismissBookingFeedback = function () {
+      const feedbackBox = document.getElementById("bookingFeedbackBox");
+      if (feedbackBox) feedbackBox.classList.add("hidden");
+    };
+
+    function syncOwnerStatusUi() {
+      const lockIcon = document.getElementById("footerLockIcon");
+      const topIcon = document.getElementById("topOwnerIcon");
+      const topLabel = document.getElementById("topOwnerLabel");
+      const topBtn = document.getElementById("topOwnerBtn");
+
+      if (isOwnerUnlocked) {
+        if (lockIcon) lockIcon.className = "fa-solid fa-unlock text-xs text-champagne-400";
+        if (topIcon) topIcon.className = "fa-solid fa-unlock-keyhole text-emerald-400";
+        if (topLabel) topLabel.textContent = "Owner Open";
+        if (topBtn) {
+          topBtn.className =
+            "inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold transition cursor-pointer";
+        }
+      } else {
+        if (lockIcon) lockIcon.className = "fa-solid fa-lock text-xs";
+        if (topIcon) topIcon.className = "fa-solid fa-lock text-champagne-400";
+        if (topLabel) topLabel.textContent = "Owner Panel";
+        if (topBtn) {
+          topBtn.className =
+            "inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-champagne-500/15 hover:bg-champagne-500/25 border border-champagne-500/40 text-champagne-300 text-xs font-extrabold transition cursor-pointer";
+        }
+      }
+    }
+
+    function syncWhatsAppLinks() {
+      const phone = getCleanWhatsAppNumber();
+      const formatted = `+${phone.replace(/(\d{2})(\d{3})(\d{3})(\d+)/, "$1 $2 $3 $4")}`;
+      const href = `https://wa.me/${phone}`;
+      const hBtn = document.getElementById("headerWhatsAppBtn");
+      const fBtn = document.getElementById("footerWhatsAppBtn");
+      const hDisp = document.getElementById("headerWhatsAppDisplay");
+      const fDisp = document.getElementById("footerWhatsAppDisplay");
+      const subBtn = document.getElementById("homeSubmitBtnLabel");
+      if (hBtn) hBtn.href = href;
+      if (fBtn) fBtn.href = href;
+      if (hDisp) hDisp.textContent = formatted;
+      if (fDisp) fDisp.textContent = formatted;
+      if (subBtn) subBtn.textContent = `Book via WhatsApp (${formatted})`;
+    }
+
+    function getSelectedTripType() {
+      return document.querySelector('input[name="tripType"]:checked')?.value || "One Way";
+    }
+
+    function isRoundTripSelected() {
+      return getSelectedTripType() === "Round Trip";
+    }
+
+    function getRoundTripMultiplier() {
+      const m = parseFloat(appConfig.roundTripMultiplier);
+      return !isNaN(m) && m >= 1 ? m : 2;
+    }
+
+    window.applyQuickPickupTime = function (timeStr) {
+      const inp = document.getElementById("homePickupTime");
+      if (inp) {
+        inp.value = timeStr;
+        inp.dispatchEvent(new Event("change"));
+      }
+    };
+
+    window.setFlexibleTimeNote = function () {
+      const noteInp = document.getElementById("homeTimingNote");
+      if (noteInp) {
+        noteInp.value = "Flexible / Custom Schedule — please confirm exact timing";
+        noteInp.focus();
+      }
+    };
+
+    window.toggleReturnDate = function () {
+      const isRound = isRoundTripSelected();
+      const box = document.getElementById("returnDateContainer");
+      const retDateInput = document.getElementById("returnDate");
+      const retTimeInput = document.getElementById("homeReturnTime");
+      const mainDate = document.getElementById("homeDate")?.value;
+
+      if (box) box.classList.toggle("hidden", !isRound);
+      if (retDateInput) {
+        retDateInput.required = isRound;
+        if (mainDate) retDateInput.min = mainDate;
+        if (isRound && !retDateInput.value) {
+          retDateInput.value = mainDate || "";
+        }
+      }
+      if (retTimeInput && isRound && !retTimeInput.value) {
+        retTimeInput.value = "17:00";
+      }
+      updateHomeEstimator();
+    };
 
     const EGYPT_DIRECTORY = [
       { name: "Hurghada International Airport (HRG)", region: "Airports", type: "Airport", zoneId: "hrg_airport", city: "Hurghada" },
@@ -1018,8 +1677,9 @@
 
     function computeRoadDistanceKm(zoneA, zoneB) {
       if (zoneA === zoneB) return 15;
-      const a = EGYPT_ZONES.find((z) => z.id === zoneA) || EGYPT_ZONES[0];
-      const b = EGYPT_ZONES.find((z) => z.id === zoneB) || EGYPT_ZONES[1];
+      const zones = getActiveZones();
+      const a = zones.find((z) => z.id === zoneA) || zones[0];
+      const b = zones.find((z) => z.id === zoneB) || zones[1];
       const R = 6371;
       const dLat = ((b.lat - a.lat) * Math.PI) / 180;
       const dLon = ((b.lng - a.lng) * Math.PI) / 180;
@@ -1043,115 +1703,373 @@
     function calculateTransferFare(zoneA, zoneB, vehicleClass, customKm = null) {
       const km = customKm && customKm > 0 ? Math.round(customKm) : computeRoadDistanceKm(zoneA, zoneB);
       const f = appConfig.transferFormula;
-      const rate = vehicleClass === 'hiace' ? f.hiacePerKm : vehicleClass === 'bus' ? f.busPerKm : f.sedanPerKm;
+      const rate = vehicleClass === "hiace" ? f.hiacePerKm : vehicleClass === "bus" ? f.busPerKm : f.sedanPerKm;
       const raw = f.baseFee + km * rate;
-      const price = Math.max(15, Math.round(raw / 5) * 5);
+      const price = Math.max(getMinFare(), Math.round(raw / 5) * 5);
       return { km, duration: formatDuration(km), price, rate };
     }
 
     function navigateTo(pageId) {
-      document.querySelectorAll('.spa-page').forEach((p) => p.classList.remove('active'));
-      const target = document.getElementById(`page-${pageId}`) || document.getElementById('page-home');
-      target.classList.add('active');
+      document.querySelectorAll(".spa-page").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(`page-${pageId}`) || document.getElementById("page-home");
+      target.classList.add("active");
 
-      document.querySelectorAll('.nav-link').forEach((btn) => {
-        const active = btn.getAttribute('data-nav') === pageId;
-        btn.classList.toggle('bg-champagne-500', active);
-        btn.classList.toggle('text-navy-950', active);
-        btn.classList.toggle('text-slate-300', !active);
+      document.querySelectorAll(".nav-link").forEach((btn) => {
+        const active = btn.getAttribute("data-nav") === pageId;
+        btn.classList.toggle("bg-champagne-500", active);
+        btn.classList.toggle("text-navy-950", active);
+        btn.classList.toggle("text-slate-300", !active);
       });
-      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
-        const active = btn.getAttribute('data-nav') === pageId;
-        btn.classList.toggle('text-champagne-400', active);
-        btn.classList.toggle('bg-white/10', active);
-        btn.classList.toggle('text-slate-400', !active);
+      document.querySelectorAll(".mobile-nav-link").forEach((btn) => {
+        const active = btn.getAttribute("data-nav") === pageId;
+        btn.classList.toggle("text-champagne-400", active);
+        btn.classList.toggle("bg-white/10", active);
+        btn.classList.toggle("text-slate-400", !active);
       });
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function populateSelectors() {
-      document.querySelectorAll('.zone-select').forEach((sel) => {
+      const zones = getActiveZones();
+      document.querySelectorAll(".zone-select").forEach((sel) => {
         const prev = sel.value;
-        sel.innerHTML = EGYPT_ZONES.map((z) => `<option value="${z.id}">${z.name}</option>`).join('');
-        if (prev) sel.value = prev;
+        sel.innerHTML = zones.map((z) => `<option value="${z.id}">${z.name}</option>`).join("");
+        if (prev && zones.some((z) => z.id === prev)) sel.value = prev;
       });
-      document.getElementById('homePickupZone').value = 'hrg_airport';
-      document.getElementById('homeDropoffZone').value = 'safaga';
-      document.getElementById('trFromZone').value = 'hrg_airport';
-      document.getElementById('trToZone').value = 'safaga';
+      if (!document.getElementById("homePickupZone").value) document.getElementById("homePickupZone").value = "hrg_airport";
+      if (!document.getElementById("homeDropoffZone").value) document.getElementById("homeDropoffZone").value = "safaga";
+      if (!document.getElementById("trFromZone").value) document.getElementById("trFromZone").value = "hrg_airport";
+      if (!document.getElementById("trToZone").value) document.getElementById("trToZone").value = "safaga";
 
-      const dl = document.getElementById('allEgyptPlacesList');
-      dl.innerHTML = EGYPT_DIRECTORY.map((d) => `<option value="${d.name}"></option>`).join('');
+      const dl = document.getElementById("allEgyptPlacesList");
+      dl.innerHTML = EGYPT_DIRECTORY.map((d) => `<option value="${d.name}"></option>`).join("");
     }
 
-    function updateHomeEstimator() {
-      const service = document.getElementById('homeServiceType').value;
-      const pZoneId = document.getElementById('homePickupZone').value;
-      const dZoneId = document.getElementById('homeDropoffZone').value;
-      const vehicle = document.getElementById('homeVehicleClass').value;
-      const guests = Math.max(1, parseInt(document.getElementById('homeGuests').value || '1', 10));
-      const roundTrip = isRoundTripSelected();
-      const multiplier = roundTrip ? 2 : 1;
-      const tripLabel = roundTrip ? 'Round Trip (×2)' : 'One Way';
+    function populateServiceDropdown() {
+      const sel = document.getElementById("homeServiceType");
+      const prev = sel.value;
+      const cur = getCurrency();
+      const activePrograms = (appConfig.programs || []).filter((p) => p.active !== false);
 
-      const isTransfer = service === 'transfer';
-      document.getElementById('homeVehicleWrapper').classList.toggle('hidden', !isTransfer);
-      document.getElementById('homeDropoffZoneWrapper').classList.toggle('hidden', !isTransfer);
-      document.getElementById('homeDropoffFreeWrapper').classList.toggle('hidden', !isTransfer);
+      const standardOptions = `
+        <optgroup label="Distance & Airport Transfers">
+          <option value="transfer">Private Transfer (By Distance)</option>
+        </optgroup>
+        <optgroup label="Luxor & Cairo Base Trips">
+          <option value="luxor_bus">Luxor Trip — Bus</option>
+          <option value="luxor_hiace">Luxor Trip — HiAce</option>
+          <option value="luxor_private">Luxor Trip — Private</option>
+          <option value="cairo_bus">Cairo Trip — Bus</option>
+          <option value="cairo_hiace">Cairo Trip — HiAce</option>
+          <option value="cairo_private">Cairo Trip — Private</option>
+        </optgroup>
+        <optgroup label="Sea, Safari & Diving">
+          <option value="sea">Sea Trip &amp; Island</option>
+          <option value="safari">Desert Safari</option>
+          <option value="diving">Scuba Diving</option>
+        </optgroup>
+      `;
 
-      const pZone = EGYPT_ZONES.find((z) => z.id === pZoneId) || EGYPT_ZONES[0];
+      const progOptions = activePrograms.length
+        ? `<optgroup label="Owner Programs & Schedules">${activePrograms
+            .map(
+              (p) =>
+                `<option value="prog:${p.id}">${p.title} (${cur}${p.price} ${formatPricingModeLabel(p.pricingMode)})</option>`
+            )
+            .join("")}</optgroup>`
+        : "";
 
-      if (isTransfer) {
-        const calc = calculateTransferFare(pZoneId, dZoneId, vehicle);
-        const cap = vehicle === 'sedan' ? 3 : vehicle === 'hiace' ? 10 : 35;
-        const count = Math.ceil(guests / cap);
-        const total = calc.price * count * multiplier;
-        document.getElementById('homeDistanceLabel').textContent = `Distance: ~${calc.km} km (${calc.duration}) • ${tripLabel}`;
-        document.getElementById('homeFormulaLabel').textContent = `$${calc.price} × ${count} ${vehicle.toUpperCase()} (${guests} guests)${roundTrip ? ' × 2 Round Trip' : ''}`;
-        document.getElementById('homeTotalPrice').textContent = `$${total}`;
-        return { total, summary: `~${calc.km} km (${calc.duration}) • ${count}x ${vehicle.toUpperCase()} • ${getSelectedTripType()}` };
+      sel.innerHTML = progOptions + standardOptions;
+      if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+        sel.value = prev;
+      } else {
+        sel.value = "transfer";
+      }
+    }
+
+    window.setProgramFilter = function (filterKey) {
+      activeProgramFilter = filterKey;
+      document.querySelectorAll(".prog-filter-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-prog-filter") === filterKey;
+        btn.classList.toggle("bg-champagne-500", active);
+        btn.classList.toggle("text-navy-950", active);
+        btn.classList.toggle("font-extrabold", active);
+        btn.classList.toggle("bg-navy-950", !active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("font-bold", !active);
+      });
+      renderProgramsShowcase();
+    };
+
+    function renderProgramsShowcase() {
+      const cur = getCurrency();
+      const activePrograms = (appConfig.programs || []).filter((p) => p.active !== false);
+      const filtered =
+        activeProgramFilter === "ALL"
+          ? activePrograms
+          : activePrograms.filter((p) => p.category === activeProgramFilter);
+
+      const homeGrid = document.getElementById("homeProgramsGrid");
+
+      if (!filtered.length) {
+        homeGrid.innerHTML = `<div class="col-span-full rounded-2xl bg-navy-950 border border-white/10 p-6 text-center text-xs text-slate-400">No active programs in this category. Open Owner Panel to add or enable programs.</div>`;
+      } else {
+        homeGrid.innerHTML = filtered
+          .map((p) => {
+            const priced = applyBestOfferToAmount(p.price, { programId: p.id, category: p.category });
+            const hasDisc = priced.offer && priced.finalAmount < priced.originalAmount;
+            return `
+            <article class="luxury-card-glow rounded-2xl bg-navy-950 border ${hasDisc ? "border-rose-400/40" : "border-white/10"} p-5 flex flex-col justify-between gap-4 shadow-lg transition">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-champagne-500/15 text-champagne-300 border border-champagne-500/30">${p.category}</span>
+                    ${p.badge ? `<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">${p.badge}</span>` : ""}
+                    ${hasDisc ? `<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40"><i class="fa-solid fa-tag mr-1"></i>${priced.offer.label || "Offer"}</span>` : ""}
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-400">${p.duration || ""}</span>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-white">${p.title}</h3>
+                <div class="text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+                  <i class="fa-regular fa-clock text-emerald-400"></i>
+                  <span>${p.schedule || "Flexible Timing"}</span>
+                </div>
+                ${hasDisc ? `<div class="text-[11px] font-semibold text-rose-300">${formatOfferBadgeText(priced.offer, cur)}</div>` : ""}
+                <p class="text-xs text-slate-300 leading-relaxed">${p.desc || ""}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/10">
+                <div>
+                  ${hasDisc ? `<span class="text-xs line-through text-slate-400 mr-1.5">${cur}${priced.originalAmount}</span>` : ""}
+                  <span class="text-xl font-extrabold text-champagne-400">${cur}${priced.finalAmount}</span>
+                  <span class="text-[11px] text-slate-400"> / ${formatPricingModeLabel(p.pricingMode)}</span>
+                </div>
+                <button type="button" onclick="selectOwnerProgram('${p.id}')" class="px-3.5 py-2 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">
+                  Select Program
+                </button>
+              </div>
+            </article>`;
+          })
+          .join("");
       }
 
-      const addon = pZone.pickupAddon || 0;
-      if (service.startsWith('luxor_') || service.startsWith('cairo_')) {
-        const [city, tier] = service.split('_');
-        const dist = computeRoadDistanceKm(pZoneId, city === 'luxor' ? 'luxor' : 'cairo_giza');
-        const base = appConfig[city][tier];
-        if (tier === 'private') {
-          const cars = Math.ceil(guests / 4);
-          const perCar = base + addon * 2;
-          const total = perCar * cars * multiplier;
-          document.getElementById('homeDistanceLabel').textContent = `Route Distance: ~${dist} km • ${tripLabel}`;
-          document.getElementById('homeFormulaLabel').textContent = `$${perCar} / private car × ${cars}${roundTrip ? ' × 2 Round Trip' : ''}`;
-          document.getElementById('homeTotalPrice').textContent = `$${total}`;
-          return { total, summary: `~${dist} km • ${cars} Private Car(s) • ${getSelectedTripType()}` };
+      const lcExtra = activePrograms.filter((p) => p.category === "luxor-cairo");
+      const lcBlock = document.getElementById("lcCustomProgramsBlock");
+      const lcGrid = document.getElementById("lcCustomProgramsGrid");
+      lcBlock.classList.toggle("hidden", lcExtra.length === 0);
+      lcGrid.innerHTML = lcExtra
+        .map(
+          (p) => `
+          <div class="rounded-2xl bg-navy-900 border border-white/10 p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-emerald-300 font-bold"><i class="fa-regular fa-clock mr-1"></i>${p.schedule || p.duration}</span>
+                <span class="text-lg font-extrabold text-champagne-400">${cur}${p.price} <span class="text-[11px] text-slate-400 font-normal">/ ${formatPricingModeLabel(p.pricingMode)}</span></span>
+              </div>
+              <h4 class="font-serif text-lg font-bold text-white">${p.title}</h4>
+              <p class="text-xs text-slate-300 mt-1">${p.desc || ""}</p>
+            </div>
+            <button type="button" onclick="selectOwnerProgram('${p.id}')" class="w-full py-2.5 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">
+              Book This Program
+            </button>
+          </div>`
+        )
+        .join("");
+
+      const advExtra = activePrograms.filter((p) => p.category === "adventures" || p.category === "custom");
+      const advBlock = document.getElementById("advCustomProgramsBlock");
+      const advGrid = document.getElementById("advCustomProgramsGrid");
+      advBlock.classList.toggle("hidden", advExtra.length === 0);
+      advGrid.innerHTML = advExtra
+        .map(
+          (p) => `
+          <div class="rounded-2xl bg-navy-900 border border-white/10 p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-emerald-300 font-bold"><i class="fa-regular fa-clock mr-1"></i>${p.schedule || p.duration}</span>
+                <span class="text-lg font-extrabold text-champagne-400">${cur}${p.price} <span class="text-[11px] text-slate-400 font-normal">/ ${formatPricingModeLabel(p.pricingMode)}</span></span>
+              </div>
+              <h4 class="font-serif text-lg font-bold text-white">${p.title}</h4>
+              <p class="text-xs text-slate-300 mt-1">${p.desc || ""}</p>
+            </div>
+            <button type="button" onclick="selectOwnerProgram('${p.id}')" class="w-full py-2.5 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">
+              Book This Program
+            </button>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.selectOwnerProgram = function (progId) {
+      const sel = document.getElementById("homeServiceType");
+      const val = `prog:${progId}`;
+      if (Array.from(sel.options).some((o) => o.value === val)) {
+        sel.value = val;
+      }
+      const prog = (appConfig.programs || []).find((p) => p.id === progId);
+      if (prog && prog.defaultZone) {
+        const pZoneSel = document.getElementById("homePickupZone");
+        if (Array.from(pZoneSel.options).some((o) => o.value === prog.defaultZone)) {
+          pZoneSel.value = prog.defaultZone;
         }
-        const perPax = base + addon;
-        const total = perPax * guests * multiplier;
-        document.getElementById('homeDistanceLabel').textContent = `Route Distance: ~${dist} km • ${tripLabel}`;
-        document.getElementById('homeFormulaLabel').textContent = `$${perPax} / guest × ${guests}${roundTrip ? ' × 2 Round Trip' : ''}`;
-        document.getElementById('homeTotalPrice').textContent = `$${total}`;
-        return { total, summary: `~${dist} km • $${perPax}/pax × ${guests} • ${getSelectedTripType()}` };
+      }
+      updateHomeEstimator();
+      navigateTo("home");
+    };
+
+    function updateHomeEstimator() {
+      const cur = getCurrency();
+      const zones = getActiveZones();
+      const service = document.getElementById("homeServiceType").value;
+      const pZoneId = document.getElementById("homePickupZone").value;
+      const dZoneId = document.getElementById("homeDropoffZone").value;
+      const vehicle = document.getElementById("homeVehicleClass").value;
+      const guests = Math.max(1, parseInt(document.getElementById("homeGuests").value || "1", 10));
+      const roundTrip = isRoundTripSelected();
+      const rtMult = getRoundTripMultiplier();
+      const multiplier = roundTrip ? rtMult : 1;
+      const tripLabel = roundTrip ? `Round Trip (×${rtMult})` : "One Way";
+
+      const isTransfer = service === "transfer";
+      const isOwnerProg = service.startsWith("prog:");
+      document.getElementById("homeVehicleWrapper").classList.toggle("hidden", !isTransfer);
+      document.getElementById("homeDropoffZoneWrapper").classList.toggle("hidden", !isTransfer);
+      document.getElementById("homeDropoffFreeWrapper").classList.toggle("hidden", !isTransfer);
+
+      const banner = document.getElementById("selectedProgramBanner");
+      const pZone = zones.find((z) => z.id === pZoneId) || zones[0];
+
+      let rawComputed = 0;
+      let distLabelText = "";
+      let formulaText = "";
+      let summaryText = "";
+      let targetInfo = { category: "custom", programId: null };
+
+      if (isOwnerProg) {
+        const progId = service.replace("prog:", "");
+        const prog = (appConfig.programs || []).find((p) => p.id === progId);
+        if (prog) {
+          targetInfo = { programId: prog.id, category: prog.category || "custom" };
+          banner.classList.remove("hidden");
+          document.getElementById("selectedProgramTitle").textContent = prog.title;
+          document.getElementById("selectedProgramMeta").textContent = prog.duration || prog.badge || "";
+          document.getElementById("selectedProgramScheduleRow").textContent = `Schedule: ${prog.schedule || "Flexible"}`;
+          document.getElementById("selectedProgramDesc").textContent = prog.desc || "";
+
+          const mode = prog.pricingMode || "per_person";
+          if (mode === "distance") {
+            const km = prog.routeKm && prog.routeKm > 0 ? prog.routeKm : computeRoadDistanceKm(pZoneId, dZoneId);
+            const rate = appConfig.transferFormula.sedanPerKm;
+            const raw = appConfig.transferFormula.baseFee + km * rate + (Number(prog.price) || 0);
+            rawComputed = Math.max(getMinFare(), Math.round(raw * multiplier));
+            distLabelText = `~${km} km • ${tripLabel}`;
+            formulaText = `Distance + Base ${cur}${prog.price}${roundTrip ? ` × ${rtMult} Round Trip` : ""}`;
+            summaryText = `${prog.title} (~${km} km) • ${tripLabel}`;
+          } else {
+            const qty = mode === "per_person" ? guests : 1;
+            rawComputed = Math.max(getMinFare(), Math.round(prog.price * qty * multiplier));
+            distLabelText = `${prog.schedule || prog.duration || pZone.name} • ${tripLabel}`;
+            formulaText =
+              mode === "per_person"
+                ? `${cur}${prog.price} / person × ${guests}${roundTrip ? ` × ${rtMult} Round Trip` : ""}`
+                : `${cur}${prog.price} (${formatPricingModeLabel(mode)})${roundTrip ? ` × ${rtMult} Round Trip` : ""}`;
+            summaryText = `${prog.title} (${prog.schedule || ""}) • ${tripLabel}`;
+          }
+        }
+      } else {
+        banner.classList.add("hidden");
+
+        if (isTransfer) {
+          targetInfo = { category: "transfers", programId: null };
+          const calc = calculateTransferFare(pZoneId, dZoneId, vehicle);
+          const cap = vehicle === "sedan" ? 3 : vehicle === "hiace" ? 10 : 35;
+          const count = Math.ceil(guests / cap);
+          rawComputed = Math.max(getMinFare(), Math.round(calc.price * count * multiplier));
+          distLabelText = `Distance: ~${calc.km} km (${calc.duration}) • ${tripLabel}`;
+          formulaText = `${cur}${calc.price} × ${count} ${vehicle.toUpperCase()} (${guests} guests)${roundTrip ? ` × ${rtMult} Round Trip` : ""}`;
+          summaryText = `~${calc.km} km (${calc.duration}) • ${count}x ${vehicle.toUpperCase()} • ${tripLabel}`;
+        } else {
+          const addon = Number(pZone.pickupAddon) || 0;
+          if (service.startsWith("luxor_") || service.startsWith("cairo_")) {
+            targetInfo = { category: "luxor-cairo", programId: null };
+            const [city, tier] = service.split("_");
+            const dist = computeRoadDistanceKm(pZoneId, city === "luxor" ? "luxor" : "cairo_giza");
+            const base = appConfig[city][tier];
+            if (tier === "private") {
+              const cars = Math.ceil(guests / 4);
+              const perCar = base + addon * 2;
+              rawComputed = Math.max(getMinFare(), Math.round(perCar * cars * multiplier));
+              distLabelText = `Route Distance: ~${dist} km • ${tripLabel}`;
+              formulaText = `${cur}${perCar} / private car × ${cars}${roundTrip ? ` × ${rtMult} Round Trip` : ""}`;
+              summaryText = `~${dist} km • ${cars} Private Car(s) • ${tripLabel}`;
+            } else {
+              const perPax = base + addon;
+              rawComputed = Math.max(getMinFare(), Math.round(perPax * guests * multiplier));
+              distLabelText = `Route Distance: ~${dist} km • ${tripLabel}`;
+              formulaText = `${cur}${perPax} / guest × ${guests}${roundTrip ? ` × ${rtMult} Round Trip` : ""}`;
+              summaryText = `~${dist} km • ${cur}${perPax}/pax × ${guests} • ${tripLabel}`;
+            }
+          } else {
+            targetInfo = { category: "adventures", programId: null };
+            const baseAdv = appConfig.adventures[service] || 28;
+            const perPax = baseAdv + Math.round(addon * 0.5);
+            rawComputed = Math.max(getMinFare(), Math.round(perPax * guests * multiplier));
+            distLabelText = `Zone: ${pZone.name} • ${tripLabel}`;
+            formulaText = `${cur}${perPax} / guest × ${guests}${roundTrip ? ` × ${rtMult} Round Trip` : ""}`;
+            summaryText = `${pZone.name} • ${cur}${perPax}/pax × ${guests} • ${tripLabel}`;
+          }
+        }
       }
 
-      const baseAdv = appConfig.adventures[service] || 28;
-      const perPax = baseAdv + Math.round(addon * 0.5);
-      const total = perPax * guests * multiplier;
-      document.getElementById('homeDistanceLabel').textContent = `Zone: ${pZone.name} • ${tripLabel}`;
-      document.getElementById('homeFormulaLabel').textContent = `$${perPax} / guest × ${guests}${roundTrip ? ' × 2 Round Trip' : ''}`;
-      document.getElementById('homeTotalPrice').textContent = `$${total}`;
-      return { total, summary: `${pZone.name} • $${perPax}/pax × ${guests} • ${getSelectedTripType()}` };
+      const priced = applyBestOfferToAmount(rawComputed, targetInfo);
+      const hasDisc = priced.offer && priced.finalAmount < priced.originalAmount;
+      const total = priced.finalAmount;
+
+      document.getElementById("homeDistanceLabel").textContent = distLabelText;
+      document.getElementById("homeFormulaLabel").textContent = formulaText;
+
+      const origEl = document.getElementById("homeOriginalPrice");
+      const badgeEl = document.getElementById("homeAppliedOfferBadge");
+      if (hasDisc) {
+        origEl.textContent = `${cur}${priced.originalAmount}`;
+        origEl.classList.remove("hidden");
+        badgeEl.innerHTML = `<i class="fa-solid fa-tag"></i><span>${formatOfferBadgeText(priced.offer, cur)}</span>`;
+        badgeEl.classList.remove("hidden");
+        badgeEl.classList.add("inline-flex");
+      } else {
+        origEl.classList.add("hidden");
+        badgeEl.classList.add("hidden");
+        badgeEl.classList.remove("inline-flex");
+      }
+
+      document.getElementById("homeTotalPrice").textContent = `${cur}${total}`;
+      const offerSummaryNote = hasDisc ? ` • Offer: ${formatOfferBadgeText(priced.offer, cur)} (Save ${cur}${priced.discountAmount})` : "";
+      return {
+        total,
+        originalTotal: priced.originalAmount,
+        discountAmount: priced.discountAmount,
+        appliedOffer: priced.offer,
+        summary: summaryText + offerSummaryNote
+      };
     }
 
     function renderLuxorCairoPage() {
-      const zoneKey = document.getElementById('lcPickupZoneSelect').value;
-      const addon = zoneKey === 'hurghada' ? 0 : zoneKey === 'marsa_alam' ? 25 : 5;
-      const zMap = { hurghada: 'safaga', makadi_gouna: 'makadi', soma_bay: 'soma_bay', marsa_alam: 'marsa_alam' };
-      const zId = zMap[zoneKey] || 'safaga';
+      const cur = getCurrency();
+      const zoneKey = document.getElementById("lcPickupZoneSelect").value;
+      const addon = zoneKey === "hurghada" ? 0 : zoneKey === "marsa_alam" ? 25 : 5;
+      const zMap = { hurghada: "safaga", makadi_gouna: "makadi", soma_bay: "soma_bay", marsa_alam: "marsa_alam" };
+      const zId = zMap[zoneKey] || "safaga";
 
-      document.getElementById('luxorDistBadge').textContent = `~${computeRoadDistanceKm(zId, 'luxor')} km road distance`;
-      document.getElementById('cairoDistBadge').textContent = `~${computeRoadDistanceKm(zId, 'cairo_giza')} km road distance`;
+      document.getElementById("luxorDistBadge").textContent = `~${computeRoadDistanceKm(zId, "luxor")} km road distance`;
+      document.getElementById("cairoDistBadge").textContent = `~${computeRoadDistanceKm(zId, "cairo_giza")} km road distance`;
+
+      const fmtTierPrice = (rawVal) => {
+        const p = applyBestOfferToAmount(rawVal, { category: "luxor-cairo" });
+        if (p.offer && p.finalAmount < p.originalAmount) {
+          return `<span class="text-xs line-through text-slate-400 mr-1">${cur}${p.originalAmount}</span><span class="text-lg font-extrabold text-champagne-400">${cur}${p.finalAmount}</span><span class="block text-[10px] font-bold text-rose-300">${p.offer.label || "Offer"}</span>`;
+        }
+        return `<span class="text-lg font-extrabold text-champagne-400">${cur}${p.finalAmount}</span>`;
+      };
 
       const renderCity = (obj) => `
         <div class="flex items-center justify-between p-3.5 rounded-2xl bg-navy-950/90 border border-white/10">
@@ -1160,7 +2078,7 @@
             <div class="text-[11px] text-slate-400">A/C Coach • Guide • Lunch</div>
           </div>
           <div class="text-right">
-            <span class="text-lg font-extrabold text-champagne-400">$${obj.bus + addon}</span>
+            ${fmtTierPrice(obj.bus + addon)}
             <span class="text-[11px] text-slate-400 block">/ person</span>
           </div>
         </div>
@@ -1170,7 +2088,7 @@
             <div class="text-[11px] text-slate-400">Small Group Van • Guide • Lunch</div>
           </div>
           <div class="text-right">
-            <span class="text-lg font-extrabold text-champagne-400">$${obj.hiace + addon}</span>
+            ${fmtTierPrice(obj.hiace + addon)}
             <span class="text-[11px] text-slate-400 block">/ person</span>
           </div>
         </div>
@@ -1180,54 +2098,57 @@
             <div class="text-[11px] text-slate-400">Private Car • Flexible Schedule</div>
           </div>
           <div class="text-right">
-            <span class="text-lg font-extrabold text-champagne-400">$${obj.private + addon * 2}</span>
+            ${fmtTierPrice(obj.private + addon * 2)}
             <span class="text-[11px] text-slate-400 block">/ car</span>
           </div>
         </div>
       `;
 
-      document.getElementById('luxorTiersContainer').innerHTML = renderCity(appConfig.luxor);
-      document.getElementById('cairoTiersContainer').innerHTML = renderCity(appConfig.cairo);
+      document.getElementById("luxorTiersContainer").innerHTML = renderCity(appConfig.luxor);
+      document.getElementById("cairoTiersContainer").innerHTML = renderCity(appConfig.cairo);
     }
 
     function renderAdventuresPage() {
-      const zoneKey = document.getElementById('advPickupZoneSelect').value;
-      const addon = zoneKey === 'hurghada' ? 0 : zoneKey === 'marsa_alam' ? 15 : 5;
+      const cur = getCurrency();
+      const zoneKey = document.getElementById("advPickupZoneSelect").value;
+      const addon = zoneKey === "hurghada" ? 0 : zoneKey === "marsa_alam" ? 15 : 5;
 
       const cards = [
         {
-          key: 'sea',
-          badge: 'Sea Trip & Islands',
-          icon: 'fa-ship',
-          title: 'Red Sea Boat & Island Excursion',
-          desc: 'Full-day Red Sea cruise, snorkeling stops, island relaxation, lunch & drinks.',
-          img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+          key: "sea",
+          badge: "Sea Trip & Islands",
+          icon: "fa-ship",
+          title: "Red Sea Boat & Island Excursion",
+          desc: "Full-day Red Sea cruise, snorkeling stops, island relaxation, lunch & drinks.",
+          img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80",
           price: appConfig.adventures.sea + addon
         },
         {
-          key: 'safari',
-          badge: 'Desert Safari',
-          icon: 'fa-mountain-sun',
-          title: 'Desert Safari (4x4 Jeep, Quad & Dinner)',
-          desc: 'Quad bikes, 4x4 desert dunes, sunset views & Bedouin evening.',
-          img: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=80',
+          key: "safari",
+          badge: "Desert Safari",
+          icon: "fa-mountain-sun",
+          title: "Desert Safari (4x4 Jeep, Quad & Dinner)",
+          desc: "Quad bikes, 4x4 desert dunes, sunset views & Bedouin evening.",
+          img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=80",
           price: appConfig.adventures.safari + addon
         },
         {
-          key: 'diving',
-          badge: 'Scuba Diving',
-          icon: 'fa-water',
-          title: 'Red Sea Scuba Diving',
-          desc: 'Guided scuba dives with equipment and instructor across vibrant Red Sea reefs.',
-          img: 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=1000&q=80',
+          key: "diving",
+          badge: "Scuba Diving",
+          icon: "fa-water",
+          title: "Red Sea Scuba Diving",
+          desc: "Guided scuba dives with equipment and instructor across vibrant Red Sea reefs.",
+          img: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=1000&q=80",
           price: appConfig.adventures.diving + addon
         }
       ];
 
-      document.getElementById('adventuresCardsGrid').innerHTML = cards
-        .map(
-          (c) => `
-          <article class="rounded-3xl overflow-hidden bg-navy-900 border border-white/15 flex flex-col justify-between shadow-xl">
+      document.getElementById("adventuresCardsGrid").innerHTML = cards
+        .map((c) => {
+          const priced = applyBestOfferToAmount(c.price, { category: "adventures" });
+          const hasDisc = priced.offer && priced.finalAmount < priced.originalAmount;
+          return `
+          <article class="rounded-3xl overflow-hidden bg-navy-900 border ${hasDisc ? "border-rose-400/40" : "border-white/15"} flex flex-col justify-between shadow-xl">
             <div>
               <div class="relative h-52 overflow-hidden">
                 <img src="${c.img}" onerror="this.onerror=null;this.src='https://placehold.co/900x500/091022/d4af37?text=${encodeURIComponent(c.badge)}';" alt="${c.title}" class="w-full h-full object-cover" />
@@ -1235,38 +2156,42 @@
                 <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold bg-navy-950/85 text-champagne-300 border border-white/15">
                   <i class="fa-solid ${c.icon} mr-1"></i> ${c.badge}
                 </span>
+                ${hasDisc ? `<span class="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-rose-500 text-white shadow">${priced.offer.label || "Offer"}</span>` : ""}
                 <div class="absolute bottom-3 right-4 text-right">
-                  <span class="text-2xl font-extrabold text-champagne-400">$${c.price}</span>
+                  ${hasDisc ? `<span class="text-xs line-through text-slate-300 mr-1">${cur}${priced.originalAmount}</span>` : ""}
+                  <span class="text-2xl font-extrabold text-champagne-400">${cur}${priced.finalAmount}</span>
                   <span class="text-xs text-white">/ pax</span>
                 </div>
               </div>
               <div class="p-6">
                 <h3 class="font-serif text-xl font-bold text-white mb-2">${c.title}</h3>
+                ${hasDisc ? `<div class="text-[11px] font-bold text-rose-300 mb-1.5">${formatOfferBadgeText(priced.offer, cur)}</div>` : ""}
                 <p class="text-xs text-slate-300 leading-relaxed">${c.desc}</p>
               </div>
             </div>
             <div class="px-6 pb-6">
               <button type="button" onclick="bookSubpageTrip('${c.key}', 'advCustomHotelInput')" class="w-full py-3 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-extrabold text-xs transition">
-                Book Now ($${c.price} / person)
+                Book Now (${cur}${priced.finalAmount} / person)
               </button>
             </div>
-          </article>`
-        )
-        .join('');
+          </article>`;
+        })
+        .join("");
     }
 
     function updateTransfersSubpage() {
-      const fromId = document.getElementById('trFromZone').value;
-      const toId = document.getElementById('trToZone').value;
-      const veh = document.getElementById('trVehicleType').value;
-      const manualVal = parseFloat(document.getElementById('trManualKmOverride').value);
+      const cur = getCurrency();
+      const fromId = document.getElementById("trFromZone").value;
+      const toId = document.getElementById("trToZone").value;
+      const veh = document.getElementById("trVehicleType").value;
+      const manualVal = parseFloat(document.getElementById("trManualKmOverride").value);
       const customKm = !isNaN(manualVal) && manualVal > 0 ? manualVal : null;
 
       const res = calculateTransferFare(fromId, toId, veh, customKm);
-      document.getElementById('trCalcKm').textContent = `${res.km} km${customKm ? ' (Custom)' : ''}`;
-      document.getElementById('trCalcTime').textContent = res.duration;
-      document.getElementById('trCalcRateKm').textContent = `$${res.rate.toFixed(2)} / km`;
-      document.getElementById('trCalcPrice').textContent = `$${res.price}`;
+      document.getElementById("trCalcKm").textContent = `${res.km} km${customKm ? " (Custom)" : ""}`;
+      document.getElementById("trCalcTime").textContent = res.duration;
+      document.getElementById("trCalcRateKm").textContent = `${cur}${res.rate.toFixed(2)} / km`;
+      document.getElementById("trCalcPrice").textContent = `${cur}${res.price}`;
 
       const corridors = [
         ["hrg_airport", "hurghada", "Hurghada Airport ↔ Hurghada"],
@@ -1280,10 +2205,10 @@
         ["cairo_airport", "cairo_giza", "Cairo Airport ↔ Cairo / Giza"]
       ];
 
-      document.getElementById('popularRoutesGrid').innerHTML = corridors
+      document.getElementById("popularRoutesGrid").innerHTML = corridors
         .map(([a, b, label]) => {
-          const s = calculateTransferFare(a, b, 'sedan');
-          const h = calculateTransferFare(a, b, 'hiace');
+          const s = calculateTransferFare(a, b, "sedan");
+          const h = calculateTransferFare(a, b, "hiace");
           return `
             <div class="bg-navy-900 border border-white/10 hover:border-emerald-400/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
               <div>
@@ -1292,9 +2217,9 @@
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
                 <div>
-                  <span class="text-slate-400">Sedan:</span> <strong class="text-champagne-400">$${s.price}</strong>
+                  <span class="text-slate-400">Sedan:</span> <strong class="text-champagne-400">${cur}${s.price}</strong>
                   <span class="text-slate-500 mx-1">|</span>
-                  <span class="text-slate-400">HiAce:</span> <strong class="text-white">$${h.price}</strong>
+                  <span class="text-slate-400">HiAce:</span> <strong class="text-white">${cur}${h.price}</strong>
                 </div>
                 <button type="button" onclick="applyTransferPair('${a}', '${b}')" class="font-extrabold text-emerald-400 hover:underline">
                   Select →
@@ -1302,14 +2227,15 @@
               </div>
             </div>`;
         })
-        .join('');
+        .join("");
     }
 
-    let activeRegion = 'ALL';
+    let activeRegion = "ALL";
     function renderDirectorySubpage() {
-      const q = document.getElementById('dirSearchInput').value.trim().toLowerCase();
+      const cur = getCurrency();
+      const q = document.getElementById("dirSearchInput").value.trim().toLowerCase();
       const filtered = EGYPT_DIRECTORY.filter((item) => {
-        const regOk = activeRegion === 'ALL' || item.region === activeRegion;
+        const regOk = activeRegion === "ALL" || item.region === activeRegion;
         const qOk =
           !q ||
           item.name.toLowerCase().includes(q) ||
@@ -1318,22 +2244,22 @@
         return regOk && qOk;
       });
 
-      document.getElementById('dirCardsGrid').innerHTML = filtered
+      document.getElementById("dirCardsGrid").innerHTML = filtered
         .map((item) => {
-          const dist = computeRoadDistanceKm('hrg_airport', item.zoneId);
-          const fare = calculateTransferFare('hrg_airport', item.zoneId, 'sedan');
-          const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ', Egypt')}`;
+          const dist = computeRoadDistanceKm("hrg_airport", item.zoneId);
+          const fare = calculateTransferFare("hrg_airport", item.zoneId, "sedan");
+          const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ", Egypt")}`;
 
           return `
             <div class="bg-navy-900 border border-white/10 hover:border-champagne-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
-                    item.type === 'Airport'
-                      ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
-                      : 'bg-champagne-500/15 text-champagne-300 border border-champagne-500/30'
+                    item.type === "Airport"
+                      ? "bg-sky-500/15 text-sky-300 border border-sky-400/30"
+                      : "bg-champagne-500/15 text-champagne-300 border border-champagne-500/30"
                   }">${item.type}</span>
-                  <span class="text-[11px] text-slate-400">~${dist} km from HRG ($${fare.price})</span>
+                  <span class="text-[11px] text-slate-400">~${dist} km from HRG (${cur}${fare.price})</span>
                 </div>
                 <div class="font-bold text-sm text-white">${item.name}</div>
                 <div class="text-xs text-slate-400 mt-0.5">${item.city}</div>
@@ -1351,182 +2277,738 @@
               </div>
             </div>`;
         })
-        .join('');
+        .join("");
     }
 
     window.clearManualKm = function () {
-      document.getElementById('trManualKmOverride').value = '';
+      const kmEl = document.getElementById("trManualKmOverride");
+      if (kmEl) kmEl.value = "";
       updateTransfersSubpage();
     };
 
+    function mapSubpageCodeToHomeService(serviceCode) {
+      const allowed = new Set([
+        "transfer",
+        "luxor_bus",
+        "luxor_hiace",
+        "luxor_private",
+        "cairo_bus",
+        "cairo_hiace",
+        "cairo_private",
+        "sea",
+        "safari",
+        "diving"
+      ]);
+      if (allowed.has(serviceCode)) return serviceCode;
+      if (serviceCode && serviceCode.startsWith("prog:")) return serviceCode;
+      const progById = (appConfig.programs || []).find((p) => p.id === serviceCode);
+      if (progById) return `prog:${progById.id}`;
+      return "transfer";
+    }
+
     window.bookSubpageTrip = function (serviceCode, customInputId) {
-      document.getElementById('homeServiceType').value = serviceCode;
-      const customVal = document.getElementById(customInputId)?.value.trim();
-      if (customVal) document.getElementById('homePickupFree').value = customVal;
+      const svcSel = document.getElementById("homeServiceType");
+      const mappedCode = mapSubpageCodeToHomeService(serviceCode);
+      if (svcSel && Array.from(svcSel.options).some((o) => o.value === mappedCode)) {
+        svcSel.value = mappedCode;
+      }
+
+      const customVal = customInputId ? document.getElementById(customInputId)?.value.trim() : "";
+      const pickupInp = document.getElementById("homePickupFree");
+      if (customVal && pickupInp) {
+        pickupInp.value = customVal;
+      }
+
       updateHomeEstimator();
-      navigateTo('home');
+      navigateTo("home");
+
+      const chosenLabel = svcSel?.options[svcSel.selectedIndex]?.text || "Selected Trip";
+      const feedbackBox = document.getElementById("bookingFeedbackBox");
+      const feedbackText = document.getElementById("bookingFeedbackText");
+      const directLink = document.getElementById("bookingDirectWaLink");
+      if (feedbackBox && feedbackText) {
+        feedbackText.textContent = `Selected "${chosenLabel}". Review your date, time & guests below, then press "Book via WhatsApp" to send.`;
+        if (directLink) {
+          const { total } = updateHomeEstimator();
+          const cur = getCurrency();
+          const quickMsg = `Hello Red Sea & Egypt Elite, I want to book: ${chosenLabel} (${cur}${total}).`;
+          directLink.href = `https://wa.me/${getCleanWhatsAppNumber()}?text=${encodeURIComponent(quickMsg)}`;
+        }
+        feedbackBox.classList.remove("hidden");
+      }
     };
 
     window.applyTransferPair = function (fromId, toId) {
-      document.getElementById('trFromZone').value = fromId;
-      document.getElementById('trToZone').value = toId;
-      document.getElementById('trManualKmOverride').value = '';
+      const fromSel = document.getElementById("trFromZone");
+      const toSel = document.getElementById("trToZone");
+      const kmEl = document.getElementById("trManualKmOverride");
+      if (fromSel) fromSel.value = fromId;
+      if (toSel) toSel.value = toId;
+      if (kmEl) kmEl.value = "";
       updateTransfersSubpage();
     };
 
     window.bookCustomTransferFromPage = function () {
-      document.getElementById('homeServiceType').value = 'transfer';
-      document.getElementById('homePickupZone').value = document.getElementById('trFromZone').value;
-      document.getElementById('homeDropoffZone').value = document.getElementById('trToZone').value;
-      document.getElementById('homeVehicleClass').value = document.getElementById('trVehicleType').value;
-      const cFrom = document.getElementById('trCustomFrom').value.trim();
-      const cTo = document.getElementById('trCustomTo').value.trim();
-      if (cFrom) document.getElementById('homePickupFree').value = cFrom;
-      if (cTo) document.getElementById('homeDropoffFree').value = cTo;
+      const svcSel = document.getElementById("homeServiceType");
+      const pZone = document.getElementById("homePickupZone");
+      const dZone = document.getElementById("homeDropoffZone");
+      const vClass = document.getElementById("homeVehicleClass");
+      const trFrom = document.getElementById("trFromZone");
+      const trTo = document.getElementById("trToZone");
+      const trVeh = document.getElementById("trVehicleType");
+
+      if (svcSel) svcSel.value = "transfer";
+      if (pZone && trFrom) pZone.value = trFrom.value;
+      if (dZone && trTo) dZone.value = trTo.value;
+      if (vClass && trVeh) vClass.value = trVeh.value;
+
+      const cFrom = document.getElementById("trCustomFrom")?.value.trim();
+      const cTo = document.getElementById("trCustomTo")?.value.trim();
+      const pFree = document.getElementById("homePickupFree");
+      const dFree = document.getElementById("homeDropoffFree");
+      if (cFrom && pFree) pFree.value = cFrom;
+      if (cTo && dFree) dFree.value = cTo;
+
       updateHomeEstimator();
-      navigateTo('home');
+      navigateTo("home");
+
+      const feedbackBox = document.getElementById("bookingFeedbackBox");
+      const feedbackText = document.getElementById("bookingFeedbackText");
+      if (feedbackBox && feedbackText) {
+        feedbackText.textContent = "Custom transfer route loaded into the booking form. Confirm your date & time and click Book via WhatsApp.";
+        feedbackBox.classList.remove("hidden");
+      }
     };
 
     window.setPlaceFromDir = function (role, zoneId, placeName) {
-      document.getElementById('homeServiceType').value = 'transfer';
-      if (role === 'pickup') {
-        document.getElementById('homePickupZone').value = zoneId;
-        document.getElementById('homePickupFree').value = placeName;
+      const svcSel = document.getElementById("homeServiceType");
+      if (svcSel) svcSel.value = "transfer";
+      if (role === "pickup") {
+        const zEl = document.getElementById("homePickupZone");
+        const fEl = document.getElementById("homePickupFree");
+        if (zEl) zEl.value = zoneId;
+        if (fEl) fEl.value = placeName;
       } else {
-        document.getElementById('homeDropoffZone').value = zoneId;
-        document.getElementById('homeDropoffFree').value = placeName;
+        const zEl = document.getElementById("homeDropoffZone");
+        const fEl = document.getElementById("homeDropoffFree");
+        if (zEl) zEl.value = zoneId;
+        if (fEl) fEl.value = placeName;
       }
       updateHomeEstimator();
-      navigateTo('home');
+      navigateTo("home");
     };
 
-    document.getElementById('homeBookingForm').addEventListener('submit', function (e) {
+    document.getElementById("homeBookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const sSel = document.getElementById('homeServiceType');
-      const serviceLabel = sSel.options[sSel.selectedIndex].text;
-      const pickupText = document.getElementById('homePickupFree').value.trim();
-      const dropoffText = document.getElementById('homeDropoffFree').value.trim();
-      const pZoneLabel = document.getElementById('homePickupZone').options[document.getElementById('homePickupZone').selectedIndex].text;
-      const dZoneLabel = document.getElementById('homeDropoffZone').options[document.getElementById('homeDropoffZone').selectedIndex].text;
-      const date = document.getElementById('homeDate').value;
+      const cur = getCurrency();
+      const sSel = document.getElementById("homeServiceType");
+      const serviceCode = sSel.value;
+      const serviceLabel = sSel.options[sSel.selectedIndex]?.text || "Custom Service";
+      const pickupFreeEl = document.getElementById("homePickupFree");
+      const dropoffFreeEl = document.getElementById("homeDropoffFree");
+      const pZoneSel = document.getElementById("homePickupZone");
+      const dZoneSel = document.getElementById("homeDropoffZone");
+
+      let pickupText = pickupFreeEl ? pickupFreeEl.value.trim() : "";
+      const pZoneLabel = pZoneSel?.options[pZoneSel.selectedIndex]?.text || "Selected Zone";
+      if (!pickupText) {
+        pickupText = pZoneLabel;
+        if (pickupFreeEl) pickupFreeEl.value = pickupText;
+      }
+
+      const dropoffText = dropoffFreeEl ? dropoffFreeEl.value.trim() : "";
+      const dZoneLabel = dZoneSel?.options[dZoneSel.selectedIndex]?.text || "Destination Zone";
+
+      const dateEl = document.getElementById("homeDate");
+      if (dateEl && !dateEl.value) {
+        const tom = new Date();
+        tom.setDate(tom.getDate() + 1);
+        dateEl.value = tom.toISOString().split("T")[0];
+      }
+      const date = dateEl ? dateEl.value : "";
+
+      const pickupTime = document.getElementById("homePickupTime")?.value || appConfig.defaultPickupTime || "08:00";
+      const timingNote = document.getElementById("homeTimingNote")?.value.trim() || "";
       const tripType = getSelectedTripType();
-      const returnDate = document.getElementById('returnDate')?.value || '';
-      const guests = document.getElementById('homeGuests').value;
-      const { total, summary } = updateHomeEstimator();
+      const returnDate = document.getElementById("returnDate")?.value || date;
+      const returnTime = document.getElementById("homeReturnTime")?.value || "17:00";
+      const guests = Math.max(1, parseInt(document.getElementById("homeGuests")?.value || "1", 10));
+      const { total, originalTotal, discountAmount, appliedOffer, summary } = updateHomeEstimator();
+
+      const offerLine =
+        appliedOffer && discountAmount > 0
+          ? `• Applied Offer: ${formatOfferBadgeText(appliedOffer, cur)} (Original ${cur}${originalTotal}, Saved ${cur}${discountAmount})`
+          : null;
 
       const msg = [
-        `Hello Red Sea & Egypt Elite, I would like to book:`,
-        `• Service: ${serviceLabel}`,
+        "Hello Red Sea & Egypt Elite, I would like to book:",
+        `• Service / Program: ${serviceLabel}`,
         `• Trip Type: ${tripType}`,
-        `• Pickup: ${pickupText} (${pZoneLabel})`,
-        sSel.value === 'transfer' ? `• Drop-off: ${dropoffText} (${dZoneLabel})` : null,
-        `• Date: ${date}`,
-        tripType === 'Round Trip' && returnDate ? `• Return Date: ${returnDate}` : null,
+        `• Pickup Location: ${pickupText} (${pZoneLabel})`,
+        serviceCode === "transfer" && dropoffText ? `• Drop-off Location: ${dropoffText} (${dZoneLabel})` : null,
+        `• Pickup Date & Time: ${date} at ${pickupTime}`,
+        timingNote ? `• Timing Note: ${timingNote}` : null,
+        tripType === "Round Trip" ? `• Return Date & Time: ${returnDate} at ${returnTime}` : null,
         `• Guests: ${guests}`,
-        `• Distance / Calc: ${summary}`,
-        `• Total Price: $${total}`
-      ].filter(Boolean).join('\n');
+        `• Calculation: ${summary}`,
+        offerLine,
+        `• Total Price: ${cur}${total}`
+      ]
+        .filter(Boolean)
+        .join("\n");
 
-      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      openWhatsAppWithMessage(msg, `Quote (${cur}${total}) for ${serviceLabel} is ready.`);
     });
 
-    // Owner Auth & Panel
+    // =======================================================================
+    // OWNER AUTH, TABS, DYNAMIC PROGRAMS, OFFERS, ZONES & BACKUP
+    // =======================================================================
+    function populateOfferScopeDropdown() {
+      const sel = document.getElementById("newOfferScope");
+      if (!sel) return;
+      const progs = appConfig.programs || [];
+      const progOpts = progs.map((p) => `<option value="program:${p.id}">Program: ${p.title}</option>`).join("");
+      sel.innerHTML = `
+        <option value="all">All Trips, Programs & Transfers</option>
+        <option value="category:luxor-cairo">Category: Luxor & Cairo</option>
+        <option value="category:adventures">Category: Sea, Safari & Diving</option>
+        <option value="category:transfers">Category: Transfers & Routes</option>
+        <option value="category:custom">Category: Special / Custom</option>
+        ${progOpts}
+      `;
+    }
+
+    function renderOwnerOffersList() {
+      const container = document.getElementById("ownerOffersEditorList");
+      if (!container) return;
+      const offers = appConfig.offers || [];
+      const progs = appConfig.programs || [];
+
+      if (!offers.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-navy-950 border border-white/10 p-5 text-center text-xs text-slate-400">No offers created yet. Use the form above to add an offer.</div>`;
+        return;
+      }
+
+      container.innerHTML = offers
+        .map((off, idx) => {
+          const progOptions = progs
+            .map((p) => `<option value="program:${p.id}" ${off.scope === `program:${p.id}` ? "selected" : ""}>Program: ${p.title}</option>`)
+            .join("");
+
+          return `
+          <div class="bg-navy-950 border ${isOfferCurrentlyValid(off) ? "border-rose-400/35" : "border-white/10 opacity-80"} rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-rose-300">#${idx + 1}</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-200 cursor-pointer">
+                  <input type="checkbox" data-offer-idx="${idx}" data-offer-field="active" ${off.active !== false ? "checked" : ""} class="rounded accent-rose-400" />
+                  <span>Active Offer</span>
+                </label>
+              </div>
+              <button type="button" onclick="deleteOwnerOffer(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold transition">
+                <i class="fa-solid fa-trash mr-1"></i> Delete
+              </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Offer Label</label>
+                <input type="text" data-offer-idx="${idx}" data-offer-field="label" value="${String(off.label || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Target Scope</label>
+                <select data-offer-idx="${idx}" data-offer-field="scope" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-white">
+                  <option value="all" ${off.scope === "all" ? "selected" : ""}>All Trips, Programs & Transfers</option>
+                  <option value="category:luxor-cairo" ${off.scope === "category:luxor-cairo" ? "selected" : ""}>Category: Luxor & Cairo</option>
+                  <option value="category:adventures" ${off.scope === "category:adventures" ? "selected" : ""}>Category: Sea, Safari & Diving</option>
+                  <option value="category:transfers" ${off.scope === "category:transfers" ? "selected" : ""}>Category: Transfers & Routes</option>
+                  <option value="category:custom" ${off.scope === "category:custom" ? "selected" : ""}>Category: Special / Custom</option>
+                  ${progOptions}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Discount Type</label>
+                <select data-offer-idx="${idx}" data-offer-field="discountType" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-white">
+                  <option value="percentage" ${off.discountType === "percentage" ? "selected" : ""}>Percentage (%)</option>
+                  <option value="fixed_amount" ${off.discountType === "fixed_amount" ? "selected" : ""}>Fixed Amount</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Discount Value</label>
+                <input type="number" min="0" step="0.5" data-offer-idx="${idx}" data-offer-field="value" value="${off.value}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs font-extrabold text-rose-300" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Promo Code</label>
+                <input type="text" data-offer-idx="${idx}" data-offer-field="code" value="${String(off.code || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs font-mono uppercase text-champagne-300" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Expiry Date</label>
+                <input type="date" data-offer-idx="${idx}" data-offer-field="expiryDate" value="${off.expiryDate || ""}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Highlight Note</label>
+                <input type="text" data-offer-idx="${idx}" data-offer-field="note" value="${String(off.note || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-slate-300" />
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    function collectEditedOffersFromDom() {
+      const baseList = (appConfig.offers || []).map((o) => ({ ...o }));
+      document.querySelectorAll("[data-offer-idx]").forEach((el) => {
+        const idx = Number(el.getAttribute("data-offer-idx"));
+        const field = el.getAttribute("data-offer-field");
+        if (!baseList[idx]) return;
+        if (field === "active") {
+          baseList[idx].active = Boolean(el.checked);
+        } else if (field === "value") {
+          baseList[idx].value = Math.max(0, Number(el.value) || 0);
+        } else if (field === "code") {
+          baseList[idx].code = el.value.trim().toUpperCase();
+        } else {
+          baseList[idx][field] = el.value.trim();
+        }
+      });
+      return baseList;
+    }
+
+    window.addOwnerOffer = function () {
+      if (!isOwnerUnlocked) return;
+      const currentOffers = collectEditedOffersFromDom();
+      const label = document.getElementById("newOfferLabel").value.trim() || "Special Offer";
+      const scope = document.getElementById("newOfferScope").value || "all";
+      const discountType = document.getElementById("newOfferDiscountType").value === "fixed_amount" ? "fixed_amount" : "percentage";
+      const value = Math.max(0, Number(document.getElementById("newOfferValue").value) || 0);
+      const code = document.getElementById("newOfferCode").value.trim().toUpperCase();
+      const expiryDate = document.getElementById("newOfferExpiry").value || "";
+      const note = document.getElementById("newOfferNote").value.trim();
+
+      if (value <= 0) return;
+
+      currentOffers.unshift({
+        id: `offer_${Date.now()}`,
+        label,
+        scope,
+        discountType,
+        value,
+        code,
+        expiryDate,
+        note,
+        active: true
+      });
+
+      appConfig.offers = currentOffers;
+      document.getElementById("newOfferLabel").value = "";
+      document.getElementById("newOfferValue").value = "";
+      document.getElementById("newOfferCode").value = "";
+      document.getElementById("newOfferExpiry").value = "";
+      document.getElementById("newOfferNote").value = "";
+
+      renderOwnerOffersList();
+    };
+
+    window.deleteOwnerOffer = function (idx) {
+      if (!isOwnerUnlocked) return;
+      const currentOffers = collectEditedOffersFromDom();
+      currentOffers.splice(idx, 1);
+      appConfig.offers = currentOffers;
+      renderOwnerOffersList();
+    };
+
+    window.switchOwnerTab = function (tabName) {
+      activeOwnerTab = tabName;
+      document.querySelectorAll(".owner-tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `ownerTab-${tabName}`);
+      });
+      document.querySelectorAll(".owner-tab-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-owner-tab") === tabName;
+        btn.classList.toggle("bg-champagne-500", active);
+        btn.classList.toggle("text-navy-950", active);
+        btn.classList.toggle("font-extrabold", active);
+        btn.classList.toggle("bg-navy-950", !active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("font-bold", !active);
+      });
+    };
+
+    function renderOwnerZonesEditor() {
+      const cur = getCurrency();
+      const grid = document.getElementById("ownerZonesEditorGrid");
+      const zones = getActiveZones();
+      grid.innerHTML = zones
+        .map(
+          (z, idx) => `
+          <div class="rounded-xl bg-navy-900 border border-white/10 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${z.name}</div>
+              <div class="text-[10px] font-mono text-slate-400">${Number(z.lat).toFixed(2)}, ${Number(z.lng).toFixed(2)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="text-xs text-champagne-400 font-bold">+${cur}</span>
+              <input type="number" min="0" step="1" data-zone-idx="${idx}" value="${Number(z.pickupAddon) || 0}" class="w-16 rounded-lg bg-navy-950 border border-white/15 px-2 py-1 text-xs font-extrabold text-champagne-400 text-right" />
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function collectEditedZonesFromDom() {
+      const baseZones = getActiveZones().map((z) => ({ ...z }));
+      document.querySelectorAll("[data-zone-idx]").forEach((el) => {
+        const idx = Number(el.getAttribute("data-zone-idx"));
+        if (baseZones[idx]) {
+          baseZones[idx].pickupAddon = Math.max(0, Number(el.value) || 0);
+        }
+      });
+      return baseZones;
+    }
+
+    function renderOwnerProgramsList() {
+      const container = document.getElementById("ownerProgramsEditorList");
+      const list = appConfig.programs || [];
+      const zones = getActiveZones();
+
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-navy-950 border border-white/10 p-5 text-center text-xs text-slate-400">No programs in list. Use the form above to add a program.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((p, idx) => {
+          const zoneOptions = zones
+            .map((z) => `<option value="${z.id}" ${p.defaultZone === z.id ? "selected" : ""}>${z.name}</option>`)
+            .join("");
+
+          return `
+          <div class="bg-navy-950 border ${p.active !== false ? "border-white/15" : "border-rose-500/30 opacity-75"} rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-champagne-400">#${idx + 1}</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-200 cursor-pointer">
+                  <input type="checkbox" data-prog-idx="${idx}" data-prog-field="active" ${p.active !== false ? "checked" : ""} class="rounded accent-amber-400" />
+                  <span>Active / Visible to Customers</span>
+                </label>
+              </div>
+              <button type="button" onclick="deleteOwnerProgram(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold transition">
+                <i class="fa-solid fa-trash mr-1"></i> Delete
+              </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Program Title</label>
+                <input type="text" data-prog-idx="${idx}" data-prog-field="title" value="${String(p.title || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Category</label>
+                <select data-prog-idx="${idx}" data-prog-field="category" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-white">
+                  <option value="luxor-cairo" ${p.category === "luxor-cairo" ? "selected" : ""}>Luxor &amp; Cairo</option>
+                  <option value="adventures" ${p.category === "adventures" ? "selected" : ""}>Sea, Safari &amp; Diving</option>
+                  <option value="transfers" ${p.category === "transfers" ? "selected" : ""}>Transfers &amp; Routes</option>
+                  <option value="custom" ${p.category === "custom" ? "selected" : ""}>Special / Custom</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Pricing Mode</label>
+                <select data-prog-idx="${idx}" data-prog-field="pricingMode" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-white">
+                  <option value="per_person" ${p.pricingMode === "per_person" ? "selected" : ""}>per person</option>
+                  <option value="per_car" ${p.pricingMode === "per_car" ? "selected" : ""}>per car / package</option>
+                  <option value="distance" ${p.pricingMode === "distance" ? "selected" : ""}>distance rate</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Base Price</label>
+                <input type="number" min="0" step="1" data-prog-idx="${idx}" data-prog-field="price" value="${p.price}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs font-extrabold text-champagne-400" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              <div>
+                <label class="block text-[10px] text-emerald-300 font-semibold mb-1">Pickup Schedule / Window</label>
+                <input type="text" data-prog-idx="${idx}" data-prog-field="schedule" value="${String(p.schedule || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-emerald-300" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Duration</label>
+                <input type="text" data-prog-idx="${idx}" data-prog-field="duration" value="${String(p.duration || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-slate-200" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Badge</label>
+                <input type="text" data-prog-idx="${idx}" data-prog-field="badge" value="${String(p.badge || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-amber-300" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Default Zone</label>
+                <select data-prog-idx="${idx}" data-prog-field="defaultZone" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2 py-1.5 text-xs text-white">${zoneOptions}</select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Route KM</label>
+                <input type="number" min="0" step="1" data-prog-idx="${idx}" data-prog-field="routeKm" value="${Number(p.routeKm) || 0}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Description</label>
+              <input type="text" data-prog-idx="${idx}" data-prog-field="desc" value="${String(p.desc || "").replace(/"/g, "&quot;")}" class="w-full rounded-lg bg-navy-900 border border-white/15 px-2.5 py-1.5 text-xs text-slate-300" />
+            </div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    function collectEditedProgramsFromDom() {
+      const baseList = (appConfig.programs || []).map((p) => ({ ...p }));
+      document.querySelectorAll("[data-prog-idx]").forEach((el) => {
+        const idx = Number(el.getAttribute("data-prog-idx"));
+        const field = el.getAttribute("data-prog-field");
+        if (!baseList[idx]) return;
+        if (field === "active") {
+          baseList[idx].active = Boolean(el.checked);
+        } else if (field === "price" || field === "routeKm") {
+          baseList[idx][field] = Math.max(0, Number(el.value) || 0);
+        } else {
+          baseList[idx][field] = el.value.trim();
+        }
+      });
+      return baseList;
+    }
+
+    window.addOwnerProgram = function () {
+      if (!isOwnerUnlocked) return;
+      const currentList = collectEditedProgramsFromDom();
+      const title = document.getElementById("newProgTitle").value.trim();
+      const category = document.getElementById("newProgCategory").value;
+      const pricingMode = document.getElementById("newProgPricingMode").value;
+      const price = Math.max(0, Number(document.getElementById("newProgPrice").value) || 0);
+      const schedule = document.getElementById("newProgSchedule").value.trim() || "Flexible / Confirmed via WhatsApp";
+      const duration = document.getElementById("newProgDuration").value.trim() || "Custom Schedule";
+      const badge = document.getElementById("newProgBadge").value.trim();
+      const defaultZone = document.getElementById("newProgDefaultZone").value || "hurghada";
+      const routeKm = Math.max(0, Number(document.getElementById("newProgRouteKm").value) || 0);
+      const desc = document.getElementById("newProgDesc").value.trim();
+
+      if (!title) return;
+
+      currentList.unshift({
+        id: `prog_${Date.now()}`,
+        title,
+        category,
+        badge,
+        price,
+        pricingMode,
+        schedule,
+        duration,
+        defaultZone,
+        routeKm,
+        desc,
+        active: true
+      });
+
+      appConfig.programs = currentList;
+      document.getElementById("newProgTitle").value = "";
+      document.getElementById("newProgPrice").value = "";
+      document.getElementById("newProgSchedule").value = "";
+      document.getElementById("newProgDuration").value = "";
+      document.getElementById("newProgBadge").value = "";
+      document.getElementById("newProgRouteKm").value = "";
+      document.getElementById("newProgDesc").value = "";
+
+      renderOwnerProgramsList();
+    };
+
+    window.deleteOwnerProgram = function (idx) {
+      if (!isOwnerUnlocked) return;
+      const currentList = collectEditedProgramsFromDom();
+      currentList.splice(idx, 1);
+      appConfig.programs = currentList;
+      renderOwnerProgramsList();
+    };
+
+    window.exportConfigJson = function () {
+      const statusEl = document.getElementById("ownerJsonStatus");
+      document.getElementById("ownerJsonBox").value = JSON.stringify(appConfig, null, 2);
+      statusEl.textContent = "✓ Exported current configuration JSON below.";
+      statusEl.className = "text-xs font-bold text-emerald-400";
+      statusEl.classList.remove("hidden");
+    };
+
+    window.importConfigJson = function () {
+      if (!isOwnerUnlocked) return;
+      const statusEl = document.getElementById("ownerJsonStatus");
+      try {
+        const raw = document.getElementById("ownerJsonBox").value.trim();
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const rawProgs = Array.isArray(parsed.programs) && parsed.programs.length ? parsed.programs : appConfig.programs;
+        appConfig = {
+          ...DEFAULT_CONFIG,
+          ...parsed,
+          luxor: { ...DEFAULT_CONFIG.luxor, ...(parsed.luxor || {}) },
+          cairo: { ...DEFAULT_CONFIG.cairo, ...(parsed.cairo || {}) },
+          adventures: { ...DEFAULT_CONFIG.adventures, ...(parsed.adventures || {}) },
+          transferFormula: { ...DEFAULT_CONFIG.transferFormula, ...(parsed.transferFormula || {}) },
+          zones: Array.isArray(parsed.zones) && parsed.zones.length ? parsed.zones : getActiveZones(),
+          programs: rawProgs.map(normalizeProgram)
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+        populateSelectors();
+        openOwnerDashboard();
+        refreshAll();
+        statusEl.textContent = "✓ Imported & applied JSON configuration!";
+        statusEl.className = "text-xs font-bold text-emerald-400";
+        statusEl.classList.remove("hidden");
+      } catch (err) {
+        statusEl.textContent = "Invalid JSON format.";
+        statusEl.className = "text-xs font-bold text-rose-400";
+        statusEl.classList.remove("hidden");
+      }
+    };
+
     window.handleOwnerAccessClick = function () {
       if (isOwnerUnlocked) return openOwnerDashboard();
-      document.getElementById('ownerPinError').classList.add('hidden');
-      document.getElementById('ownerPinInput').value = '';
-      document.getElementById('ownerLoginModal').classList.remove('hidden');
-      document.getElementById('ownerLoginModal').classList.add('flex');
+      document.getElementById("ownerPinError").classList.add("hidden");
+      document.getElementById("ownerPinInput").value = "";
+      document.getElementById("ownerLoginModal").classList.remove("hidden");
+      document.getElementById("ownerLoginModal").classList.add("flex");
     };
 
     window.closeOwnerLoginModal = function () {
-      document.getElementById('ownerLoginModal').classList.add('hidden');
-      document.getElementById('ownerLoginModal').classList.remove('flex');
+      document.getElementById("ownerLoginModal").classList.add("hidden");
+      document.getElementById("ownerLoginModal").classList.remove("flex");
     };
 
-    document.getElementById('ownerPinForm').addEventListener('submit', function (e) {
+    document.getElementById("ownerPinForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      if (document.getElementById('ownerPinInput').value.trim() === appConfig.ownerPin) {
+      if (document.getElementById("ownerPinInput").value.trim() === appConfig.ownerPin) {
         isOwnerUnlocked = true;
-        document.getElementById('footerLockIcon').className = 'fa-solid fa-unlock text-xs text-champagne-400';
-        const badge = document.getElementById('ownerActiveBadge');
-        badge.classList.remove('hidden');
-        badge.classList.add('inline-flex');
+        syncOwnerStatusUi();
         closeOwnerLoginModal();
         openOwnerDashboard();
       } else {
-        document.getElementById('ownerPinError').classList.remove('hidden');
+        document.getElementById("ownerPinError").classList.remove("hidden");
       }
     });
 
     window.openOwnerDashboard = function () {
       if (!isOwnerUnlocked) return handleOwnerAccessClick();
-      document.getElementById('editLuxorBus').value = appConfig.luxor.bus;
-      document.getElementById('editLuxorHiace').value = appConfig.luxor.hiace;
-      document.getElementById('editLuxorPrivate').value = appConfig.luxor.private;
-      document.getElementById('editCairoBus').value = appConfig.cairo.bus;
-      document.getElementById('editCairoHiace').value = appConfig.cairo.hiace;
-      document.getElementById('editCairoPrivate').value = appConfig.cairo.private;
-      document.getElementById('editSeaRate').value = appConfig.adventures.sea;
-      document.getElementById('editSafariRate').value = appConfig.adventures.safari;
-      document.getElementById('editDivingRate').value = appConfig.adventures.diving;
-      document.getElementById('editTrBase').value = appConfig.transferFormula.baseFee;
-      document.getElementById('editTrSedanKm').value = appConfig.transferFormula.sedanPerKm;
-      document.getElementById('editTrHiaceKm').value = appConfig.transferFormula.hiacePerKm;
-      document.getElementById('editTrBusKm').value = appConfig.transferFormula.busPerKm;
-      document.getElementById('editOwnerPin').value = appConfig.ownerPin;
-      document.getElementById('ownerSaveToast').classList.add('hidden');
-      document.getElementById('ownerDashboardModal').classList.remove('hidden');
-      document.getElementById('ownerDashboardModal').classList.add('flex');
+      document.getElementById("editLuxorBus").value = appConfig.luxor.bus;
+      document.getElementById("editLuxorHiace").value = appConfig.luxor.hiace;
+      document.getElementById("editLuxorPrivate").value = appConfig.luxor.private;
+      document.getElementById("editCairoBus").value = appConfig.cairo.bus;
+      document.getElementById("editCairoHiace").value = appConfig.cairo.hiace;
+      document.getElementById("editCairoPrivate").value = appConfig.cairo.private;
+      document.getElementById("editSeaRate").value = appConfig.adventures.sea;
+      document.getElementById("editSafariRate").value = appConfig.adventures.safari;
+      document.getElementById("editDivingRate").value = appConfig.adventures.diving;
+      document.getElementById("editTrBase").value = appConfig.transferFormula.baseFee;
+      document.getElementById("editTrSedanKm").value = appConfig.transferFormula.sedanPerKm;
+      document.getElementById("editTrHiaceKm").value = appConfig.transferFormula.hiacePerKm;
+      document.getElementById("editTrBusKm").value = appConfig.transferFormula.busPerKm;
+      document.getElementById("editRoundTripMultiplier").value = getRoundTripMultiplier();
+      document.getElementById("editDefaultPickupTime").value = appConfig.defaultPickupTime || "08:00";
+      document.getElementById("editMinFare").value = getMinFare();
+      document.getElementById("editCurrencySymbol").value = getCurrency();
+      document.getElementById("editWhatsAppPhone").value = getCleanWhatsAppNumber();
+      document.getElementById("editOwnerPin").value = appConfig.ownerPin;
+
+      populateOfferScopeDropdown();
+      renderOwnerProgramsList();
+      renderOwnerOffersList();
+      renderOwnerZonesEditor();
+      switchOwnerTab(activeOwnerTab);
+      document.getElementById("ownerSaveToast").classList.add("hidden");
+      document.getElementById("ownerJsonStatus").classList.add("hidden");
+      document.getElementById("ownerDashboardModal").classList.remove("hidden");
+      document.getElementById("ownerDashboardModal").classList.add("flex");
     };
 
     window.closeOwnerDashboard = function () {
-      document.getElementById('ownerDashboardModal').classList.add('hidden');
-      document.getElementById('ownerDashboardModal').classList.remove('flex');
+      document.getElementById("ownerDashboardModal").classList.add("hidden");
+      document.getElementById("ownerDashboardModal").classList.remove("flex");
     };
 
     window.lockOwnerSession = function () {
       isOwnerUnlocked = false;
-      document.getElementById('footerLockIcon').className = 'fa-solid fa-lock text-xs';
-      const badge = document.getElementById('ownerActiveBadge');
-      badge.classList.add('hidden');
-      badge.classList.remove('inline-flex');
+      syncOwnerStatusUi();
       closeOwnerDashboard();
     };
 
     window.saveOwnerConfig = function () {
       if (!isOwnerUnlocked) return;
-      appConfig.luxor.bus = Math.max(1, Number(document.getElementById('editLuxorBus').value) || 55);
-      appConfig.luxor.hiace = Math.max(1, Number(document.getElementById('editLuxorHiace').value) || 85);
-      appConfig.luxor.private = Math.max(1, Number(document.getElementById('editLuxorPrivate').value) || 185);
-      appConfig.cairo.bus = Math.max(1, Number(document.getElementById('editCairoBus').value) || 60);
-      appConfig.cairo.hiace = Math.max(1, Number(document.getElementById('editCairoHiace').value) || 95);
-      appConfig.cairo.private = Math.max(1, Number(document.getElementById('editCairoPrivate').value) || 210);
-      appConfig.adventures.sea = Math.max(1, Number(document.getElementById('editSeaRate').value) || 28);
-      appConfig.adventures.safari = Math.max(1, Number(document.getElementById('editSafariRate').value) || 25);
-      appConfig.adventures.diving = Math.max(1, Number(document.getElementById('editDivingRate').value) || 45);
-      appConfig.transferFormula.baseFee = Math.max(0, Number(document.getElementById('editTrBase').value) || 10);
-      appConfig.transferFormula.sedanPerKm = Math.max(0.05, Number(document.getElementById('editTrSedanKm').value) || 0.35);
-      appConfig.transferFormula.hiacePerKm = Math.max(0.05, Number(document.getElementById('editTrHiaceKm').value) || 0.50);
-      appConfig.transferFormula.busPerKm = Math.max(0.05, Number(document.getElementById('editTrBusKm').value) || 0.85);
-      const pin = document.getElementById('editOwnerPin').value.trim();
+      appConfig.luxor.bus = Math.max(1, Number(document.getElementById("editLuxorBus").value) || 55);
+      appConfig.luxor.hiace = Math.max(1, Number(document.getElementById("editLuxorHiace").value) || 85);
+      appConfig.luxor.private = Math.max(1, Number(document.getElementById("editLuxorPrivate").value) || 185);
+      appConfig.cairo.bus = Math.max(1, Number(document.getElementById("editCairoBus").value) || 60);
+      appConfig.cairo.hiace = Math.max(1, Number(document.getElementById("editCairoHiace").value) || 95);
+      appConfig.cairo.private = Math.max(1, Number(document.getElementById("editCairoPrivate").value) || 210);
+      appConfig.adventures.sea = Math.max(1, Number(document.getElementById("editSeaRate").value) || 28);
+      appConfig.adventures.safari = Math.max(1, Number(document.getElementById("editSafariRate").value) || 25);
+      appConfig.adventures.diving = Math.max(1, Number(document.getElementById("editDivingRate").value) || 45);
+      appConfig.transferFormula.baseFee = Math.max(0, Number(document.getElementById("editTrBase").value) || 10);
+      appConfig.transferFormula.sedanPerKm = Math.max(0.05, Number(document.getElementById("editTrSedanKm").value) || 0.35);
+      appConfig.transferFormula.hiacePerKm = Math.max(0.05, Number(document.getElementById("editTrHiaceKm").value) || 0.50);
+      appConfig.transferFormula.busPerKm = Math.max(0.05, Number(document.getElementById("editTrBusKm").value) || 0.85);
+
+      const rtVal = parseFloat(document.getElementById("editRoundTripMultiplier").value);
+      appConfig.roundTripMultiplier = !isNaN(rtVal) && rtVal >= 1 ? rtVal : 2;
+
+      const defTime = document.getElementById("editDefaultPickupTime").value;
+      if (defTime) {
+        appConfig.defaultPickupTime = defTime;
+        document.getElementById("homePickupTime").value = defTime;
+      }
+
+      const minF = Number(document.getElementById("editMinFare").value);
+      appConfig.minFare = !isNaN(minF) && minF >= 0 ? minF : 15;
+
+      const curSym = String(document.getElementById("editCurrencySymbol").value || "$").trim();
+      if (curSym) appConfig.currencySymbol = curSym;
+
+      const phoneDigits = String(document.getElementById("editWhatsAppPhone").value || "").replace(/\D/g, "");
+      if (phoneDigits.length >= 8) {
+        appConfig.whatsappPhone = phoneDigits;
+      }
+
+      const pin = document.getElementById("editOwnerPin").value.trim();
       if (pin.length >= 4) appConfig.ownerPin = pin;
 
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig)); } catch (e) {}
+      appConfig.programs = collectEditedProgramsFromDom();
+      appConfig.offers = collectEditedOffersFromDom();
+      appConfig.zones = collectEditedZonesFromDom();
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+      } catch (e) {}
+
+      populateSelectors();
+      populateOfferScopeDropdown();
       refreshAll();
-      document.getElementById('ownerSaveToast').classList.remove('hidden');
+      renderOwnerProgramsList();
+      renderOwnerOffersList();
+      renderOwnerZonesEditor();
+      document.getElementById("ownerSaveToast").classList.remove("hidden");
     };
 
     window.resetDefaultConfig = function () {
       if (!isOwnerUnlocked) return;
       appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      populateSelectors();
       openOwnerDashboard();
       refreshAll();
-      document.getElementById('ownerSaveToast').classList.remove('hidden');
+      document.getElementById("ownerSaveToast").classList.remove("hidden");
     };
 
     function refreshAll() {
+      syncOwnerStatusUi();
+      syncWhatsAppLinks();
+      populateServiceDropdown();
+      renderProgramsShowcase();
       updateHomeEstimator();
       renderLuxorCairoPage();
       renderAdventuresPage();
@@ -1534,48 +3016,52 @@
       renderDirectorySubpage();
     }
 
-    ['homeServiceType', 'homeVehicleClass', 'homePickupZone', 'homeDropoffZone', 'homeGuests', 'homeDate'].forEach((id) => {
-      document.getElementById(id).addEventListener('change', () => {
-        if (id === 'homeDate' && document.getElementById('returnDate')) {
-          document.getElementById('returnDate').min = document.getElementById('homeDate').value;
+    ["homeServiceType", "homeVehicleClass", "homePickupZone", "homeDropoffZone", "homeGuests", "homeDate", "homePickupTime", "returnDate", "homeReturnTime"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", () => {
+        if (id === "homeDate" && document.getElementById("returnDate")) {
+          document.getElementById("returnDate").min = document.getElementById("homeDate").value;
         }
         updateHomeEstimator();
       });
-      document.getElementById(id).addEventListener('input', updateHomeEstimator);
+      el.addEventListener("input", updateHomeEstimator);
     });
 
-    document.getElementById('lcPickupZoneSelect').addEventListener('change', renderLuxorCairoPage);
-    document.getElementById('advPickupZoneSelect').addEventListener('change', renderAdventuresPage);
-    ['trFromZone', 'trToZone', 'trVehicleType', 'trManualKmOverride'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', updateTransfersSubpage);
-      document.getElementById(id).addEventListener('change', updateTransfersSubpage);
+    document.getElementById("lcPickupZoneSelect").addEventListener("change", renderLuxorCairoPage);
+    document.getElementById("advPickupZoneSelect").addEventListener("change", renderAdventuresPage);
+    ["trFromZone", "trToZone", "trVehicleType", "trManualKmOverride"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateTransfersSubpage);
+      document.getElementById(id).addEventListener("change", updateTransfersSubpage);
     });
 
-    document.getElementById('dirSearchInput').addEventListener('input', renderDirectorySubpage);
-    document.querySelectorAll('.dir-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.dir-pill').forEach((b) => {
-          b.classList.remove('bg-champagne-500', 'text-navy-950', 'font-extrabold');
-          b.classList.add('bg-navy-900', 'text-slate-300', 'font-bold');
+    document.getElementById("dirSearchInput").addEventListener("input", renderDirectorySubpage);
+    document.querySelectorAll(".dir-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".dir-pill").forEach((b) => {
+          b.classList.remove("bg-champagne-500", "text-navy-950", "font-extrabold");
+          b.classList.add("bg-navy-900", "text-slate-300", "font-bold");
         });
-        btn.classList.remove('bg-navy-900', 'text-slate-300', 'font-bold');
-        btn.classList.add('bg-champagne-500', 'text-navy-950', 'font-extrabold');
-        activeRegion = btn.getAttribute('data-reg');
+        btn.classList.remove("bg-navy-900", "text-slate-300", "font-bold");
+        btn.classList.add("bg-champagne-500", "text-navy-950", "font-extrabold");
+        activeRegion = btn.getAttribute("data-reg");
         renderDirectorySubpage();
       });
     });
 
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    const defaultDateStr = tomorrow.toISOString().split('T')[0];
-    document.getElementById('homeDate').value = defaultDateStr;
-    if (document.getElementById('returnDate')) {
-      document.getElementById('returnDate').min = defaultDateStr;
+    const defaultDateStr = tomorrow.toISOString().split("T")[0];
+    document.getElementById("homeDate").value = defaultDateStr;
+    document.getElementById("homePickupTime").value = appConfig.defaultPickupTime || "08:00";
+    if (document.getElementById("returnDate")) {
+      document.getElementById("returnDate").min = defaultDateStr;
+      document.getElementById("returnDate").value = defaultDateStr;
     }
 
     populateSelectors();
     refreshAll();
-    navigateTo('home');
+    navigateTo("home");
   </script>
 </body>
 </html>
